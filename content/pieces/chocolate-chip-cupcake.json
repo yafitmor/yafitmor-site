@@ -1,4 +1,5 @@
 {
+  "serial": "20003",
   "name": "Chocolate Chip Cupcake",
   "category": "dessert-plates",
   "image": "images/chocolate-chip-cupcake-plate.jpg",
@@ -8,5 +9,6 @@
   "video": "https://www.instagram.com/yafit.mor/reel/DgM8eMACv_u/",
   "sold": false,
   "hidden": false,
-  "date": "2026-12-06T12:00:00.000Z"
+  "date": "2026-12-06T12:00:00.000Z",
+  "reserved": false
 }

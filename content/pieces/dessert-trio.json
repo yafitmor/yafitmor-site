@@ -1,4 +1,5 @@
 {
+  "serial": "20001",
   "name": "Dessert Trio",
   "category": "dessert-plates",
   "image": "images/dessert-trio-plates.jpg",
@@ -8,5 +9,6 @@
   "video": "https://www.instagram.com/yafit.mor/reel/Df1xkSYiy0j/",
   "sold": false,
   "hidden": false,
-  "date": "2026-12-04T12:00:00.000Z"
+  "date": "2026-12-04T12:00:00.000Z",
+  "reserved": false
 }

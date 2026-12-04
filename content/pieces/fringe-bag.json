@@ -1,4 +1,5 @@
 {
+  "serial": "60002",
   "name": "Fringe Bag",
   "category": "planter-bags",
   "image": "images/fringe-bag-planter.jpg",
@@ -8,5 +9,6 @@
   "video": "https://www.instagram.com/yafit.mor/reel/DgZ0wSziqIp/",
   "sold": false,
   "hidden": false,
-  "date": "2026-12-02T12:00:00.000Z"
+  "date": "2026-12-02T12:00:00.000Z",
+  "reserved": false
 }

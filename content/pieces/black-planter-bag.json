@@ -1,4 +1,5 @@
 {
+  "serial": "60001",
   "name": "Black Planter Bag",
   "category": "planter-bags",
   "image": "images/black-planter-bag.jpg",
@@ -8,5 +9,6 @@
   "video": "https://www.instagram.com/yafit.mor/reel/DgCpvumiBvk/",
   "sold": false,
   "hidden": false,
-  "date": "2026-12-01T12:00:00.000Z"
+  "date": "2026-12-01T12:00:00.000Z",
+  "reserved": false
 }
