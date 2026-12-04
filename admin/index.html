@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>YAFIT MOR · ניהול האתר</title>
+  <style>
+    /* small touches so the panel feels like the studio */
+    body{background:#f7f5f1}
+    [class*="AppHeader"]{box-shadow:none!important;border-bottom:1px solid #dcd7cf}
+  </style>
+</head>
+<body>
+  <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
+  <script>
+    // תצוגה מקדימה של יצירה בתוך עמוד הניהול, בסגנון האתר
+    CMS.registerPreviewStyle("data:text/css," + encodeURIComponent(`
+      body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f7f5f1;color:#1e1f20;padding:24px}
+      .g{display:grid;grid-template-columns:minmax(0,320px);gap:28px}
+      .p img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#c9c6c0;display:block}
+      .p h3{margin:10px 0 0;font-size:17px}.p .m{color:#77746e;font-size:13px}
+      .p.sold img{opacity:.5}.p.hid{outline:2px dashed #c33;outline-offset:4px}
+    `));
+    const CATS={"main-plates":"Dinner Plates","dessert-plates":"Dessert Plates","3d-plates":"3D Plates","oval-plates":"Oval Serving Platters","trays":"Trays","planter-bags":"Planter Bags","pencil-bags":"Pencil Bags"};
+    const h=window.h||React.createElement;
+    CMS.registerPreviewTemplate("pieces",({entry,getAsset})=>{
+      const d=k=>entry.getIn(["data",k]);
+      const img=d("image");
+      return h("div",{className:"g"},h("div",{className:"p"+(d("sold")?" sold":"")+(d("hidden")?" hid":"")},
+        img?h("img",{src:getAsset(img).toString()}):h("div",{style:{aspectRatio:"4/5",background:"#c9c6c0"}}),
+        h("h3",null,d("name")||"(ללא שם)"),
+        h("div",{className:"m"},[CATS[d("category")]||"",d("price")?("₪"+d("price")):"Price on request",d("size")||""].filter(Boolean).join(" · ")),
+        d("description")?h("p",{style:{fontSize:"14px",color:"#77746e",margin:"6px 0 0"}},d("description")):null,
+        h("div",{className:"m",style:{marginTop:"8px",color:"#c33"}},[d("sold")?"נמכרה":"",d("hidden")?"מוסתרת מהאתר":""].filter(Boolean).join(" · "))
+      ));
+    });
+  </script>
+</body>
+</html>

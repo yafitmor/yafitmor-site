@@ -1,0 +1,170 @@
+# עמוד הניהול של YAFIT MOR (Decap CMS)
+# המאגר ב-GitHub: yafitmor/yafitmor-site
+backend:
+  name: github
+  repo: yafitmor/yafitmor-site
+  branch: main
+  commit_messages:
+    update: "עדכון: {{slug}}"
+    uploadMedia: "תמונה חדשה: {{path}}"
+
+locale: he
+site_url: https://yafitmor.com
+display_url: https://yafitmor.com
+publish_mode: simple
+
+logo_url: /admin/logo.svg
+
+media_folder: "images"
+public_folder: "images"
+
+collections:
+  - name: pieces
+    label: "היצירות"
+    label_singular: "יצירה"
+    description: "כל יצירה היא כרטיס. לוחצים על כרטיס כדי לערוך, או על 'יצירה חדשה' כדי להוסיף. השינויים עולים לאתר תוך כדקה מרגע הלחיצה על 'פרסום'."
+    folder: "content/pieces"
+    format: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: "{{fields.name}}"
+    summary: "{{name}}"
+    sortable_fields: ["date", "name", "category", "price"]
+    view_filters:
+      - { label: "נמכרו", field: sold, pattern: true }
+      - { label: "מוסתרות", field: hidden, pattern: true }
+      - { label: "בלי מחיר", field: price, pattern: "^$" }
+    view_groups:
+      - { label: "לפי קולקציה", field: category }
+    editor:
+      preview: true
+    fields:
+      - name: name
+        label: "שם היצירה (באנגלית)"
+        widget: string
+        hint: "למשל: Strawberry Cheesecake"
+      - name: category
+        label: "קולקציה"
+        widget: select
+        options:
+          - { label: "צלחות מנה עיקרית · Dinner Plates", value: "main-plates" }
+          - { label: "צלחות קינוח · Dessert Plates", value: "dessert-plates" }
+          - { label: "צלחות תלת ממד · 3D Plates", value: "3d-plates" }
+          - { label: "צלחות הגשה אובליות · Oval Serving Platters", value: "oval-plates" }
+          - { label: "מגשים · Trays", value: "trays" }
+          - { label: "תיקי עציצים · Planter Bags", value: "planter-bags" }
+          - { label: "תיקי קלמרים · Pencil Bags", value: "pencil-bags" }
+      - name: image
+        label: "תמונה"
+        widget: image
+        hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
+        choose_url: false
+      - name: price
+        label: "מחיר בש״ח"
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
+      - name: size
+        label: "מידה"
+        widget: string
+        required: false
+        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+      - name: description
+        label: "תיאור קצר (באנגלית)"
+        widget: text
+        required: false
+        hint: "משפט או שניים. מופיע מתחת לשם היצירה."
+      - name: video
+        label: "קישור לסרטון ההכנה באינסטגרם"
+        widget: string
+        required: false
+        hint: "באינסטגרם: שלוש הנקודות על הסרטון ← העתקת קישור, ולהדביק כאן."
+        pattern: ['^$|^https://(www\.)?instagram\.com/.+', "צריך להיות קישור שמתחיל ב-https://www.instagram.com/"]
+      - name: sold
+        label: "נמכרה"
+        widget: boolean
+        default: false
+        hint: "היצירה נשארת באתר עם תווית Sold, בלי כפתור הזמנה."
+      - name: hidden
+        label: "להסתיר מהאתר"
+        widget: boolean
+        default: false
+        hint: "היצירה נשמרת כאן אבל לא מופיעה באתר."
+      - name: date
+        label: "תאריך הוספה"
+        widget: datetime
+        default: "{{now}}"
+        date_format: "DD.MM.YYYY"
+        time_format: false
+        hint: "היצירות החדשות מופיעות ראשונות באתר."
+      - name: order
+        label: "מיקום קבוע (לא חובה)"
+        widget: number
+        value_type: int
+        required: false
+        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+
+  - name: site
+    label: "הגדרות האתר"
+    editor:
+      preview: false
+    files:
+      - name: settings
+        label: "פרטי קשר וטקסטים"
+        file: "content/settings.json"
+        fields:
+          - name: whatsapp
+            label: "מספר וואטסאפ"
+            widget: string
+            required: false
+            hint: "אפשר לכתוב כרגיל, למשל 050-1234567. לא מוצג באתר עד שממלאים."
+          - name: instagram
+            label: "קישור לאינסטגרם"
+            widget: string
+          - name: portrait
+            label: "התמונה הראשית בדף הבית"
+            widget: image
+            required: false
+            hint: "מומלץ: תמונה שלך בסטודיו, לאורך."
+            choose_url: false
+          - name: portrait_caption
+            label: "כיתוב קטן על התמונה"
+            widget: string
+            required: false
+            hint: "אם זו תמונה שלך, אפשר להשאיר ריק."
+          - name: about_name
+            label: "שם (כותרת דף הבית)"
+            widget: string
+          - name: about_lead
+            label: "משפט פתיחה"
+            widget: text
+          - name: about_body
+            label: "טקסט אודות"
+            widget: text
+            hint: "שורה ריקה בין פסקאות."
+          - name: facts
+            label: "מספרים בדף הבית"
+            widget: list
+            max: 4
+            summary: "{{fields.value}} {{fields.label}}"
+            fields:
+              - { name: value, label: "מספר", widget: string, hint: "למשל 27 או 14K" }
+              - { name: label, label: "הסבר", widget: string, hint: "למשל years in ceramics" }
+          - name: story_title
+            label: "כותרת קטע הסרטונים"
+            widget: string
+            required: false
+          - name: story_text
+            label: "טקסט קטע הסרטונים"
+            widget: text
+            required: false
+          - name: terms
+            label: "רכישה ואיסוף"
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: "כותרת", widget: string }
+              - { name: text, label: "טקסט", widget: text }

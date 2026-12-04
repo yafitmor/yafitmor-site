@@ -1,0 +1,124 @@
+{
+  "items": [
+    {
+      "name": "Bird of Paradise",
+      "category": "oval-plates",
+      "image": "images/bird-of-paradise-platter.jpg",
+      "price": null,
+      "size": "",
+      "description": "Hand-painted oval serving platter with three bird of paradise flowers.",
+      "video": "https://www.instagram.com/yafit.mor/reel/Db0KutfCPO8/",
+      "sold": false,
+      "hidden": false,
+      "date": "2026-12-10T12:00:00.000Z"
+    },
+    {
+      "name": "Blue Cornflowers",
+      "category": "oval-plates",
+      "image": "images/cornflower-serving-dish.jpg",
+      "price": null,
+      "size": "",
+      "description": "Oval serving platter with cornflower stems in blue and soft green.",
+      "video": "https://www.instagram.com/yafit.mor/reel/DfwnnTHi4p-/",
+      "sold": false,
+      "hidden": false,
+      "date": "2026-12-09T12:00:00.000Z"
+    },
+    {
+      "name": "Wildflowers",
+      "category": "oval-plates",
+      "image": "images/flowers-serving-dish.jpg",
+      "price": null,
+      "size": "",
+      "description": "Oval serving platter with wildflowers in fine line drawing.",
+      "video": "https://www.instagram.com/yafit.mor/reel/DgUrFL7i5N3/",
+      "sold": false,
+      "hidden": false,
+      "date": "2026-12-08T12:00:00.000Z"
+    },
+    {
+      "name": "Strawberry Cheesecake",
+      "category": "dessert-plates",
+      "image": "images/strawberry-cheesecake-plate.jpg",
+      "price": null,
+      "size": "",
+      "description": "From the Dessert collection: a slice of cheesecake topped with a strawberry.",
+      "video": "https://www.instagram.com/yafit.mor/reel/Dge-IQiNnhx/",
+      "sold": false,
+      "hidden": false,
+      "date": "2026-12-07T12:00:00.000Z"
+    },
+    {
+      "name": "Chocolate Chip Cupcake",
+      "category": "dessert-plates",
+      "image": "images/chocolate-chip-cupcake-plate.jpg",
+      "price": null,
+      "size": "",
+      "description": "From the Dessert collection: a chocolate chip cupcake.",
+      "video": "https://www.instagram.com/yafit.mor/reel/DgM8eMACv_u/",
+      "sold": false,
+      "hidden": false,
+      "date": "2026-12-06T12:00:00.000Z"
+    },
+    {
+      "name": "Ice Cream Coupe",
+      "category": "dessert-plates",
+      "image": "images/ice-cream-plate.jpg",
+      "price": null,
+      "size": "",
+      "description": "From the Dessert collection: pink ice cream scoops in a glass coupe.",
+      "video": "https://www.instagram.com/yafit.mor/reel/Df7WyGOC0hA/",
+      "sold": false,
+      "hidden": false,
+      "date": "2026-12-05T12:00:00.000Z"
+    },
+    {
+      "name": "Dessert Trio",
+      "category": "dessert-plates",
+      "image": "images/dessert-trio-plates.jpg",
+      "price": null,
+      "size": "",
+      "description": "Three plates from the Dessert collection: strawberry cake, ice cream cone and popsicle.",
+      "video": "https://www.instagram.com/yafit.mor/reel/Df1xkSYiy0j/",
+      "sold": false,
+      "hidden": false,
+      "date": "2026-12-04T12:00:00.000Z"
+    },
+    {
+      "name": "The Cactus Collection",
+      "category": "main-plates",
+      "image": "images/cactus-collection-plates.jpg",
+      "price": null,
+      "size": "",
+      "description": "Dinner plates, each with a different potted cactus.",
+      "video": "https://www.instagram.com/yafit.mor/reel/DgH2cv6inSJ/",
+      "sold": false,
+      "hidden": false,
+      "date": "2026-12-03T12:00:00.000Z"
+    },
+    {
+      "name": "Fringe Bag",
+      "category": "planter-bags",
+      "image": "images/fringe-bag-planter.jpg",
+      "price": null,
+      "size": "",
+      "description": "Ceramic planter bag with fringes, from the Plate Pots collection.",
+      "video": "https://www.instagram.com/yafit.mor/reel/DgZ0wSziqIp/",
+      "sold": false,
+      "hidden": false,
+      "date": "2026-12-02T12:00:00.000Z"
+    },
+    {
+      "name": "Black Planter Bag",
+      "category": "planter-bags",
+      "image": "images/black-planter-bag.jpg",
+      "price": null,
+      "size": "",
+      "description": "Half-moon planter bag in glossy black glaze with a ring handle.",
+      "video": "https://www.instagram.com/yafit.mor/reel/DgCpvumiBvk/",
+      "sold": false,
+      "hidden": false,
+      "date": "2026-12-01T12:00:00.000Z"
+    }
+  ]
+}
