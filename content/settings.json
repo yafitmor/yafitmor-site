@@ -1,5 +1,6 @@
 {
   "whatsapp": "0578777272",
+  "email": "yafitmba@gmail.com",
   "instagram": "https://www.instagram.com/yafit.mor/",
   "portrait": "images/bird-of-paradise-platter.jpg",
   "portrait_caption": "Bird of Paradise serving platter",
@@ -25,7 +26,11 @@
   "terms": [
     {
       "title": "Order",
-      "text": "Choose a piece and tap “Order”. A WhatsApp message opens with the piece’s name and price, and I confirm it is available."
+      "text": "Tap “Add to request” on the pieces you love, then send your request with your details. Yafit will get back to you in the coming days. A request is not an order: a sale is confirmed only after coordination on WhatsApp or by email, and after payment."
+    },
+    {
+      "title": "Contact",
+      "text": "Questions before you send a request? Message Yafit on WhatsApp or by email with the buttons below."
     },
     {
       "title": "Payment",
