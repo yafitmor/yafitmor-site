@@ -22,24 +22,30 @@ collections:
   - name: pieces
     label: "היצירות"
     label_singular: "יצירה"
-    description: "כל יצירה היא כרטיס. לוחצים על כרטיס כדי לערוך, או על 'יצירה חדשה' כדי להוסיף. השינויים עולים לאתר תוך כדקה מרגע הלחיצה על 'פרסום'."
+    description: "כל יצירה היא כרטיס. לוחצים על כרטיס כדי לערוך, או על 'יצירה חדשה' כדי להוסיף. השינויים עולים לאתר תוך כדקה מרגע הלחיצה על 'פרסום'. יצירות לא נמחקות: כדי להוריד יצירה מהאתר מסמנים 'להסתיר מהאתר', והמספר הסידורי שלה נשמר לתמיד."
     folder: "content/pieces"
     format: json
     create: true
-    delete: true
+    delete: false
     identifier_field: name
     slug: "{{fields.name}}"
-    summary: "{{name}}"
-    sortable_fields: ["date", "name", "category", "price"]
+    summary: "{{serial}} · {{name}}"
+    sortable_fields: ["serial", "date", "name", "category", "price"]
     view_filters:
       - { label: "נמכרו", field: sold, pattern: true }
       - { label: "מוסתרות", field: hidden, pattern: true }
       - { label: "בלי מחיר", field: price, pattern: "^$" }
+      - { label: "שמורות", field: reserved, pattern: true }
     view_groups:
       - { label: "לפי קולקציה", field: category }
     editor:
       preview: true
     fields:
+      - name: serial
+        label: "מספר סידורי"
+        widget: serial
+        hint: "נקבע לבד ברגע שבוחרים קולקציה, ולא משתנה לעולם. הספרה הראשונה היא הקולקציה: 1 מנה עיקרית, 2 קינוח, 3 תלת ממד, 4 הגשה אובליות, 5 מגשים, 6 תיקי עציצים, 7 קלמרים."
+        pattern: ['^[1-7][0-9]{4,}$', "ספרת קולקציה ואחריה לפחות 4 ספרות, למשל 20005"]
       - name: name
         label: "שם היצירה (באנגלית)"
         widget: string
@@ -88,11 +94,17 @@ collections:
         widget: boolean
         default: false
         hint: "היצירה נשארת באתר עם תווית Sold, בלי כפתור הזמנה."
+      - name: reserved
+        label: "שמורה (בתהליך מכירה)"
+        widget: boolean
+        default: false
+        required: false
+        hint: "מסמנים כשמישהו ביקש את היצירה ואתם בתיאום. באתר יופיע Reserved, ואי אפשר יהיה לבקש אותה."
       - name: hidden
         label: "להסתיר מהאתר"
         widget: boolean
         default: false
-        hint: "היצירה נשמרת כאן אבל לא מופיעה באתר."
+        hint: "במקום למחוק: היצירה והמספר הסידורי נשמרים כאן, אבל היא לא מופיעה באתר. אפשר להחזיר אותה בכל רגע."
       - name: date
         label: "תאריך הוספה"
         widget: datetime
@@ -121,6 +133,11 @@ collections:
             widget: string
             required: false
             hint: "אפשר לכתוב כרגיל, למשל 050-1234567. לא מוצג באתר עד שממלאים."
+          - name: email
+            label: "מייל ליצירת קשר"
+            widget: string
+            required: false
+            hint: "מופיע באתר בעמוד Contact. בקשות מהאתר נשלחות למייל שמוגדר בהתראות, לא לכאן."
           - name: instagram
             label: "קישור לאינסטגרם"
             widget: string
@@ -168,3 +185,20 @@ collections:
             fields:
               - { name: title, label: "כותרת", widget: string }
               - { name: text, label: "טקסט", widget: text }
+      - name: legal
+        label: "תקנון, נגישות ופרטי העסק"
+        file: "content/legal.json"
+        fields:
+          - { name: business_name, label: "שם העסק", widget: string, required: false, hint: "למשל: יפית מור קרמיקה" }
+          - { name: business_id, label: "עוסק פטור / מורשה ומספר", widget: string, required: false, hint: "למשל: עוסק פטור 012345678" }
+          - { name: studio_city, label: "עיר הסטודיו", widget: string, required: false }
+          - { name: contact_email, label: "מייל ליצירת קשר", widget: string, required: false }
+          - { name: contact_whatsapp, label: "וואטסאפ ליצירת קשר", widget: string, required: false }
+          - { name: access_name, label: "רכז/ת נגישות: שם", widget: string, required: false }
+          - { name: access_phone, label: "רכז/ת נגישות: וואטסאפ", widget: string, required: false }
+          - { name: access_email, label: "רכז/ת נגישות: מייל", widget: string, required: false }
+          - { name: updated, label: "תאריך עדכון אחרון", widget: string, hint: "למשל 04.12.2026. לעדכן בכל שינוי בתקנון." }
+          - { name: terms_he, label: "תקנון (עברית)", widget: markdown, buttons: [bold, heading-two, bulleted-list], editor_components: [], modes: [raw], hint: "טקסטים בסוגריים מסולסלים כפולים, כמו {{business_name}}, מתמלאים לבד מהשדות למעלה." }
+          - { name: terms_en, label: "תקנון (תקציר באנגלית)", widget: markdown, editor_components: [], modes: [raw] }
+          - { name: access_he, label: "הצהרת נגישות (עברית)", widget: markdown, editor_components: [], modes: [raw] }
+          - { name: access_en, label: "הצהרת נגישות (אנגלית)", widget: markdown, editor_components: [], modes: [raw] }
