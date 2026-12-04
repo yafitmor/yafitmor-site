@@ -1,0 +1,148 @@
+# לקוחות ורכישות של YAFIT MOR (Decap CMS)
+# נשמר במאגר פרטי נפרד: yafitmor/yafitmor-crm
+# המאגר הזה לא מחובר ל-Netlify, אז שמירה כאן לא מפעילה פרסום ולא עולה קרדיטים.
+backend:
+  name: github
+  repo: yafitmor/yafitmor-crm
+  branch: main
+  commit_messages:
+    create: "חדש: {{collection}} {{slug}}"
+    update: "עדכון: {{collection}} {{slug}}"
+    delete: "מחיקה: {{collection}} {{slug}}"
+
+locale: he
+publish_mode: simple
+logo_url: /admin/logo.svg
+media_folder: "uploads"
+public_folder: "uploads"
+
+collections:
+  - name: orders
+    label: "רכישות"
+    label_singular: "רכישה"
+    description: "כל בקשה או מכירה היא כרטיס. כשמגיעה בקשה מהאתר, במייל יש קישור שפותח כאן רכישה חדשה עם הפרטים. כשרכישה עוברת ל'שולם', זוכרים לסמן את היצירה כ'נמכרה' בניהול האתר. רכישות לא נמחקות: מסמנים 'בוטלה'."
+    folder: "orders"
+    format: json
+    create: true
+    delete: false
+    identifier_field: customer
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{date | date('DD.MM.YYYY')}} · {{customer}} · {{status}}"
+    sortable_fields: ["date", "customer", "status", "total"]
+    view_filters:
+      - { label: "בקשות חדשות", field: status, pattern: "בקשה חדשה" }
+      - { label: "בתיאום", field: status, pattern: "בתיאום" }
+      - { label: "שולם, ממתין למסירה", field: status, pattern: "שולם" }
+      - { label: "הושלמו", field: status, pattern: "נמסר" }
+      - { label: "בוטלו", field: status, pattern: "בוטלה" }
+    view_groups:
+      - { label: "לפי סטטוס", field: status }
+    editor:
+      preview: false
+    fields:
+      - name: date
+        label: "תאריך הבקשה"
+        widget: datetime
+        default: "{{now}}"
+        date_format: "DD.MM.YYYY"
+        time_format: "HH:mm"
+      - name: status
+        label: "סטטוס"
+        widget: select
+        default: "בקשה חדשה"
+        options: ["בקשה חדשה", "בתיאום", "שולם", "נמסר", "בוטלה"]
+        hint: "בקשה חדשה ← בתיאום (דיברנו) ← שולם ← נמסר (נאסף או נשלח). אם לא יצא, בוטלה."
+      - name: customer
+        label: "לקוח/ה"
+        widget: relation
+        collection: customers
+        value_field: name
+        search_fields: ["name", "phone", "email"]
+        display_fields: ["{{name}} · {{phone}}"]
+        hint: "מקלידים שם או טלפון ובוחרים. לקוח/ה חדש/ה? קודם מוסיפים בלשונית 'לקוחות'."
+      - name: items
+        label: "יצירות"
+        widget: list
+        label_singular: "יצירה"
+        summary: "{{fields.serial}} · {{fields.piece}} · ₪{{fields.price}}"
+        fields:
+          - { name: serial, label: "מספר סידורי", widget: string, required: false, hint: "מופיע באתר מתחת לשם היצירה, למשל 20003", pattern: ['^$|^[1-7][0-9]{4,}$', "ספרת קולקציה ואחריה לפחות 4 ספרות"] }
+          - { name: piece, label: "שם היצירה", widget: string }
+          - { name: price, label: "מחיר בש״ח", widget: number, value_type: int, min: 0, required: false }
+      - name: total
+        label: "סכום סופי בש״ח"
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: "הסכום שסוכם בשיחה, כולל משלוח אם יש."
+      - name: payment
+        label: "אמצעי תשלום"
+        widget: select
+        required: false
+        options: ["Bit", "PayBox", "מזומן", "העברה בנקאית", "אחר"]
+      - name: paid_date
+        label: "תאריך תשלום"
+        widget: datetime
+        required: false
+        date_format: "DD.MM.YYYY"
+        time_format: false
+      - name: receipt
+        label: "מספר קבלה"
+        widget: string
+        required: false
+      - name: delivery
+        label: "מסירה"
+        widget: select
+        required: false
+        options: ["איסוף עצמי מהסטודיו", "שליח"]
+      - name: delivered_date
+        label: "תאריך מסירה"
+        widget: datetime
+        required: false
+        date_format: "DD.MM.YYYY"
+        time_format: false
+      - name: request
+        label: "מה נשלח מהאתר"
+        widget: text
+        required: false
+        hint: "מתמלא לבד מהקישור שבמייל. אפשר להשאיר כמו שהוא."
+      - name: notes
+        label: "הערות"
+        widget: text
+        required: false
+
+  - name: customers
+    label: "לקוחות"
+    label_singular: "לקוח/ה"
+    description: "כרטיס לכל לקוח/ה. אם מישהו מבקש שנמחק את הפרטים שלו, מוחקים את הכרטיס (בתוך הכרטיס ← Delete entry)."
+    folder: "customers"
+    format: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: "{{year}}{{month}}{{day}}-{{fields.phone}}"
+    summary: "{{name}} · {{phone}} · {{city}}"
+    sortable_fields: ["name", "since", "city"]
+    view_groups:
+      - { label: "לפי מקור", field: source }
+    editor:
+      preview: false
+    fields:
+      - { name: name, label: "שם מלא", widget: string }
+      - { name: phone, label: "טלפון", widget: string, pattern: ['^[0-9+\-\s()]{9,}$', "מספר טלפון, למשל 050-1234567"] }
+      - { name: email, label: "מייל", widget: string, required: false }
+      - { name: city, label: "עיר", widget: string, required: false }
+      - { name: address, label: "כתובת למשלוח", widget: text, required: false }
+      - name: source
+        label: "הגיע/ה דרך"
+        widget: select
+        default: "האתר"
+        options: ["האתר", "אינסטגרם", "וואטסאפ", "המלצה", "תערוכה או יריד", "אחר"]
+      - name: contact_by
+        label: "מעדיף/ה שנחזור ב"
+        widget: select
+        required: false
+        options: ["WhatsApp", "Email"]
+      - { name: since, label: "לקוח/ה מאז", widget: datetime, default: "{{now}}", date_format: "DD.MM.YYYY", time_format: false }
+      - { name: notes, label: "הערות", widget: text, required: false, hint: "למשל: אוהבת את קולקציית הקינוחים, מחכה לצלחת ציפורים כחולה." }
