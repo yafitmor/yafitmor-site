@@ -1,0 +1,14 @@
+{
+  "serial": "20002",
+  "name": "Ice Cream Coupe",
+  "category": "dessert-plates",
+  "image": "images/ice-cream-plate.jpg",
+  "price": null,
+  "size": "",
+  "description": "From the Dessert collection: pink ice cream scoops in a glass coupe.",
+  "video": "https://www.instagram.com/yafit.mor/reel/Df7WyGOC0hA/",
+  "sold": false,
+  "hidden": false,
+  "date": "2026-12-05T12:00:00.000Z",
+  "reserved": false
+}

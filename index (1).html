@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>YAFIT MOR · ניהול האתר</title>
+  <style>
+    /* small touches so the panel feels like the studio */
+    body{background:#f7f5f1}
+    [class*="AppHeader"]{box-shadow:none!important;border-bottom:1px solid #dcd7cf}
+  </style>
+</head>
+<body>
+  <div style="position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;flex-direction:column;gap:8px">
+    <a href="/admin/crm/" target="_blank" rel="noopener" style="background:#1e1f20;color:#fff;font:500 14px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:12px 16px;text-decoration:none;border-radius:6px">לקוחות ורכישות ↗</a>
+    <a href="https://app.netlify.com/projects/yafitmor-site/forms" target="_blank" rel="noopener" style="background:#fff;color:#1e1f20;border:1px solid #1e1f20;font:500 14px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:11px 16px;text-decoration:none;border-radius:6px">בקשות מהאתר ↗</a>
+  </div>
+  <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
+  <script>
+    // תצוגה מקדימה של יצירה בתוך עמוד הניהול, בסגנון האתר
+    CMS.registerPreviewStyle("data:text/css," + encodeURIComponent(`
+      body{font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f7f5f1;color:#1e1f20;padding:24px}
+      .g{display:grid;grid-template-columns:minmax(0,320px);gap:28px}
+      .p img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#c9c6c0;display:block}
+      .p h3{margin:10px 0 0;font-size:17px}.p .m{color:#77746e;font-size:13px}
+      .p.sold img{opacity:.5}.p.hid{outline:2px dashed #c33;outline-offset:4px}
+    `));
+    const CATS={"main-plates":"Dinner Plates","dessert-plates":"Dessert Plates","3d-plates":"3D Plates","oval-plates":"Oval Serving Platters","trays":"Trays","planter-bags":"Planter Bags","pencil-bags":"Pencil Bags"};
+    const h=window.h||React.createElement;
+
+    // ---------- מספר סידורי: ספרת קולקציה + לפחות 4 ספרות, נקבע פעם אחת ולא משתנה ----------
+    const CATNUM={"main-plates":1,"dessert-plates":2,"3d-plates":3,"oval-plates":4,"trays":5,"planter-bags":6,"pencil-bags":7};
+    async function usedSerials(){
+      const out=new Set();
+      // 1) straight from the repo (includes pieces saved a moment ago)
+      try{
+        const u=JSON.parse(localStorage.getItem("decap-cms-user")||localStorage.getItem("netlify-cms-user")||"{}");
+        if(u.token){
+          const q='{repository(owner:"yafitmor",name:"yafitmor-site"){object(expression:"main:content/pieces"){... on Tree{entries{object{... on Blob{text}}}}}}}';
+          const r=await fetch("https://api.github.com/graphql",{method:"POST",headers:{Authorization:"bearer "+u.token,"Content-Type":"application/json"},body:JSON.stringify({query:q})});
+          const j=await r.json();
+          const es=(((j.data||{}).repository||{}).object||{}).entries;
+          if(!es)throw new Error("no data");
+          es.forEach(e=>{try{const s=JSON.parse(e.object.text).serial;if(s)out.add(String(s))}catch(_){}});
+          out.ok=true;
+        }
+      }catch(_){}
+      // 2) and from the live site, as a backup
+      try{const r=await fetch("/content/items.json?"+Date.now(),{cache:"no-store"});const j=await r.json();(j.items||[]).forEach(x=>{if(x.serial){out.add(String(x.serial));out.ok=true}})}catch(_){}
+      return out;
+    }
+    const SerialControl=createClass({
+      getInitialState(){return{busy:false,err:""}},
+      cur(){return (this.props.getEntry&&this.props.getEntry())||this.props.entry},
+      componentDidMount(){
+        // the collection is chosen in another field, so check it every moment
+        this._t=setInterval(()=>{const c=this.cur().getIn(["data","category"]);if(c!==this._cat){this._cat=c;this.fill()}},500);
+      },
+      componentWillUnmount(){clearInterval(this._t)},
+      async fill(){
+        const{value,onChange}=this.props;const entry=this.cur();
+        const d=CATNUM[entry.getIn(["data","category"])];
+        if(!d)return;
+        const v=value?String(value):"";
+        const isNew=!!entry.get("newRecord");
+        if(v&&!(isNew&&v[0]!==String(d)))return;           // already has a number: never change it
+        const run=(this._run||0)+1;this._run=run;
+        this.setState({busy:true,err:""});
+        const used=await usedSerials();
+        if(run!==this._run)return;
+        if(!used.ok){this.setState({busy:false,err:"לא הצלחתי לחשב מספר אוטומטית. אפשר להקליד ידנית (ספרת הקולקציה ואחריה 4 ספרות)."});return}
+        let max=0;used.forEach(s=>{if(s[0]===String(d)){const n=parseInt(s.slice(1),10);if(n>max)max=n}});
+        onChange(String(d)+String(max+1).padStart(4,"0"));
+        this.setState({busy:false});
+      },
+      render(){
+        const{value,forID,classNameWrapper,onChange,entry}=this.props;
+        const box={fontSize:"22px",letterSpacing:".08em",fontVariantNumeric:"tabular-nums",padding:"14px 16px",background:"#f7f5f1"};
+        if(this.state.err)return h("div",{className:classNameWrapper},
+          h("div",{style:{color:"#b3261e",fontSize:"13px",marginBottom:"6px"}},this.state.err),
+          h("input",{id:forID,value:value||"",inputMode:"numeric",onChange:e=>onChange(e.target.value.replace(/\D/g,"")),style:{width:"100%",fontSize:"18px",padding:"8px"}}));
+        if(value)return h("div",{id:forID,className:classNameWrapper,style:box},"No. "+value,
+          h("span",{style:{fontSize:"12px",letterSpacing:0,color:"#77746e",marginInlineStart:"12px"}},entry.get("newRecord")?"יישמר עם היצירה":"קבוע"));
+        return h("div",{id:forID,className:classNameWrapper,style:{...box,fontSize:"14px",color:"#77746e"}},
+          this.state.busy?"מחשב את המספר הבא…":"המספר ייקבע ברגע שתבחרי קולקציה");
+      }
+    });
+    CMS.registerWidget("serial",SerialControl,({value})=>h("span",null,value?"No. "+value:""));
+    CMS.registerPreviewTemplate("pieces",({entry,getAsset})=>{
+      const d=k=>entry.getIn(["data",k]);
+      const img=d("image");
+      return h("div",{className:"g"},h("div",{className:"p"+(d("sold")?" sold":"")+(d("hidden")?" hid":"")},
+        img?h("img",{src:getAsset(img).toString()}):h("div",{style:{aspectRatio:"4/5",background:"#c9c6c0"}}),
+        h("h3",null,d("name")||"(ללא שם)"),
+        d("serial")?h("div",{className:"m",style:{letterSpacing:".08em"}},"No. "+d("serial")):null,
+        h("div",{className:"m"},[CATS[d("category")]||"",d("price")?("₪"+d("price")):"Price on request",d("size")||""].filter(Boolean).join(" · ")),
+        d("description")?h("p",{style:{fontSize:"14px",color:"#77746e",margin:"6px 0 0"}},d("description")):null,
+        h("div",{className:"m",style:{marginTop:"8px",color:"#c33"}},[d("sold")?"נמכרה":"",d("hidden")?"מוסתרת מהאתר":""].filter(Boolean).join(" · "))
+      ));
+    });
+  </script>
+</body>
+</html>

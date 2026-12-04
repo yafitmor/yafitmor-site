@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yafit Mor · Ceramics</title>
+<style>
+/* VOICE: an atelier, not a shop — the artist's story first, then the pieces, like the great hand-painted houses of Milan and Paris.
+   IDEA: a gallery wall with a fixed catalogue index beside it; each piece hangs alone with a small caption.
+   PICTURE: the works on concrete, as in the studio's own photographs; the artist's portrait opens the site.
+   COLOUR and TYPE: ivory glaze, concrete grey, graphite ink, peacock slate accent; Instagram’s own web font stack (system sans), Cormorant for the Latin mark.
+   LAYOUT: fixed side menu (drawer on phones), main column: about, collections, pieces, purchase terms. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f1,#141413);--side:light-dark(#efece6,#1a1918);--ink:light-dark(#1e1f20,#ecebe7);--soft:light-dark(#77746e,#9d9992);--line:light-dark(#dcd7cf,#302e2b);--acc:light-dark(#34495a,#9fb3c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit;text-decoration:none}
+.lat{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:300;letter-spacing:.02em}
+.concrete{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(circle at 35% 25%,light-dark(#d6d3ce,#34332f),light-dark(#b4b1ab,#232220))}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.shell{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);border-inline-end:1px solid var(--line);padding:40px 34px;display:flex;flex-direction:column;gap:34px}
+.brand b{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:.12em;line-height:1}
+.brand small{display:block;font-size:12px;color:var(--soft);margin-top:8px;letter-spacing:.06em}
+.brand .tag{text-transform:uppercase;letter-spacing:.14em;font-size:11px;line-height:1.5}
+.grp{font-size:12px;color:var(--soft);margin:0 0 8px;letter-spacing:.04em}
+.menu a{display:flex;justify-content:space-between;align-items:center;min-height:38px;font-size:16px;border-bottom:1px solid transparent;transition:color .2s}
+.menu a:hover{color:var(--acc)}
+.menu a.on{font-weight:500}
+.menu a.on::after{content:"";width:18px;height:1px;background:var(--ink)}
+.side-foot{margin-top:auto;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.side-foot a{min-height:32px;display:inline-flex;align-items:center}
+.mbar{display:none}
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .mbar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;background:var(--side);border-bottom:1px solid var(--line);padding:calc(14px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 14px max(20px,env(safe-area-inset-left))}
+  .mbar .brand b{font-size:22px}.mbar .brand small{display:block;margin-top:5px;font-size:10px;letter-spacing:.12em}
+  .mbar button{font:inherit;font-size:15px;background:none;border:1px solid var(--ink);color:var(--ink);min-height:44px;padding:0 18px;cursor:pointer}
+  aside{position:fixed;inset:0;height:100dvh;z-index:6;transform:translateX(-100%);transition:transform .35s;padding-top:28px}
+  aside.open{transform:none}
+}
+.close{display:none}
+@media(max-width:900px){.close{display:inline-flex;align-self:flex-start;font:inherit;font-size:14px;background:none;border:0;color:var(--soft);min-height:44px;cursor:pointer;padding:0}}
+</style>
+<a class="skip" href="#view">Skip to content</a>
+<div class="mbar"><a class="brand" href="#about"><b>YAFIT MOR</b><small class="tag">Every piece is one of one · Handmade</small></a><span class="mright"><a class="cartbtn" href="#request" aria-label="Your request">Request <span class="cc" aria-live="polite">0</span></a><button id="openM" aria-expanded="false" aria-controls="side">Menu</button></span></div>
+<div class="shell">
+<aside id="side">
+  <button class="close" id="closeM">Close ✕</button>
+  <a class="brand" href="#about"><b>YAFIT MOR</b><small class="tag">Every piece is one of one<br>Handmade</small></a>
+  <nav class="menu" aria-label="Studio"><p class="grp">Studio</p><a href="#about">About the artist</a><a href="#terms">Ordering &amp; pickup</a><a href="#contact">Contact</a><a href="#request">Your request <span class="cc pill" aria-live="polite">0</span></a></nav>
+  <nav class="menu" aria-label="Collections" id="catMenu"><p class="grp">Collections</p></nav>
+  <div class="side-foot"><a id="igSide" href="https://www.instagram.com/yafit.mor/" target="_blank" rel="noopener">Instagram · @yafit.mor</a><a id="waSide" href="#contact">WhatsApp</a><a id="mailSide" href="#contact">Email</a></div>
+</aside>
+
+<main>
+<style>
+.pad{padding:clamp(36px,5.5vw,88px) clamp(20px,5vw,80px)}
+.view{max-width:1280px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:start}
+.portrait{aspect-ratio:4/5;position:relative;margin:0}
+.portrait svg,.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait figcaption{position:absolute;bottom:14px;inset-inline-start:14px;font-size:12px;background:var(--bg);padding:2px 10px}
+.kicker{font-size:13px;color:var(--soft);letter-spacing:.04em}
+.about h1{font-size:clamp(40px,5vw,64px);margin:10px 0 26px}
+.lead{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:clamp(20px,2vw,24px);line-height:1.5;margin:0 0 22px}
+.about p{margin:0 0 16px;max-width:36em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:30px}
+.facts div{padding:16px 0 0}
+.facts b{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:600;font-size:clamp(28px,3vw,38px);line-height:1.1}
+.facts span{font-size:13px;color:var(--soft)}
+.birth{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);border-top:1px solid var(--line);margin-top:clamp(48px,7vw,96px);padding-top:clamp(32px,4vw,56px)}
+.birth blockquote{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:clamp(26px,3vw,36px);line-height:1.25}
+.birth p{margin:0 0 16px;color:var(--soft)}
+.tl{display:inline-block;border-bottom:1px solid var(--ink);padding-bottom:2px;font-weight:400;font-size:15px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--ink);margin-top:clamp(48px,7vw,96px)}
+.sec-h h2{font-size:clamp(28px,3.4vw,40px)}
+.note{font-size:13px;color:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:34px 22px;margin-top:30px}
+.tile .img{aspect-ratio:4/5;position:relative;overflow:hidden}
+.tile .img svg,.tile .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.tile:hover .img svg,.tile:hover .img img{transform:scale(1.04)}
+.tile b{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:600;font-size:19px;margin-top:12px;line-height:1.3}
+.tile span{font-size:13px;color:var(--soft)}
+@media(max-width:760px){.about,.birth{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr 1fr}.facts b{font-size:26px}}
+</style>
+<style>
+.back{display:inline-flex;min-height:44px;align-items:center;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:56px 28px;margin-top:36px}
+.piece .img{aspect-ratio:4/5;position:relative;overflow:hidden}
+.piece .img img,.piece .img svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.piece .img img{transition:transform .8s}.piece:hover .img img{transform:scale(1.03)}
+.flag{position:absolute;top:14px;inset-inline-start:14px;font-size:12px;background:var(--bg);padding:2px 10px}
+.meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:16px}
+.meta h3{font-size:21px}
+.price{font-size:17px;white-space:nowrap;font-weight:400}
+.size{font-size:14px;color:var(--soft);margin:2px 0 0}
+.sn{font-size:12px;letter-spacing:.08em;color:var(--soft);margin:4px 0 0;font-variant-numeric:tabular-nums}
+.desc{font-size:15px;color:var(--soft);margin:4px 0 0;line-height:1.6}
+.tbd{font-size:14px;color:var(--soft);font-weight:300}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-top:6px;font-size:14px;font-weight:400}
+.links a,.links span{display:inline-block;border-bottom:1px solid var(--ink);padding:10px 0 3px;line-height:1.2}
+.links .muted{color:var(--soft);border-color:var(--line)}
+.sold .img{opacity:.55}
+.empty{padding:60px 0;color:var(--soft);border-bottom:1px solid var(--line)}
+.terms dl{margin:30px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 40px;max-width:760px}
+.terms dt,.terms dd{padding:20px 0;border-bottom:1px solid var(--line);margin:0}
+.terms dt{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:20px;white-space:nowrap}
+.terms dd{color:var(--soft)}
+.contact{margin-top:32px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cta.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:400}
+.num{direction:ltr;unicode-bidi:isolate;font-size:17px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);border-top:1px solid var(--line);margin-top:clamp(56px,8vw,110px);padding-top:22px}
+
+
+/* responsive polish: desktop width, tablet, phone */
+.pad>*{max-width:1280px;margin-inline:auto}
+@media(min-width:1600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(hover:none){.tile:hover .img svg,.tile:hover .img img,.piece:hover .img img{transform:none}}
+@media(min-width:601px) and (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;margin-top:22px}
+  .tile b{font-size:15px;margin-top:8px}.tile span{font-size:12px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px;margin-top:22px}
+  .meta{flex-direction:column;align-items:flex-start;gap:2px;margin-top:10px}
+  .meta h3{font-size:16px;line-height:1.25}.price{font-size:14px}.tbd{font-size:12px}
+  .desc{font-size:13px;line-height:1.5}
+  .links{flex-direction:column;gap:0;font-size:13px}
+  .links a,.links span{padding:12px 0 3px;align-self:flex-start}
+  .flag{top:8px;inset-inline-start:8px;font-size:11px}
+  .about h1{font-size:40px;margin:6px 0 18px}.lead{font-size:19px}
+  .facts b{font-size:24px}.facts span{font-size:12px;line-height:1.35;display:block;padding-inline-end:6px}
+  .birth blockquote{font-size:24px}
+  .sec-h h2{font-size:26px}
+  .foot{flex-direction:column;gap:6px}
+  .terms dl{margin-top:20px}.cta{width:100%;justify-content:center}
+}
+
+@media(max-width:600px){.terms dl{grid-template-columns:1fr}.terms dt{border:0;padding-bottom:0}}
+</style>
+
+<style>
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px}
+.skip:focus{left:8px}
+.mright{display:flex;gap:10px;align-items:center}
+.cartbtn{font-size:14px;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 4px}
+.cc{display:inline-flex;min-width:22px;height:22px;align-items:center;justify-content:center;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;padding:0 6px}
+.cc.pill{margin-inline-start:auto}
+.cc[data-n="0"]{background:transparent;color:var(--soft);border:1px solid var(--line)}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}.flinks a{border-bottom:1px solid var(--line)}
+.addbtn{font:inherit;font-size:14px;font-weight:500;background:var(--ink);color:var(--bg);border:1px solid var(--ink);min-height:40px;padding:0 16px;cursor:pointer;margin-top:12px}
+.addbtn.in{background:transparent;color:var(--ink)}
+.addbtn:disabled{opacity:.45;cursor:default}
+.flag.res{background:var(--acc);color:#fff}
+.req{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:28px;align-items:start}
+.rlist{display:flex;flex-direction:column;gap:14px}
+.ritem{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.ritem img,.ritem .ph{width:72px;height:90px;object-fit:cover;display:block}
+.ritem b{display:block;font-weight:500}.ritem small{color:var(--soft);font-size:13px}
+.ritem button{font:inherit;font-size:13px;background:none;border:0;border-bottom:1px solid var(--soft);color:var(--soft);cursor:pointer;min-height:36px}
+.rtotal{display:flex;justify-content:space-between;font-size:15px;padding-top:6px}
+.rtotal small{color:var(--soft);display:block;font-size:12px}
+.rform{display:flex;flex-direction:column;gap:14px}
+.rform label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.rform input,.rform select,.rform textarea{font:inherit;font-size:16px;font-weight:400;padding:11px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0}
+.rform textarea{min-height:90px;resize:vertical}
+.rform .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rform .chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:14px;line-height:1.5}
+.rform .chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.notice{border:1px solid var(--ink);padding:16px 18px;font-size:14px;line-height:1.65}
+.notice p{margin:0 0 8px}.notice p:last-child{margin:0}
+.notice .he{direction:rtl;text-align:right;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.err{color:#b3261e;font-size:14px;min-height:1em}
+.thanks{max-width:720px}
+.thanks h1{font-size:clamp(34px,4.4vw,52px);margin:10px 0 18px}
+.legal{max-width:760px}
+.legal h1{font-size:clamp(30px,3.6vw,44px);margin:0 0 10px}
+.legal h2{font-size:20px;margin:28px 0 8px}
+.legal p,.legal li{line-height:1.75}
+.legal ul{padding-inline-start:20px;margin:6px 0}
+.legal .he{direction:rtl;text-align:right}
+.legal hr{border:0;border-top:1px solid var(--line);margin:44px 0}
+.fill{background:light-dark(#fff3c4,#4a3f10);padding:0 4px}
+.a11y-btn{position:fixed;right:16px;bottom:16px;z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:#1f3a5f;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.a11y-panel{position:fixed;right:16px;bottom:80px;z-index:41;width:min(320px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.a11y-panel[hidden]{display:none}
+.a11y-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.a11y-panel button{font:inherit;font-size:14px;min-height:44px;cursor:pointer;background:var(--bg);color:var(--ink);border:1px solid var(--line);text-align:start;padding:0 12px}
+.a11y-h button{border:0;min-width:44px;text-align:center}
+.a11y-size{display:grid;grid-template-columns:1fr 64px 64px;gap:8px;align-items:center;font-size:14px}
+.a11y-size button{text-align:center}
+.a11y-opt[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.a11y-foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:4px}
+.a11y-foot a{border-bottom:1px solid var(--ink)}
+html.a-contrast{--bg:#fff;--side:#fff;--ink:#000;--soft:#1a1a1a;--line:#000;--acc:#003a8c;color-scheme:light}
+html.a-contrast .concrete{background:#ddd}
+html.a-gray .shell,html.a-gray .a11y-panel{filter:grayscale(1)}
+html.a-links a{text-decoration:underline!important;text-underline-offset:3px}
+html.a-links a:not(.cta):not(.brand){color:#0047ab!important}
+html.a-readable body,html.a-readable h1,html.a-readable h2,html.a-readable h3,html.a-readable .brand b{font-family:Arial,Helvetica,sans-serif!important;letter-spacing:.02em}
+html.a-readable body{line-height:1.9}
+html.a-still *,html.a-still *::before,html.a-still *::after{animation:none!important;transition:none!important}
+@media(max-width:760px){.req{grid-template-columns:1fr}.rform .two{grid-template-columns:1fr}}
+@media(max-width:900px){.cartbtn{font-size:13px}}
+</style>
+<div class="pad"><div class="view" id="view" tabindex="-1"></div>
+<footer class="foot"><span class="lat">© YAFIT MOR · Handmade in Israel</span><span class="flinks"><a href="#contact">Contact</a><a href="#policy">Terms &amp; privacy</a><a href="#accessibility">Accessibility statement</a></span></footer>
+</div>
+</main>
+</div>
+
+<button class="a11y-btn" id="a11yBtn" aria-expanded="false" aria-controls="a11yPanel" aria-label="Accessibility options">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2" fill="currentColor"/><path d="M4 8.2l8 1.6 8-1.6M12 9.8v4.6M12 14.4l-3.6 7M12 14.4l3.6 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Accessibility options" hidden>
+  <div class="a11y-h"><b>Accessibility · נגישות</b><button id="a11yClose" aria-label="Close">✕</button></div>
+  <div class="a11y-size"><span>Text size</span><button id="aMinus" aria-label="Smaller text">A−</button><button id="aPlus" aria-label="Larger text">A+</button></div>
+  <button class="a11y-opt" data-k="contrast" aria-pressed="false">High contrast · ניגודיות גבוהה</button>
+  <button class="a11y-opt" data-k="gray" aria-pressed="false">Grayscale · גווני אפור</button>
+  <button class="a11y-opt" data-k="links" aria-pressed="false">Highlight links · הדגשת קישורים</button>
+  <button class="a11y-opt" data-k="readable" aria-pressed="false">Readable font · גופן קריא</button>
+  <button class="a11y-opt" data-k="still" aria-pressed="false">Stop animations · עצירת אנימציות</button>
+  <div class="a11y-foot"><button id="aReset">Reset · איפוס</button><a href="#accessibility">Accessibility statement</a></div>
+</div>
+
+<!-- Netlify reads this hidden form at publish time, so request submissions are collected and emailed -->
+<form name="piece-request" netlify netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="name"><input name="phone"><input name="email"><input name="city">
+  <input name="contact_by"><input name="pickup"><textarea name="notes"></textarea>
+  <textarea name="pieces"></textarea><input name="estimated_total"><input name="consent"><input name="add_customer"><input name="add_purchase">
+</form>
+
+<script>
+{
+/* התוכן (יצירות, מחירים, טקסטים, וואטסאפ) נערך מעמוד הניהול: yafitmor.com/admin
+   הוא נשמר בקבצים content/items.json ו-content/settings.json. */
+let CONFIG={whatsapp:"",instagram:"https://www.instagram.com/yafit.mor/"},ITEMS=[];
+const CATEGORIES = [
+  {id:"main-plates",    name:"Dinner Plates",       shape:"plate"},
+  {id:"dessert-plates", name:"Dessert Plates",      shape:"small"},
+  {id:"3d-plates",      name:"3D Plates",           shape:"relief"},
+  {id:"oval-plates",    name:"Oval Serving Platters",shape:"oval"},
+  {id:"trays",          name:"Trays",               shape:"tray"},
+  {id:"planter-bags",   name:"Planter Bags",        shape:"bag"},
+  {id:"pencil-bags",    name:"Pencil Bags",         shape:"pencil"}
+];
+
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const view=document.getElementById("view");
+/* drawings in the studio's style, shown until real photos are added:
+   ivory glazed forms on concrete with graphite line motifs */
+const G=`fill="none" stroke="#2a2a2a" stroke-width="1.3" stroke-linecap="round"`;
+const plate=(rx,ry)=>`<ellipse cx="206" cy="262" rx="${rx}" ry="${ry}" fill="#000" opacity=".18" filter="url(#b)"/><ellipse cx="200" cy="250" rx="${rx}" ry="${ry}" fill="url(#gl)"/><ellipse cx="200" cy="250" rx="${rx-14}" ry="${ry-14}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><ellipse cx="160" cy="190" rx="${rx*.3}" ry="${ry*.12}" fill="#fff" opacity=".45" transform="rotate(-30 160 190)"/>`;
+const sig=`<path d="M262 318l6-4m-2 6l8-6" ${G} stroke-width=".8"/>`;
+function line(shape){
+  const s={
+    plate:plate(128,128)+`<path d="M200 345V175M200 230q-34-6-46-34M200 205q30-4 40-30M200 265q-26 2-40-18" ${G}/><path d="M154 196l-14-22 22 10zM240 175l10-26 2 24z" fill="#c9824a" opacity=".85"/>`+sig,
+    small:plate(104,104)+`<path d="M160 270l40-46 44 20v26z" fill="#f3ddd8" stroke="#2a2a2a" stroke-width="1.1"/><path d="M160 258l84 0" stroke="#d98c8c" stroke-width="5"/><path d="M200 224l44 20" ${G}/><circle cx="218" cy="226" r="9" fill="#b8403b"/>`+sig,
+    relief:plate(128,128)+`<ellipse cx="186" cy="238" rx="38" ry="28" fill="#e9cf6a" stroke="#8a7a30" stroke-width="1"/><ellipse cx="228" cy="276" rx="26" ry="20" fill="#e3c55a" stroke="#8a7a30" stroke-width="1"/><path d="M176 214q-6-18 12-22q4 16-12 22z" fill="#6f8a55"/>`+sig,
+    oval:plate(96,150)+`<path d="M210 380q-6-90 6-200M216 180l-6-10m6 22l-8-8m8 20l-9-6m9 18l-8-4M196 370q-14-80-6-150M190 220l-6-8m6 20l-7-6m7 18l-8-4" ${G}/><path d="M216 168q2-10 0-20M190 212q-2-10 0-16" stroke="#8a7fb0" stroke-width="4" stroke-linecap="round"/>`+sig,
+    tray:plate(140,108)+`<path d="M200 330v-70M200 260q-30-40-12-96q12-12 24 0q18 56-12 96M200 260q-14-40-6-96M200 260q14-40 6-96" ${G}/>`+sig,
+    bag:`<ellipse cx="206" cy="372" rx="96" ry="10" fill="#000" opacity=".22" filter="url(#b)"/><path d="M128 220h144l10 150H118z" fill="#1d1d1d"/><path d="M160 220q40-70 80 0" fill="none" stroke="#1d1d1d" stroke-width="14"/><path d="M128 300h154" stroke="#333" stroke-width="2"/><path d="M128 302${Array.from({length:16},(_,i)=>`M${132+i*9.5} 302v64`).join("")}" stroke="#3a3a3a" stroke-width="2"/><path d="M188 222v-70q12-16 24 0v70" fill="#5f7d5a"/><path d="M188 186h-14q-8 0-8-8v-24M212 178h12q8 0 8-8v-18" fill="none" stroke="#5f7d5a" stroke-width="12" stroke-linecap="round"/>`,
+    pencil:`<ellipse cx="206" cy="372" rx="90" ry="10" fill="#000" opacity=".22" filter="url(#b)"/><path d="M134 236h132l8 134H126z" fill="url(#gl)" stroke="#2a2a2a" stroke-width="1"/><path d="M168 236q32-56 64 0" fill="none" stroke="#e9e3d6" stroke-width="12"/><path d="M152 236v-0M150 250h100M150 262h100" ${G} stroke-width=".9"/><path d="M182 240l-6-96 8-10 8 10 2 96M214 240l6-84 8-8 6 12-6 80" fill="#e9e3d6" stroke="#2a2a2a" stroke-width="1"/>`
+  }[shape];
+  return s;
+}
+const DEFS=`<defs><radialGradient id="gl" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#fbf8f1"/><stop offset=".7" stop-color="#eee7d8"/><stop offset="1" stop-color="#ddd4c2"/></radialGradient><filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter></defs>`;
+const svg=(shape)=>`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${DEFS}${line(shape)}</svg>`;
+
+
+const src=p=>/^(https?:|\/)/.test(p)?p:(p.includes("/")?p:"images/"+p);
+const hasWa=()=>/^\d{9,15}$/.test(CONFIG.whatsapp);
+const hasMail=()=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(CONFIG.email||"");
+const mailLink=(subj)=>`mailto:${CONFIG.email}?subject=${encodeURIComponent(subj||"Hello from yafitmor.com")}`;
+const waLink=msg=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+const fmtNum=n=>n.replace(/^972/,"0").replace(/^(\d{3})(\d{3})(\d+)$/,"$1-$2-$3");
+const avail=c=>ITEMS.filter(x=>x.cat===c.id&&!x.sold).length;
+const paras=t=>String(t||"").split(/\n\s*\n/).filter(Boolean).map(x=>`<p>${esc(x.trim())}</p>`).join("");
+
+document.getElementById("catMenu").insertAdjacentHTML("beforeend",CATEGORIES.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join(""));
+
+function about(){
+  const S=CONFIG;
+  const portrait=S.portrait?`<img src="${esc(src(S.portrait))}" alt="${esc(S.about_name||"The artist")}">${S.portrait_caption?`<figcaption>${esc(S.portrait_caption)}</figcaption>`:""}`:svg("plate");
+  view.innerHTML=`
+  <section class="about">
+    <figure class="portrait concrete">${portrait}</figure>
+    <div>
+      <span class="kicker">About the artist</span>
+      <h1>${esc(S.about_name||"Yafit Mor")}</h1>
+      ${S.about_lead?`<p class="lead">${esc(S.about_lead)}</p>`:""}
+      ${paras(S.about_body)}
+      ${(S.facts||[]).length?`<div class="facts" style="grid-template-columns:repeat(${Math.min(S.facts.length,4)},minmax(0,1fr))">${S.facts.map(f=>`<div><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join("")}</div>`:""}
+    </div>
+  </section>
+  ${S.story_title||S.story_text?`<section class="birth">
+    <blockquote>${esc(S.story_title||"")}</blockquote>
+    <div>${paras(S.story_text)}
+    <a class="tl" href="${esc(S.instagram)}" target="_blank" rel="noopener">All videos on Instagram →</a></div>
+  </section>`:""}
+  <div class="sec-h"><h2>Collections</h2></div>
+  <div class="tiles">${CATEGORIES.map(c=>{const n=avail(c);const f=ITEMS.find(x=>x.cat===c.id&&x.image);const pic=f?`<img src="${esc(src(f.image))}" alt="${esc(c.name)}" loading="lazy">`:svg(c.shape);return `<a class="tile" href="#${c.id}"><div class="img concrete">${pic}</div><b>${esc(c.name)}</b><span>${n?n+(n===1?" piece available":" pieces available"):"Coming soon"}</span></a>`}).join("")}</div>`;
+}
+
+
+const keyOf=it=>String(it.serial||it.image||it.name);
+let CART=[];try{CART=JSON.parse(localStorage.getItem("ym-request")||"[]")}catch(e){CART=[]}
+const saveCart=()=>{try{localStorage.setItem("ym-request",JSON.stringify(CART))}catch(e){}document.querySelectorAll(".cc").forEach(e=>{e.textContent=CART.length;e.dataset.n=CART.length})};
+const inCart=it=>CART.includes(keyOf(it));
+const cartItems=()=>CART.map(k=>ITEMS.find(x=>keyOf(x)===k)).filter(Boolean);
+const catName=id=>(CATEGORIES.find(c=>c.id===id)||{}).name||"";
+let LEGAL={};
+const tok=t=>String(t||"").replace(/\{\{(\w+)\}\}/g,(m,k)=>{const v=(LEGAL[k]||"").trim();return v?v:"\u0000"+k+"\u0001"});
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\u0000(\w+)\u0001/g,(m,k)=>`<span class="fill">[${FILL[k]||k}]</span>`);
+const FILL={contact_whatsapp:"להשלמה: וואטסאפ",business_name:"להשלמה: שם העסק",business_id:"להשלמה: מספר עוסק",studio_city:"להשלמה: עיר",contact_email:"להשלמה: מייל",access_name:"להשלמה: שם",access_phone:"להשלמה: טלפון",access_email:"להשלמה: מייל",updated:"להשלמה: תאריך"};
+function md(t){
+  const out=[];let list=false;
+  for(const raw of tok(t).split("\n")){
+    const l=raw.trim();
+    if(/^- /.test(l)){if(!list){out.push("<ul>");list=true}out.push(`<li>${inl(l.slice(2))}</li>`);continue}
+    if(list){out.push("</ul>");list=false}
+    if(!l)continue;
+    if(/^### /.test(l))out.push(`<h3>${inl(l.slice(4))}</h3>`);
+    else if(/^## /.test(l))out.push(`<h2>${inl(l.slice(3))}</h2>`);
+    else if(/^# /.test(l))out.push(`<h1>${inl(l.slice(2))}</h1>`);
+    else out.push(`<p>${inl(l)}</p>`);
+  }
+  if(list)out.push("</ul>");
+  return out.join("");
+}
+const NOTICE=`<div class="notice" role="note"><p><b>Please note:</b> this is a request only, not an order or a confirmed purchase. Yafit will get back to you in the coming days to continue. A sale is confirmed only after coordination with Yafit on WhatsApp or by email, and after payment. The piece you selected may no longer be available, and sending this request creates no obligation.</p>
+<p class="he" lang="he" dir="rtl"><b>חשוב לדעת:</b> זוהי בקשה בלבד, ולא הזמנה או רכישה מאושרת. יפית תחזור אלייך בימים הקרובים להמשך. אישור המכירה ייעשה רק לאחר תיאום עם יפית בוואטסאפ או במייל, ולאחר ביצוע התשלום. ייתכן שהפריט שסימנת כבר לא יהיה במלאי, ואין בשליחת הבקשה כל התחייבות.</p></div>`;
+
+function category(c){
+  const list=ITEMS.filter(x=>x.cat===c.id);
+  view.innerHTML=`<a class="back" href="#about">← Back to the studio</a>
+  <div class="sec-h" style="margin-top:8px"><h2>${esc(c.name)}</h2><span class="note">${list.length} ${list.length===1?"piece":"pieces"}</span></div>
+  ${list.length?`<div class="grid">${list.map(it=>{
+    const pr=it.price!=null&&it.price!=="";const msg=`Hi Yafit, I saw on your site and would like to order: ${c.name}, ${it.name}${pr?` (₪${it.price})`:""}. Is it available?`;
+    const k=esc(keyOf(it));
+    const btn=it.sold?`<button class="addbtn" disabled>Sold</button>`:it.reserved?`<button class="addbtn" disabled>Reserved</button>`:inCart(it)?`<button class="addbtn in" data-k="${k}" aria-pressed="true">✓ In your request · Remove</button>`:`<button class="addbtn" data-k="${k}" aria-pressed="false">Add to request</button>`;
+    const vid=it.video?`<a href="${esc(it.video)}" target="_blank" rel="noopener">Making-of video →</a>`:"";
+    const img=it.image?`<img src="${esc(src(it.image))}" alt="${esc(it.name)}" loading="lazy">`:svg(c.shape);
+    const flag=it.sold?'<span class="flag">Sold</span>':it.reserved?'<span class="flag res">Reserved</span>':'';
+    return `<article class="piece${it.sold?" sold":""}"><div class="img concrete">${img}${flag}</div>
+      <div class="meta"><h3>${esc(it.name)}</h3><span class="price">${pr?"₪"+esc(it.price):'<span class="tbd">Price on request</span>'}</span></div>
+      ${it.serial?`<p class="sn">No. ${esc(it.serial)}</p>`:""}${it.desc?`<p class="desc">${esc(it.desc)}</p>`:""}${it.size?`<p class="size">${esc(it.size)}</p>`:""}<div class="links">${vid}</div>${btn}</article>`}).join("")}</div>
+  <p class="note" style="margin-top:36px">Selected pieces wait in <a href="#request" style="border-bottom:1px solid var(--ink)">your request</a>. Nothing is charged on this site.</p>`
+  :`<div class="empty">New pieces in this collection are coming soon.</div>`}`;
+  view.querySelectorAll(".addbtn[data-k]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.k,i=CART.indexOf(k);
+    if(i>=0)CART.splice(i,1);else CART.push(k);
+    saveCart();
+    const on=CART.includes(k);b.classList.toggle("in",on);b.setAttribute("aria-pressed",on);
+    b.textContent=on?"✓ In your request · Remove":"Add to request";
+  }));
+}
+
+function request(){
+  CART=CART.filter(k=>{const it=ITEMS.find(x=>keyOf(x)===k);return it&&!it.sold});saveCart();
+  const list=cartItems();
+  const priced=list.filter(x=>x.price!=null&&x.price!=="");
+  const total=priced.reduce((s,x)=>s+Number(x.price||0),0);
+  view.innerHTML=`<a class="back" href="#about">← Keep browsing</a>
+  <div class="sec-h" style="margin-top:8px"><h2>Your request</h2><span class="note">${list.length} ${list.length===1?"piece":"pieces"}</span></div>
+  ${list.length?`<div class="req">
+    <div>
+      <div class="rlist">${list.map(it=>`<div class="ritem">${it.image?`<img src="${esc(src(it.image))}" alt="">`:`<span class="ph concrete"></span>`}
+        <div><b>${esc(it.name)}</b><small>${it.serial?"No. "+esc(it.serial)+" · ":""}${esc(catName(it.cat))}${it.reserved?" · Reserved":""}</small></div>
+        <div style="text-align:end"><div>${it.price!=null&&it.price!==""?"₪"+esc(it.price):'<small>Price on request</small>'}</div><button data-rm="${esc(keyOf(it))}" aria-label="Remove ${esc(it.name)}">Remove</button></div></div>`).join("")}</div>
+      <div class="rtotal"><span>Estimated total<small>Final price is confirmed when we coordinate</small></span><b>${priced.length?"₪"+total+(priced.length<list.length?" +":""):"To be confirmed"}</b></div>
+    </div>
+    <form class="rform" id="rform" novalidate>
+      <p style="margin:0">Leave your details and Yafit will get back to you.</p>
+      <label>Full name *<input name="name" autocomplete="name" required></label>
+      <div class="two"><label>Phone (WhatsApp) *<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email"></label></div>
+      <div class="two"><label>City<input name="city" autocomplete="address-level2"></label>
+      <label>Best way to reach you<select name="contact_by"><option>WhatsApp</option><option>Email</option></select></label></div>
+      <label>Pickup<select name="pickup"><option>Self pickup from the studio</option><option>My own courier, by arrangement</option></select></label>
+      <label>Notes<textarea name="notes" placeholder="Anything Yafit should know"></textarea></label>
+      ${NOTICE}
+      <label class="chk"><input type="checkbox" name="consent" required><span>I have read the <a href="#policy" style="border-bottom:1px solid var(--ink)">terms &amp; privacy</a> and understand this is a request only. · קראתי את התקנון ואני מבין/ה שזו בקשה בלבד.</span></label>
+      <input name="bot-field" hidden tabindex="-1" autocomplete="off">
+      <p class="err" id="rerr" role="alert"></p>
+      <button class="cta" type="submit" style="justify-content:center;border:0;cursor:pointer;font:inherit">Send request</button>
+    </form></div>`
+  :`<div class="empty">Your request is empty. Browse the collections and tap “Add to request” on the pieces you love.</div>`}`;
+  view.querySelectorAll("[data-rm]").forEach(b=>b.addEventListener("click",()=>{CART=CART.filter(k=>k!==b.dataset.rm);saveCart();request()}));
+  const f=document.getElementById("rform");if(!f)return;
+  f.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const err=document.getElementById("rerr");err.textContent="";
+    const d=new FormData(f);
+    if(!String(d.get("name")||"").trim()||!String(d.get("phone")||"").trim()){err.textContent="Please fill in your name and phone.";return}
+    if(!d.get("consent")){err.textContent="Please confirm you have read the terms.";return}
+    const lines=list.map(it=>`• ${it.serial?"No. "+it.serial+" | ":""}${it.name} | ${catName(it.cat)} | ${it.price!=null&&it.price!==""?"₪"+it.price:"price on request"}${it.video?" | "+it.video:""}`).join("\n");
+    const body=new URLSearchParams({"form-name":"piece-request","bot-field":d.get("bot-field")||"",name:d.get("name"),phone:d.get("phone"),email:d.get("email")||"",city:d.get("city")||"",contact_by:d.get("contact_by"),pickup:d.get("pickup"),notes:d.get("notes")||"",pieces:lines,estimated_total:priced.length?"₪"+total+(priced.length<list.length?" + pieces with price on request":""):"price on request",consent:"Read terms; understands this is a request only"});
+    const crm=(col,o)=>location.origin+"/admin/crm/#/collections/"+col+"/new?"+new URLSearchParams(o).toString().replace(/\+/g,"%20");
+    const est=priced.length?"₪"+total+(priced.length<list.length?" + price on request":""):"price on request";
+    body.set("add_customer",crm("customers",{name:d.get("name"),phone:d.get("phone"),email:d.get("email")||"",city:d.get("city")||"",contact_by:d.get("contact_by")||"",source:"האתר"}));
+    body.set("add_purchase",crm("orders",{customer:d.get("name"),status:"בקשה חדשה",delivery:/courier/i.test(d.get("pickup")||"")?"שליח":"איסוף עצמי מהסטודיו",request:lines+"\nEstimated: "+est+"\nPickup: "+(d.get("pickup")||"")+(d.get("notes")?"\nNotes: "+d.get("notes"):"")}));
+    const btn=f.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="Sending…";
+    try{
+      const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});
+      if(!r.ok)throw r.status;
+      try{sessionStorage.setItem("ym-thanks",JSON.stringify({name:String(d.get("name")).split(" ")[0],n:list.length}))}catch(e){}
+      CART=[];saveCart();location.hash="thank-you";
+    }catch(x){btn.disabled=false;btn.textContent="Send request";err.textContent="Something went wrong and the request was not sent. Please try again, or contact Yafit on WhatsApp or by email."}
+  });
+}
+
+function thanks(){
+  let t={};try{t=JSON.parse(sessionStorage.getItem("ym-thanks")||"{}")}catch(e){}
+  const wa=(hasWa()?`<a class="cta" href="${waLink("Hi Yafit, I just sent a request on your site")}" target="_blank" rel="noopener">Message Yafit on WhatsApp</a>`:"")+(hasMail()?`<a class="cta ghost" href="${mailLink("My request on yafitmor.com")}">Email Yafit</a>`:"");
+  view.innerHTML=`<section class="thanks"><span class="kicker">Request sent · הבקשה נשלחה</span>
+  <h1>Thank you${t.name?", "+esc(t.name):""}.</h1>
+  <p class="lead">Your request has been sent to Yafit. She will get back to you in the coming days.</p>
+  <p lang="he" dir="rtl" style="text-align:right;font-size:18px">תודה! הבקשה שלך נשלחה ליפית, והיא תחזור אלייך בימים הקרובים.</p>
+  ${NOTICE}
+  <div class="contact">${wa}<a class="tl" href="#about">Back to the studio</a></div></section>`;
+}
+
+function policy(){view.innerHTML=`<section class="legal"><div class="he" lang="he" dir="rtl">${md(LEGAL.terms_he)}</div><hr><div lang="en">${md(LEGAL.terms_en)}</div></section>`}
+function access(){view.innerHTML=`<section class="legal"><div class="he" lang="he" dir="rtl">${md(LEGAL.access_he)}</div><hr><div lang="en">${md(LEGAL.access_en)}</div></section>`}
+
+function terms(){
+  view.innerHTML=`<section class="terms"><span class="kicker">Information</span><h1 style="font-size:clamp(36px,4.4vw,56px);margin-top:10px">Ordering &amp; pickup</h1>
+  <dl>${(CONFIG.terms||[]).map(t=>`<dt>${esc(t.title)}</dt><dd>${esc(t.text)}</dd>`).join("")}</dl>
+  ${contactBlock()}</section>`;
+}
+function contactBlock(){
+  const wa=hasWa()?`<a class="cta" href="${waLink("Hi Yafit, I found your site and would like to ask about your work")}" target="_blank" rel="noopener">WhatsApp · ${esc(fmtNum(CONFIG.whatsapp))}</a>`:"";
+  const em=hasMail()?`<a class="cta ghost" href="${mailLink()}">Email · ${esc(CONFIG.email)}</a>`:"";
+  return `<div class="contact">${wa}${em}${!wa&&!em?'<span class="num">Contact details coming soon</span>':""}</div>`;
+}
+function contact(){
+  view.innerHTML=`<section class="terms"><span class="kicker">Contact · יצירת קשר</span><h1 style="font-size:clamp(36px,4.4vw,56px);margin-top:10px">Get in touch</h1>
+  <p class="lead" style="margin-top:14px">Questions about a piece, a commission or pickup? Yafit answers on WhatsApp or by email.</p>
+  <p lang="he" dir="rtl" style="text-align:right">שאלות על יצירה, הזמנה או איסוף? יפית עונה בוואטסאפ או במייל.</p>
+  ${contactBlock()}</section>`;
+}
+
+const side=document.getElementById("side"),openM=document.getElementById("openM");
+const setMenu=o=>{side.classList.toggle("open",o);openM.setAttribute("aria-expanded",o)};
+openM.addEventListener("click",()=>setMenu(true));
+document.getElementById("closeM").addEventListener("click",()=>setMenu(false));
+
+function route(){
+  const id=location.hash.slice(1)||"about";
+  const c=CATEGORIES.find(x=>x.id===id);
+  const pages={terms,contact,request,"thank-you":thanks,policy,accessibility:access};
+  if(c)category(c);else if(pages[id])pages[id]();else about();
+  const on=c||pages[id]?id:"about";
+  for(const a of side.querySelectorAll(".menu a"))a.classList.toggle("on",a.getAttribute("href")==="#"+on);
+  setMenu(false);scrollTo(0,0);
+  if(location.hash)view.focus({preventScroll:true});
+}
+async function boot(){
+  try{
+    const [s,i]=await Promise.all(["content/settings.json","content/items.json"].map(u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.json()})));
+    CONFIG={...CONFIG,...s};
+    ITEMS=(i.items||[]).filter(x=>x&&x.name&&!x.hidden).map(x=>({...x,cat:x.category,desc:x.description}));
+  }catch(e){view.innerHTML='<p class="empty">The collection could not be loaded. Please refresh the page.</p>';return}
+  try{LEGAL=await fetch("content/legal.json",{cache:"no-store"}).then(r=>r.ok?r.json():{})}catch(e){LEGAL={}}
+  saveCart();
+  CONFIG.whatsapp=String(CONFIG.whatsapp||"").replace(/\D/g,"").replace(/^0/,"972");
+  document.getElementById("igSide").href=CONFIG.instagram;
+  const ws=document.getElementById("waSide");if(hasWa()){ws.href=waLink("Hi Yafit, I found your site and would like to ask about your work");ws.target="_blank";ws.rel="noopener"}
+  const ms=document.getElementById("mailSide");if(hasMail())ms.href=mailLink();
+  addEventListener("hashchange",route);
+  route();
+}
+boot();
+
+/* accessibility widget */
+{
+  const root=document.documentElement,btn=document.getElementById("a11yBtn"),pan=document.getElementById("a11yPanel");
+  let S={size:0};try{S=Object.assign(S,JSON.parse(localStorage.getItem("ym-a11y")||"{}"))}catch(e){}
+  const apply=()=>{
+    for(const k of ["contrast","gray","links","readable","still"])root.classList.toggle("a-"+k,!!S[k]);
+    document.querySelector(".shell").style.zoom=String(1+S.size*0.12);
+    pan.querySelectorAll(".a11y-opt").forEach(b=>b.setAttribute("aria-pressed",!!S[b.dataset.k]));
+    try{localStorage.setItem("ym-a11y",JSON.stringify(S))}catch(e){}
+  };
+  const open=o=>{pan.hidden=!o;btn.setAttribute("aria-expanded",o);if(o)pan.querySelector("button").focus()};
+  btn.addEventListener("click",()=>open(pan.hidden));
+  document.getElementById("a11yClose").addEventListener("click",()=>{open(false);btn.focus()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pan.hidden){open(false);btn.focus()}});
+  pan.querySelectorAll(".a11y-opt").forEach(b=>b.addEventListener("click",()=>{S[b.dataset.k]=!S[b.dataset.k];apply()}));
+  document.getElementById("aPlus").addEventListener("click",()=>{S.size=Math.min(3,S.size+1);apply()});
+  document.getElementById("aMinus").addEventListener("click",()=>{S.size=Math.max(0,S.size-1);apply()});
+  document.getElementById("aReset").addEventListener("click",()=>{S={size:0};apply()});
+  pan.querySelector('a[href="#accessibility"]').addEventListener("click",()=>open(false));
+  apply();
+}
+}
+</script>
+</body>
+</html>

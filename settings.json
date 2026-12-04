@@ -1,0 +1,48 @@
+{
+  "whatsapp": "0578777272",
+  "email": "yafitmba@gmail.com",
+  "instagram": "https://www.instagram.com/yafit.mor/",
+  "portrait": "images/bird-of-paradise-platter.jpg",
+  "portrait_caption": "Bird of Paradise serving platter",
+  "about_name": "Yafit Mor",
+  "about_lead": "Interior designer and ceramic artist, always looking for the practice inside the object.",
+  "about_body": "I graduated in interior design some 27 years ago. After many years working in the field, I returned seven years ago to my first love: ceramics.\n\nInstead of large canvases, I hand-paint series of plates: animals, plants and desserts. They hang on the wall as works of art, and come down to the table as everyday tableware.\n\nOut of a deep connection to plants, and to cacti in particular, I also design and make carefully crafted ceramic bags that serve as planters and pencil holders. It is where interior design, design, fashion and the worlds of flora and fauna meet.",
+  "facts": [
+    {
+      "value": "27",
+      "label": "years in interior design"
+    },
+    {
+      "value": "7",
+      "label": "years in ceramics"
+    },
+    {
+      "value": "13.6K",
+      "label": "followers worldwide"
+    }
+  ],
+  "story_title": "Every piece has a birth certificate.",
+  "story_text": "Each piece is documented in a video that follows it from raw clay to the final glaze. The video is its identity card, telling the story of how it came to be. Next to every piece on this site you will find a link to its video.",
+  "terms": [
+    {
+      "title": "Order",
+      "text": "Tap “Add to request” on the pieces you love, then send your request with your details. Yafit will get back to you in the coming days. A request is not an order: a sale is confirmed only after coordination on WhatsApp or by email, and after payment."
+    },
+    {
+      "title": "Contact",
+      "text": "Questions before you send a request? Message Yafit on WhatsApp or by email with the buttons below."
+    },
+    {
+      "title": "Payment",
+      "text": "By Bit or PayBox, once we have confirmed. There is no card payment on this site."
+    },
+    {
+      "title": "Pickup",
+      "text": "Self-pickup from the studio only. A courier of your own can be arranged in advance."
+    },
+    {
+      "title": "The piece",
+      "text": "Every piece is made and painted by hand and is one of a kind, so slight differences from the photo are possible."
+    }
+  ]
+}
