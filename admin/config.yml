@@ -4,9 +4,14 @@ backend:
   name: github
   repo: yafitmor/yafitmor-site
   branch: main
+  # [skip netlify]: saving here does not publish the site. Publishing happens only via the
+  # "פרסום לאתר" button (admin/publish.js), so many edits cost a single deploy.
   commit_messages:
-    update: "עדכון: {{slug}}"
-    uploadMedia: "תמונה חדשה: {{path}}"
+    create: "חדש: {{slug}} [skip netlify]"
+    update: "עדכון: {{slug}} [skip netlify]"
+    delete: "מחיקה: {{slug}} [skip netlify]"
+    uploadMedia: "תמונה חדשה: {{path}} [skip netlify]"
+    deleteMedia: "מחיקת תמונה: {{path}} [skip netlify]"
 
 locale: he
 site_url: https://yafitmor.com
@@ -22,7 +27,7 @@ collections:
   - name: pieces
     label: "היצירות"
     label_singular: "יצירה"
-    description: "כל יצירה היא כרטיס. לוחצים על כרטיס כדי לערוך, או על 'יצירה חדשה' כדי להוסיף. השינויים עולים לאתר תוך כדקה מרגע הלחיצה על 'פרסום'. יצירות לא נמחקות: כדי להוריד יצירה מהאתר מסמנים 'להסתיר מהאתר', והמספר הסידורי שלה נשמר לתמיד."
+    description: "כל יצירה היא כרטיס. לוחצים על כרטיס כדי לערוך, או על 'יצירה חדשה' כדי להוסיף. לחיצה על 'פרסום' בכרטיס שומרת בלבד. כדי שהשינויים יעלו לאתר, לוחצים פעם אחת על 'פרסום לאתר' בפינה. לסימון כמה יצירות בבת אחת (נמכרה, שמורה, מוסתרת): 'פעולות על כמה יצירות'. יצירות לא נמחקות: כדי להוריד יצירה מהאתר מסמנים 'להסתיר מהאתר', והמספר הסידורי שלה נשמר לתמיד."
     folder: "content/pieces"
     format: json
     create: true
@@ -32,6 +37,14 @@ collections:
     summary: "{{serial}} · {{name}}"
     sortable_fields: ["serial", "date", "name", "category", "price"]
     view_filters:
+      - { label: "Dinner Plates", field: category, pattern: "^main-plates$" }
+      - { label: "Deep Plates", field: category, pattern: "^deep-plates$" }
+      - { label: "Dessert Plates", field: category, pattern: "^dessert-plates$" }
+      - { label: "3D Plates", field: category, pattern: "^3d-plates$" }
+      - { label: "Oval Serving Platters", field: category, pattern: "^oval-plates$" }
+      - { label: "Trays", field: category, pattern: "^trays$" }
+      - { label: "Tabletop Accessories", field: category, pattern: "^tabletop-accessories$" }
+      - { label: "Ceramic Bags", field: category, pattern: "^planter-bags$" }
       - { label: "נמכרו", field: sold, pattern: true }
       - { label: "מוסתרות", field: hidden, pattern: true }
       - { label: "בלי מחיר", field: price, pattern: "^$" }
@@ -44,7 +57,7 @@ collections:
       - name: serial
         label: "מספר סידורי"
         widget: serial
-        hint: "נקבע לבד ברגע שבוחרים קולקציה, ולא משתנה לעולם. הספרה הראשונה היא הקולקציה: 1 מנה עיקרית, 2 קינוח, 3 תלת ממד, 4 הגשה אובליות, 5 מגשים, 6 תיקים מקרמיקה, 7 קלמרים, 8 צלחות עמוקות, 9 אביזרי שולחן."
+        hint: "נקבע לבד ברגע שבוחרים קולקציה, ולא משתנה לעולם. הספרה הראשונה היא הקולקציה: 1 מנה עיקרית, 2 קינוח, 3 תלת ממד, 4 הגשה אובליות, 5 מגשים, 6 תיקים מקרמיקה, 7 (לא בשימוש), 8 צלחות עמוקות, 9 אביזרי שולחן."
         pattern: ['^[1-9][0-9]{4,}$', "ספרת קולקציה ואחריה לפחות 4 ספרות, למשל 20005"]
       - name: name
         label: "שם היצירה (באנגלית)"
@@ -62,7 +75,6 @@ collections:
           - { label: "מגשים · Trays", value: "trays" }
           - { label: "אביזרי שולחן · Tabletop Accessories", value: "tabletop-accessories" }
           - { label: "תיקים מקרמיקה · Ceramic Bags", value: "planter-bags" }
-          - { label: "קלמרים · Pencil Bags", value: "pencil-bags" }
       - name: image
         label: "תמונה"
         widget: image

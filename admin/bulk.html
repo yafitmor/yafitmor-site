@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>YAFIT MOR · פעולות על כמה יצירות</title>
+<style>
+:root{--ink:#1e1f20;--soft:#77746e;--line:#dcd7cf;--bg:#f7f5f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0 0 0 auto}
+header a{color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 20px 140px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+select,input[type=search]{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+input[type=search]{min-width:200px}
+.count{color:var(--soft);margin:6px 0 10px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th{font-size:13px;color:var(--soft);font-weight:500;background:#fbfaf8;position:sticky;top:66px}
+td img{width:46px;height:58px;object-fit:cover;background:#ddd;display:block;border-radius:3px}
+tr.sel td{background:#f3efe7}
+.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;margin-left:4px;border:1px solid var(--line)}
+.b-sold{background:#1e1f20;color:#fff;border-color:#1e1f20}.b-res{background:#f9eeda}.b-hid{background:#fbebeb}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--ink);padding:12px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:6}
+.bar b{margin-left:8px}
+.bar button{font:inherit;padding:9px 12px;border:1px solid var(--ink);background:#fff;border-radius:6px;cursor:pointer}
+.bar button.dark{background:var(--ink);color:#fff}
+.bar button:disabled{opacity:.4;cursor:default}
+#msg{margin-inline-start:auto;color:var(--soft)}
+#pub{position:fixed;left:14px;top:80px;z-index:7}
+.login{background:#fff;border:1px solid var(--line);padding:24px;border-radius:8px;max-width:520px}
+@media(max-width:700px){#pub{position:static;margin:0 20px 10px}.hide-s{display:none}th{top:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>פעולות על כמה יצירות בבת אחת</h1>
+  <a href="/admin/">← חזרה לניהול היצירות</a>
+</header>
+<div id="pub"></div>
+<div class="wrap" id="app"><p>טוענת יצירות…</p></div>
+<div class="bar" id="bar" hidden>
+  <b id="nsel">0 נבחרו</b>
+  <button data-a="sold:true" class="dark">סימון נמכרה</button>
+  <button data-a="sold:false">ביטול נמכרה</button>
+  <button data-a="reserved:true">סימון שמורה</button>
+  <button data-a="reserved:false">ביטול שמורה</button>
+  <button data-a="hidden:true">הסתרה מהאתר</button>
+  <button data-a="hidden:false">החזרה לאתר</button>
+  <span id="msg"></span>
+</div>
+<script src="/admin/publish.js"></script>
+<script>
+const CATS=[["main-plates","Dinner Plates"],["deep-plates","Deep Plates"],["dessert-plates","Dessert Plates"],["3d-plates","3D Plates"],["oval-plates","Oval Serving Platters"],["trays","Trays"],["tabletop-accessories","Tabletop Accessories"],["planter-bags","Ceramic Bags"]];
+const catName=id=>(CATS.find(c=>c[0]===id)||[,id])[1];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const app=document.getElementById("app"),bar=document.getElementById("bar"),msg=document.getElementById("msg");
+let P=[],SEL=new Set(),F={cat:"",st:"",q:""},refreshPub=()=>{};
+const raw=p=>"https://raw.githubusercontent.com/yafitmor/yafitmor-site/main/"+p;
+
+function visible(){
+  const q=F.q.trim().toLowerCase();
+  return P.filter(p=>{const d=p.data;
+    if(F.cat&&d.category!==F.cat)return false;
+    if(F.st==="avail"&&(d.sold||d.reserved||d.hidden))return false;
+    if(F.st==="sold"&&!d.sold)return false;
+    if(F.st==="res"&&!d.reserved)return false;
+    if(F.st==="hid"&&!d.hidden)return false;
+    if(F.st==="noprice"&&!(d.price===null||d.price===""||d.price===undefined))return false;
+    if(q&&!(String(d.name||"").toLowerCase().includes(q)||String(d.serial||"").includes(q)))return false;
+    return true});
+}
+function render(){
+  const v=visible();
+  const allSel=v.length&&v.every(p=>SEL.has(p.file));
+  app.innerHTML=`<div class="filters">
+    <select id="fc"><option value="">כל הקולקציות</option>${CATS.map(c=>`<option value="${c[0]}"${F.cat===c[0]?" selected":""}>${c[1]}</option>`).join("")}</select>
+    <select id="fs">${[["","כל המצבים"],["avail","זמינות"],["sold","נמכרו"],["res","שמורות"],["hid","מוסתרות"],["noprice","בלי מחיר"]].map(o=>`<option value="${o[0]}"${F.st===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select>
+    <input type="search" id="fq" placeholder="חיפוש לפי שם או מספר" value="${esc(F.q)}">
+  </div>
+  <div class="count">${v.length} יצירות מוצגות · ${SEL.size} נבחרו</div>
+  <table><thead><tr><th><input type="checkbox" id="all"${allSel?" checked":""} aria-label="בחירת כל המוצגות"></th><th></th><th>מס׳</th><th>שם</th><th class="hide-s">קולקציה</th><th>מחיר</th><th>מצב</th></tr></thead>
+  <tbody>${v.map(p=>{const d=p.data;return `<tr class="${SEL.has(p.file)?"sel":""}"><td><input type="checkbox" data-f="${esc(p.file)}"${SEL.has(p.file)?" checked":""} aria-label="בחירת ${esc(d.name)}"></td>
+    <td>${d.image?`<img src="${esc(raw(d.image))}" alt="" loading="lazy">`:""}</td><td>${esc(d.serial||"")}</td><td>${esc(d.name)}</td><td class="hide-s">${esc(catName(d.category))}</td>
+    <td>${d.price!==null&&d.price!==""&&d.price!==undefined?"₪"+esc(d.price):"—"}</td>
+    <td>${d.sold?'<span class="badge b-sold">נמכרה</span>':""}${d.reserved?'<span class="badge b-res">שמורה</span>':""}${d.hidden?'<span class="badge b-hid">מוסתרת</span>':""}${!d.sold&&!d.reserved&&!d.hidden?'<span class="badge">זמינה</span>':""}</td></tr>`}).join("")}</tbody></table>`;
+  document.getElementById("fc").onchange=e=>{F.cat=e.target.value;render()};
+  document.getElementById("fs").onchange=e=>{F.st=e.target.value;render()};
+  const fq=document.getElementById("fq");fq.oninput=e=>{F.q=e.target.value;const pos=fq.selectionStart;render();const n=document.getElementById("fq");n.focus();n.setSelectionRange(pos,pos)};
+  document.getElementById("all").onchange=e=>{v.forEach(p=>e.target.checked?SEL.add(p.file):SEL.delete(p.file));render()};
+  app.querySelectorAll("input[data-f]").forEach(cb=>cb.onchange=()=>{cb.checked?SEL.add(cb.dataset.f):SEL.delete(cb.dataset.f);render()});
+  bar.hidden=false;document.getElementById("nsel").textContent=SEL.size+" נבחרו";
+  bar.querySelectorAll("button").forEach(b=>b.disabled=SEL.size===0);
+}
+bar.addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-a]");if(!b||!SEL.size)return;
+  const [k,val]=b.dataset.a.split(":");const v=val==="true";
+  const changed=P.filter(p=>SEL.has(p.file)&&!!p.data[k]!==v);
+  if(!changed.length){msg.textContent="אין מה לשנות: כל היצירות שנבחרו כבר במצב הזה.";return}
+  const label=b.textContent;
+  if(!confirm(`${label} ל-${changed.length} יצירות?`))return;
+  bar.querySelectorAll("button").forEach(x=>x.disabled=true);msg.textContent="שומרת…";
+  try{
+    const files=changed.map(p=>{const d={...p.data,[k]:v};if(k==="sold"&&v)d.reserved=false;return{path:p.file,content:JSON.stringify(d,null,2)+"\n",d,p}});
+    await YM.commitFiles(files.map(f=>({path:f.path,content:f.content})),`${label}: ${changed.length} יצירות`);
+    files.forEach(f=>f.p.data=f.d);
+    SEL.clear();render();msg.textContent=`✓ נשמר (${changed.length} יצירות). כדי שזה יופיע באתר, לוחצים "פרסום לאתר".`;
+    refreshPub();
+  }catch(err){msg.textContent="השמירה לא הצליחה. נסי שוב בעוד רגע.";render()}
+});
+(async()=>{
+  if(!YM.token()){app.innerHTML=`<div class="login"><b>צריך להתחבר קודם.</b><p>נכנסים ל<a href="/admin/">עמוד הניהול</a>, מתחברים, וחוזרים לכאן.</p></div>`;return}
+  refreshPub=YM.mountPublishBar(document.getElementById("pub"));
+  try{P=(await YM.loadPieces()).sort((a,b)=>String(a.data.serial).localeCompare(String(b.data.serial)));render()}
+  catch(e){app.innerHTML=`<div class="login">לא הצלחתי לטעון את היצירות. <a href="/admin/">להתחבר מחדש</a> ולחזור לכאן.</div>`}
+})();
+</script>
+</body>
+</html>
