@@ -9,7 +9,11 @@
   <style>body{background:#f7f5f1}[class*="AppHeader"]{box-shadow:none!important;border-bottom:1px solid #dcd7cf}</style>
 </head>
 <body>
-  <a href="/admin/" style="position:fixed;left:14px;bottom:14px;z-index:9999;background:#fff;color:#1e1f20;border:1px solid #1e1f20;font:500 14px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:11px 16px;text-decoration:none;border-radius:6px">← ניהול היצירות</a>
   <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
+  <script src="/admin/publish.js"></script>
+  <script>
+    YM.renameSaveButtons(CMS);
+    YM.mountTopBar({publish:false,links:[{href:"/admin/",text:"← ניהול היצירות"},{href:"/admin/crm/",text:"לקוחות ורכישות",on:true}]});
+  </script>
 </body>
 </html>
