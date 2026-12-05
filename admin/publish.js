@@ -108,6 +108,13 @@
       #ymTop .ym-links{margin-right:auto;display:flex;gap:14px;flex-wrap:wrap}
       #ymTop .ym-links a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:1px}
       #ymTop .ym-links a.on{border-bottom-color:#fff}
+      @media(max-width:640px){
+        #ymTop{gap:6px 10px;padding:6px 10px;font-size:13px}
+        #ymTop b.ym-brand{display:none}
+        #ymTop button{padding:7px 12px}
+        #ymTop .ym-links{gap:10px;margin-right:0;width:100%}
+        #ymTop .ym-st .ym-long{display:none}
+      }
       body.ym-shift #nc-root{position:fixed;left:0;right:0;bottom:0;top:var(--ymTop,52px);overflow:auto;transform:translateZ(0)}
       body.ym-pad{padding-top:var(--ymTop,52px)}`;
     document.head.appendChild(st);
@@ -130,7 +137,7 @@
       try {
         const n = await pending();
         btn.disabled = n === 0;
-        pe.innerHTML = n === 0 ? "✓ כל השינויים כבר באתר" : `<b>${n}</b> ${n === 1 ? "שמירה ממתינה" : "שמירות ממתינות"} לפרסום`;
+        pe.innerHTML = n === 0 ? "✓ הכול באתר" : `<b>${n}</b> ${n === 1 ? "שמירה ממתינה" : "שמירות ממתינות"}<span class="ym-long"> לפרסום</span>`;
       } catch (e) { pe.textContent = "לא הצלחתי לבדוק שינויים"; }
       fit();
     }

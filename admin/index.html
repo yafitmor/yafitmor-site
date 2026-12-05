@@ -28,8 +28,7 @@
     YM.renameSaveButtons(CMS);
     const ymRefresh=YM.mountTopBar({links:[
       {href:"/admin/bulk.html",text:"פעולות על כמה יצירות"},
-      {href:"/admin/crm/",text:"לקוחות ורכישות ↗",blank:true},
-      {href:"https://app.netlify.com/projects/yafitmor-site/forms",text:"בקשות מהאתר ↗",blank:true}]});
+      {href:"/admin/crm/",text:"לקוחות ורכישות ↗",blank:true}]});
     CMS.registerEventListener({name:"postSave",handler:()=>{setTimeout(ymRefresh,1500)}});
     const h=window.h||React.createElement;
 
