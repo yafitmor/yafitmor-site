@@ -12,12 +12,6 @@
   </style>
 </head>
 <body>
-  <div style="position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:stretch">
-    <div id="ymPubBar"></div>
-    <a href="/admin/bulk.html" style="background:#fff;color:#1e1f20;border:1px solid #1e1f20;font:500 14px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:11px 16px;text-decoration:none;border-radius:6px;text-align:center">פעולות על כמה יצירות</a>
-    <a href="/admin/crm/" target="_blank" rel="noopener" style="background:#1e1f20;color:#fff;font:500 14px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:12px 16px;text-decoration:none;border-radius:6px;text-align:center">לקוחות ורכישות ↗</a>
-    <a href="https://app.netlify.com/projects/yafitmor-site/forms" target="_blank" rel="noopener" style="background:#fff;color:#1e1f20;border:1px solid #1e1f20;font:500 14px/1 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:11px 16px;text-decoration:none;border-radius:6px;text-align:center">בקשות מהאתר ↗</a>
-  </div>
   <script src="/admin/publish.js"></script>
   <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
   <script>
@@ -31,7 +25,11 @@
     `));
     const CATS={"main-plates":"Dinner Plates","deep-plates":"Deep Plates","dessert-plates":"Dessert Plates","3d-plates":"3D Plates","oval-plates":"Oval Serving Platters","trays":"Trays","tabletop-accessories":"Tabletop Accessories","planter-bags":"Ceramic Bags"};
     // publish bar: shows how many saves are waiting, and publishes them all at once
-    const ymRefresh=YM.mountPublishBar(document.getElementById("ymPubBar"));
+    YM.renameSaveButtons(CMS);
+    const ymRefresh=YM.mountTopBar({links:[
+      {href:"/admin/bulk.html",text:"פעולות על כמה יצירות"},
+      {href:"/admin/crm/",text:"לקוחות ורכישות ↗",blank:true},
+      {href:"https://app.netlify.com/projects/yafitmor-site/forms",text:"בקשות מהאתר ↗",blank:true}]});
     CMS.registerEventListener({name:"postSave",handler:()=>{setTimeout(ymRefresh,1500)}});
     const h=window.h||React.createElement;
 

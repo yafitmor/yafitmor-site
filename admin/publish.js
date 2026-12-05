@@ -78,40 +78,77 @@
     });
   }
 
-  // Floating "publish" panel. Pass the element to fill.
-  function mountPublishBar(el) {
-    const css = "font:500 14px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif";
-    el.innerHTML = `<div style="background:#fff;border:1px solid #1e1f20;border-radius:8px;padding:12px 14px;max-width:250px;${css};direction:rtl;text-align:right">
-      <div id="ymPend" style="margin-bottom:10px;color:#1e1f20">בודקת שינויים…</div>
-      <button id="ymPub" type="button" style="width:100%;background:#1e1f20;color:#fff;border:0;border-radius:6px;padding:11px 12px;${css};cursor:pointer">פרסום לאתר</button>
-      <div style="margin-top:8px;font-size:12px;color:#77746e">שמירה בכרטיס לא עולה לאתר. כשסיימת כמה שינויים, לוחצים כאן פעם אחת.</div></div>`;
-    const pe = el.querySelector("#ymPend"), btn = el.querySelector("#ymPub");
+  // Decap's per-card button says "פרסום" in Hebrew. Here it only saves, so call it "שמירה".
+  function renameSaveButtons(CMS) {
+    try {
+      const he = JSON.parse(JSON.stringify(CMS.getLocale("he") || {}));
+      he.editor = he.editor || {}; he.editor.editorToolbar = he.editor.editorToolbar || {};
+      Object.assign(he.editor.editorToolbar, {
+        publish: "שמירה", publishing: "שומרת…", published: "נשמר", publishNow: "שמירה",
+        publishAndCreateNew: "שמירה ופתיחת חדש", publishAndDuplicate: "שמירה ושכפול",
+        deletePublishedEntry: "מחיקה", ready: "מוכן"
+      });
+      CMS.registerLocale("he", he);
+    } catch (e) {}
+  }
+
+  // Slim bar across the top of the screen: status, one "פרסום לאתר" button and the links.
+  // The admin app is moved down under the bar, so nothing on the page is hidden.
+  function mountTopBar(opts = {}) {
+    const links = opts.links || [];
+    const st = document.createElement("style");
+    st.textContent = `
+      #ymTop{position:fixed;top:0;left:0;right:0;z-index:2147483000;background:#1e1f20;color:#fff;direction:rtl;
+        font:500 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 16px}
+      #ymTop b.ym-brand{letter-spacing:.14em;font-size:13px;margin-left:6px}
+      #ymTop .ym-st{color:#e8e4dc}
+      #ymTop .ym-st b{color:#fff}
+      #ymTop button{font:inherit;background:#f4f2ee;color:#1e1f20;border:0;border-radius:6px;padding:8px 16px;cursor:pointer;font-weight:600}
+      #ymTop button:disabled{opacity:.45;cursor:default}
+      #ymTop .ym-links{margin-right:auto;display:flex;gap:14px;flex-wrap:wrap}
+      #ymTop .ym-links a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:1px}
+      #ymTop .ym-links a.on{border-bottom-color:#fff}
+      body.ym-shift #nc-root{position:fixed;left:0;right:0;bottom:0;top:var(--ymTop,52px);overflow:auto;transform:translateZ(0)}
+      body.ym-pad{padding-top:var(--ymTop,52px)}`;
+    document.head.appendChild(st);
+    const bar = document.createElement("div");
+    bar.id = "ymTop";
+    bar.innerHTML = `<b class="ym-brand">YAFIT MOR</b>
+      ${opts.publish === false ? "" : `<span class="ym-st" id="ymPend">בודקת שינויים…</span><button id="ymPub" type="button">פרסום לאתר</button>`}
+      <span class="ym-links">${links.map(l => `<a href="${l.href}"${l.blank ? ' target="_blank" rel="noopener"' : ""}${l.on ? ' class="on"' : ""}>${l.text}</a>`).join("")}</span>`;
+    document.body.prepend(bar);
+    document.body.classList.add(opts.shift === "pad" ? "ym-pad" : "ym-shift");
+    const fit = () => document.documentElement.style.setProperty("--ymTop", bar.offsetHeight + "px");
+    fit(); window.addEventListener("resize", fit);
+    if (opts.publish === false) return () => {};
+
+    const pe = bar.querySelector("#ymPend"), btn = bar.querySelector("#ymPub");
     let busyUntil = 0;
     async function refresh() {
       if (Date.now() < busyUntil) return;
-      if (!token()) { pe.textContent = "צריך להתחבר כדי לפרסם"; btn.disabled = true; btn.style.opacity = .5; return; }
+      if (!token()) { pe.textContent = "צריך להתחבר כדי לפרסם"; btn.disabled = true; return; }
       try {
         const n = await pending();
-        btn.disabled = n === 0; btn.style.opacity = n === 0 ? .5 : 1;
-        pe.innerHTML = n === 0 ? "✓ הכול כבר באתר" : `<b>${n}</b> ${n === 1 ? "שמירה ממתינה" : "שמירות ממתינות"} לפרסום`;
+        btn.disabled = n === 0;
+        pe.innerHTML = n === 0 ? "✓ כל השינויים כבר באתר" : `<b>${n}</b> ${n === 1 ? "שמירה ממתינה" : "שמירות ממתינות"} לפרסום`;
       } catch (e) { pe.textContent = "לא הצלחתי לבדוק שינויים"; }
+      fit();
     }
     btn.addEventListener("click", async () => {
       btn.disabled = true; btn.textContent = "מפרסמת…";
       try {
         await publishNow();
         busyUntil = Date.now() + 15000;
-        pe.innerHTML = "✓ נשלח לפרסום. האתר יתעדכן בעוד 2–3 דקות.";
-        btn.textContent = "פרסום לאתר";
+        pe.textContent = "✓ נשלח לפרסום. האתר יתעדכן בעוד 2–3 דקות.";
       } catch (e) {
-        pe.textContent = "הפרסום לא הצליח. נסי שוב בעוד רגע.";
-        btn.textContent = "פרסום לאתר"; btn.disabled = false;
+        pe.textContent = "הפרסום לא הצליח. נסי שוב בעוד רגע."; btn.disabled = false;
       }
+      btn.textContent = "פרסום לאתר"; fit();
     });
     refresh(); setInterval(refresh, 20000);
     window.addEventListener("focus", refresh);
     return refresh;
   }
 
-  window.YM = { token, pending, publishNow, commitFiles, loadPieces, mountPublishBar };
+  window.YM = { token, pending, publishNow, commitFiles, loadPieces, mountTopBar, renameSaveButtons };
 })();

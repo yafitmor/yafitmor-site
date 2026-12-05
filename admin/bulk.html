@@ -19,7 +19,7 @@ input[type=search]{min-width:200px}
 .count{color:var(--soft);margin:6px 0 10px}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
-th{font-size:13px;color:var(--soft);font-weight:500;background:#fbfaf8;position:sticky;top:66px}
+th{font-size:13px;color:var(--soft);font-weight:500;background:#fbfaf8;position:sticky;top:var(--ymTop,52px)}
 td img{width:46px;height:58px;object-fit:cover;background:#ddd;display:block;border-radius:3px}
 tr.sel td{background:#f3efe7}
 .badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;margin-left:4px;border:1px solid var(--line)}
@@ -30,18 +30,13 @@ tr.sel td{background:#f3efe7}
 .bar button.dark{background:var(--ink);color:#fff}
 .bar button:disabled{opacity:.4;cursor:default}
 #msg{margin-inline-start:auto;color:var(--soft)}
-#pub{position:fixed;left:14px;top:80px;z-index:7}
 .login{background:#fff;border:1px solid var(--line);padding:24px;border-radius:8px;max-width:520px}
-@media(max-width:700px){#pub{position:static;margin:0 20px 10px}.hide-s{display:none}th{top:0}}
+@media(max-width:700px){.hide-s{display:none}}
 </style>
 </head>
 <body>
-<header>
-  <h1>פעולות על כמה יצירות בבת אחת</h1>
-  <a href="/admin/">← חזרה לניהול היצירות</a>
-</header>
-<div id="pub"></div>
-<div class="wrap" id="app"><p>טוענת יצירות…</p></div>
+<div class="wrap" style="padding-bottom:0"><h1 style="font-size:22px;margin:4px 0 6px">פעולות על כמה יצירות בבת אחת</h1></div>
+<div class="wrap" id="app" style="padding-top:0"><p>טוענת יצירות…</p></div>
 <div class="bar" id="bar" hidden>
   <b id="nsel">0 נבחרו</b>
   <button data-a="sold:true" class="dark">סימון נמכרה</button>
@@ -111,9 +106,13 @@ bar.addEventListener("click",async e=>{
     refreshPub();
   }catch(err){msg.textContent="השמירה לא הצליחה. נסי שוב בעוד רגע.";render()}
 });
+refreshPub=YM.mountTopBar({shift:"pad",links:[
+  {href:"/admin/",text:"← ניהול היצירות"},
+  {href:"/admin/bulk.html",text:"פעולות על כמה יצירות",on:true},
+  {href:"/admin/crm/",text:"לקוחות ורכישות ↗",blank:true}]});
 (async()=>{
   if(!YM.token()){app.innerHTML=`<div class="login"><b>צריך להתחבר קודם.</b><p>נכנסים ל<a href="/admin/">עמוד הניהול</a>, מתחברים, וחוזרים לכאן.</p></div>`;return}
-  refreshPub=YM.mountPublishBar(document.getElementById("pub"));
+
   try{P=(await YM.loadPieces()).sort((a,b)=>String(a.data.serial).localeCompare(String(b.data.serial)));render()}
   catch(e){app.innerHTML=`<div class="login">לא הצלחתי לטעון את היצירות. <a href="/admin/">להתחבר מחדש</a> ולחזור לכאן.</div>`}
 })();
