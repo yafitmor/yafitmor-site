@@ -1,0 +1,14 @@
+{
+  "serial": "80003",
+  "name": "Toucan Bowl",
+  "category": "deep-plates",
+  "image": "images/toucan-bowl.jpg",
+  "price": 300,
+  "size": "approx. Ø18 cm",
+  "description": "Deep plate with a toucan in black and yellow.",
+  "video": "https://www.instagram.com/yafit.mor/reel/DW6BewviLR3/",
+  "sold": false,
+  "reserved": false,
+  "hidden": false,
+  "date": "2026-12-05T12:00:00.000Z"
+}

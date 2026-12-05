@@ -1,0 +1,14 @@
+{
+  "serial": "80005",
+  "name": "Zebra Bowl",
+  "category": "deep-plates",
+  "image": "images/zebra-bowl.jpg",
+  "price": 500,
+  "size": "approx. Ø18 cm",
+  "description": "Deep plate with a black and white zebra portrait.",
+  "video": "https://www.instagram.com/yafit.mor/reel/DUYj6OSApI7/",
+  "sold": false,
+  "reserved": false,
+  "hidden": false,
+  "date": "2026-12-05T12:00:00.000Z"
+}

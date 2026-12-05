@@ -1,0 +1,14 @@
+{
+  "serial": "20007",
+  "name": "Ice Cream Bar Plate",
+  "category": "dessert-plates",
+  "image": "images/ice-cream-bar-plate.jpg",
+  "price": 280,
+  "size": "approx. Ø18 cm",
+  "description": "From the Dessert collection: a chocolate-coated ice cream bar.",
+  "video": "https://www.instagram.com/yafit.mor/reel/DdleGbkqKrz/",
+  "sold": false,
+  "reserved": false,
+  "hidden": false,
+  "date": "2026-12-05T12:00:00.000Z"
+}

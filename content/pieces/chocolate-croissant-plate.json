@@ -1,0 +1,14 @@
+{
+  "serial": "20015",
+  "name": "Chocolate Croissant Plate",
+  "category": "dessert-plates",
+  "image": "images/chocolate-croissant-plate.jpg",
+  "price": 250,
+  "size": "approx. Ø18 cm",
+  "description": "From the Dessert collection: a chocolate croissant.",
+  "video": "https://www.instagram.com/yafit.mor/reel/DeOxTy9iuIM/",
+  "sold": true,
+  "reserved": false,
+  "hidden": false,
+  "date": "2026-12-05T12:00:00.000Z"
+}

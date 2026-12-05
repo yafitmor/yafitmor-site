@@ -1,0 +1,14 @@
+{
+  "serial": "10012",
+  "name": "Jellyfish Plate",
+  "category": "main-plates",
+  "image": "images/jellyfish-plate.jpg",
+  "price": 400,
+  "size": "approx. 25 cm",
+  "description": "Dinner plate with two drifting jellyfish.",
+  "video": "https://www.instagram.com/yafit.mor/reel/DWi4axRC01_/",
+  "sold": true,
+  "reserved": false,
+  "hidden": false,
+  "date": "2026-12-05T12:00:00.000Z"
+}

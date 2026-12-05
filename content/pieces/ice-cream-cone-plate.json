@@ -1,0 +1,14 @@
+{
+  "serial": "20012",
+  "name": "Ice Cream Cone Plate",
+  "category": "dessert-plates",
+  "image": "images/ice-cream-cone-plate.jpg",
+  "price": 200,
+  "size": "approx. Ø18 cm",
+  "description": "From the Dessert collection: a soft-serve ice cream cone.",
+  "video": "https://www.instagram.com/yafit.mor/reel/DVa0Y18AjwM/",
+  "sold": false,
+  "reserved": false,
+  "hidden": false,
+  "date": "2026-12-05T12:00:00.000Z"
+}

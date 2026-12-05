@@ -1,0 +1,14 @@
+{
+  "serial": "10002",
+  "name": "Orca Plate",
+  "category": "main-plates",
+  "image": "images/orca-plate.jpg",
+  "price": 300,
+  "size": "approx. 25 cm",
+  "description": "Dinner plate with a playful orca in black and white.",
+  "video": "https://www.instagram.com/yafit.mor/reel/DMabweJI0RT/",
+  "sold": false,
+  "reserved": false,
+  "hidden": false,
+  "date": "2026-12-05T12:00:00.000Z"
+}

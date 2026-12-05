@@ -1,0 +1,14 @@
+{
+  "serial": "10017",
+  "name": "Popcorn Plate",
+  "category": "main-plates",
+  "image": "images/popcorn-plate.jpg",
+  "price": 500,
+  "size": "approx. 25 cm",
+  "description": "Dinner plate with a striped popcorn box.",
+  "video": "https://www.instagram.com/yafit.mor/reel/DS9zTLaAqQQ/",
+  "sold": false,
+  "reserved": false,
+  "hidden": false,
+  "date": "2026-12-05T12:00:00.000Z"
+}
