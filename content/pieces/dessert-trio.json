@@ -8,7 +8,7 @@
   "description": "Three plates from the Dessert collection: strawberry cake, ice cream cone and popsicle.",
   "video": "https://www.instagram.com/yafit.mor/reel/Df1xkSYiy0j/",
   "sold": false,
-  "hidden": false,
+  "hidden": true,
   "date": "2026-12-04T12:00:00.000Z",
   "reserved": false
 }
