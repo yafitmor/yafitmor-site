@@ -8,7 +8,7 @@
   "description": "Dinner plates, each with a different potted cactus.",
   "video": "https://www.instagram.com/yafit.mor/reel/DgH2cv6inSJ/",
   "sold": false,
-  "hidden": false,
+  "hidden": true,
   "date": "2026-12-03T12:00:00.000Z",
   "reserved": false
 }
