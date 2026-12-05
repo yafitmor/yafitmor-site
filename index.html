@@ -19,6 +19,7 @@ a{color:inherit;text-decoration:none}
 .lat{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:300;letter-spacing:.02em}
 .concrete{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(circle at 35% 25%,light-dark(#d6d3ce,#34332f),light-dark(#b4b1ab,#232220))}
 :focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.view:focus,.view:focus-visible{outline:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -29,7 +30,8 @@ a{color:inherit;text-decoration:none}
 aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);border-inline-end:1px solid var(--line);padding:40px 34px;display:flex;flex-direction:column;gap:34px}
 .brand b{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:.12em;line-height:1}
 .brand small{display:block;font-size:12px;color:var(--soft);margin-top:8px;letter-spacing:.06em}
-.brand .tag{text-transform:uppercase;letter-spacing:.14em;font-size:11px;line-height:1.5}
+.brand .tag{text-transform:uppercase;letter-spacing:.14em;font-size:11px;line-height:1.55}
+.brand .tag .ooo{display:inline;font:inherit;font-weight:700;color:var(--ink);letter-spacing:.16em;font-size:1.12em}
 .grp{font-size:12px;color:var(--soft);margin:0 0 8px;letter-spacing:.04em}
 .menu a{display:flex;justify-content:space-between;align-items:center;min-height:38px;font-size:16px;border-bottom:1px solid transparent;transition:color .2s}
 .menu a:hover{color:var(--acc)}
@@ -50,11 +52,11 @@ aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);
 @media(max-width:900px){.close{display:inline-flex;align-self:flex-start;font:inherit;font-size:14px;background:none;border:0;color:var(--soft);min-height:44px;cursor:pointer;padding:0}}
 </style>
 <a class="skip" href="#view">Skip to content</a>
-<div class="mbar"><a class="brand" href="#about"><b>YAFIT MOR</b><small class="tag">Every piece is one of one · Handmade</small></a><span class="mright"><a class="cartbtn" href="#request" aria-label="Your request">Request <span class="cc" aria-live="polite">0</span></a><button id="openM" aria-expanded="false" aria-controls="side">Menu</button></span></div>
+<div class="mbar"><a class="brand" href="#about"><b>YAFIT MOR</b><small class="tag">Every piece is<br><b class="ooo">One of One</b> · Handmade</small></a><span class="mright"><a class="cartbtn" href="#request" aria-label="Your request">Request <span class="cc" aria-live="polite">0</span></a><button id="openM" aria-expanded="false" aria-controls="side">Menu</button></span></div>
 <div class="shell">
 <aside id="side">
   <button class="close" id="closeM">Close ✕</button>
-  <a class="brand" href="#about"><b>YAFIT MOR</b><small class="tag">Every piece is one of one<br>Handmade</small></a>
+  <a class="brand" href="#about"><b>YAFIT MOR</b><small class="tag">Every piece is<br><b class="ooo">One of One</b> · Handmade</small></a>
   <nav class="menu" aria-label="Studio"><p class="grp">Studio</p><a href="#about">About the artist</a><a href="#terms">Ordering &amp; pickup</a><a href="#contact">Contact</a><a href="#request">Your request <span class="cc pill" aria-live="polite">0</span></a></nav>
   <nav class="menu" aria-label="Collections" id="catMenu"><p class="grp">Collections</p></nav>
   <div class="side-foot"><a id="igSide" href="https://www.instagram.com/yafit.mor/" target="_blank" rel="noopener">Instagram · @yafit.mor</a><a id="waSide" href="#contact">WhatsApp</a><a id="mailSide" href="#contact">Email</a></div>
@@ -67,7 +69,13 @@ aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:start}
 .portrait{aspect-ratio:4/5;position:relative;margin:0}
 .portrait svg,.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.portrait figcaption{position:absolute;bottom:14px;inset-inline-start:14px;font-size:12px;background:var(--bg);padding:2px 10px}
+.hero{margin:0}
+.hero .art{text-align:center;margin-top:18px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:600;font-size:clamp(15px,1.4vw,18px);letter-spacing:.42em;text-indent:.42em;color:var(--ink)}
+.bio::after{content:"";display:table;clear:both}
+.bio .me{float:left;width:42%;aspect-ratio:4/5;object-fit:cover;margin:6px 26px 14px 0;display:block}
+.statement{clear:both;border-top:1px solid var(--ink);margin-top:30px!important;padding-top:18px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.2em;font-size:13px;color:var(--soft);max-width:none!important}
+.statement b{color:var(--ink);font-size:1.5em;letter-spacing:.24em;font-weight:700;margin:0 .25em}
+.statement span{color:var(--ink);font-weight:600}
 .kicker{font-size:13px;color:var(--soft);letter-spacing:.04em}
 .about h1{font-size:clamp(40px,5vw,64px);margin:10px 0 26px}
 .lead{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:clamp(20px,2vw,24px);line-height:1.5;margin:0 0 22px}
@@ -89,7 +97,7 @@ aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);
 .tile:hover .img svg,.tile:hover .img img{transform:scale(1.04)}
 .tile b{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:600;font-size:19px;margin-top:12px;line-height:1.3}
 .tile span{font-size:13px;color:var(--soft)}
-@media(max-width:760px){.about,.birth{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr 1fr}.facts b{font-size:26px}}
+@media(max-width:760px){.bio .me{float:none;width:72%;margin:4px auto 22px}.about,.birth{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr 1fr}.facts b{font-size:26px}}
 </style>
 <style>
 .back{display:inline-flex;min-height:44px;align-items:center;font-size:14px}
@@ -155,6 +163,12 @@ aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);
 .cc{display:inline-flex;min-width:22px;height:22px;align-items:center;justify-content:center;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;padding:0 6px}
 .cc.pill{margin-inline-start:auto}
 .cc[data-n="0"]{background:transparent;color:var(--soft);border:1px solid var(--line)}
+.cookiebar{position:fixed;z-index:40;bottom:16px;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 120px));background:var(--bg);border:1px solid var(--ink);padding:14px 18px;display:flex;align-items:center;gap:18px;box-shadow:0 8px 24px rgba(0,0,0,.08);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.cookiebar[hidden]{display:none}
+.cookiebar p{margin:0;font-size:13px;line-height:1.55;color:var(--ink);flex:1}
+.cookiebar a{border-bottom:1px solid currentColor}
+.cookiebar button{flex:none;background:var(--ink);color:var(--bg);border:0;padding:10px 22px;font:inherit;font-size:14px;cursor:pointer}
+@media(max-width:760px){.cookiebar{left:12px;right:84px;transform:none;width:auto;bottom:12px;flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px}.cookiebar button{width:100%}}
 .flinks{display:flex;gap:18px;flex-wrap:wrap}.flinks a{border-bottom:1px solid var(--line)}
 .addbtn{font:inherit;font-size:14px;font-weight:500;background:var(--ink);color:var(--bg);border:1px solid var(--ink);min-height:40px;padding:0 16px;cursor:pointer;margin-top:12px}
 .addbtn.in{background:transparent;color:var(--ink)}
@@ -212,7 +226,8 @@ html.a-still *,html.a-still *::before,html.a-still *::after{animation:none!impor
 @media(max-width:900px){.cartbtn{font-size:13px}}
 </style>
 <div class="pad"><div class="view" id="view" tabindex="-1"></div>
-<footer class="foot"><span class="lat">© YAFIT MOR · Handmade in Israel</span><span class="flinks"><a href="#contact">Contact</a><a href="#policy">Terms &amp; privacy</a><a href="#accessibility">Accessibility statement</a></span></footer>
+<div id="cookieBar" class="cookiebar" role="region" aria-label="הודעת עוגיות" lang="he" dir="rtl" hidden><p>האתר עושה שימוש בעוגיות (Cookies) הכרחיות לצורך תפעולו התקין ושיפור חוויית הגלישה. המשך הגלישה באתר מהווה הסכמה לשימוש בהן, כמפורט ב<a href="#policy">תקנון האתר</a>.</p><button id="cookieOk" type="button">הבנתי</button></div>
+<footer class="foot"><span class="lat">© YAFIT MOR · Handmade in Israel</span><span class="flinks"><a href="#contact">Contact</a><a href="#policy" lang="he">תקנון ופרטיות</a><a href="#accessibility" lang="he">הצהרת נגישות</a></span></footer>
 </div>
 </main>
 </div>
@@ -228,7 +243,7 @@ html.a-still *,html.a-still *::before,html.a-still *::after{animation:none!impor
   <button class="a11y-opt" data-k="links" aria-pressed="false">Highlight links · הדגשת קישורים</button>
   <button class="a11y-opt" data-k="readable" aria-pressed="false">Readable font · גופן קריא</button>
   <button class="a11y-opt" data-k="still" aria-pressed="false">Stop animations · עצירת אנימציות</button>
-  <div class="a11y-foot"><button id="aReset">Reset · איפוס</button><a href="#accessibility">Accessibility statement</a></div>
+  <div class="a11y-foot"><button id="aReset">Reset · איפוס</button><a href="#accessibility" lang="he">הצהרת נגישות</a></div>
 </div>
 
 <!-- Netlify reads this hidden form at publish time, so request submissions are collected and emailed -->
@@ -245,11 +260,13 @@ html.a-still *,html.a-still *::before,html.a-still *::after{animation:none!impor
 let CONFIG={whatsapp:"",instagram:"https://www.instagram.com/yafit.mor/"},ITEMS=[];
 const CATEGORIES = [
   {id:"main-plates",    name:"Dinner Plates",       shape:"plate"},
+  {id:"deep-plates",    name:"Deep Plates",         shape:"plate"},
   {id:"dessert-plates", name:"Dessert Plates",      shape:"small"},
   {id:"3d-plates",      name:"3D Plates",           shape:"relief"},
   {id:"oval-plates",    name:"Oval Serving Platters",shape:"oval"},
   {id:"trays",          name:"Trays",               shape:"tray"},
-  {id:"planter-bags",   name:"Planter Bags",        shape:"bag"},
+  {id:"tabletop-accessories", name:"Tabletop Accessories", shape:"small"},
+  {id:"planter-bags",   name:"Ceramic Bags",        shape:"bag"},
   {id:"pencil-bags",    name:"Pencil Bags",         shape:"pencil"}
 ];
 
@@ -279,7 +296,7 @@ const svg=(shape)=>`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid mee
 const src=p=>/^(https?:|\/)/.test(p)?p:(p.includes("/")?p:"images/"+p);
 const hasWa=()=>/^\d{9,15}$/.test(CONFIG.whatsapp);
 const hasMail=()=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(CONFIG.email||"");
-const mailLink=(subj)=>`mailto:${CONFIG.email}?subject=${encodeURIComponent(subj||"Hello from yafitmor.com")}`;
+const mailLink=(subj)=>`mailto:${CONFIG.email}?subject=${encodeURIComponent(subj||"פנייה מהאתר yafitmor.com")}`;
 const waLink=msg=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 const fmtNum=n=>n.replace(/^972/,"0").replace(/^(\d{3})(\d{3})(\d+)$/,"$1-$2-$3");
 const avail=c=>ITEMS.filter(x=>x.cat===c.id&&!x.sold).length;
@@ -289,16 +306,18 @@ document.getElementById("catMenu").insertAdjacentHTML("beforeend",CATEGORIES.map
 
 function about(){
   const S=CONFIG;
-  const portrait=S.portrait?`<img src="${esc(src(S.portrait))}" alt="${esc(S.about_name||"The artist")}">${S.portrait_caption?`<figcaption>${esc(S.portrait_caption)}</figcaption>`:""}`:svg("plate");
+  const hero=S.hero?`<img src="${esc(src(S.hero))}" alt="Hand-painted peacock plate by Yafit Mor">`:svg("plate");
+  const me=S.portrait?`<img class="me" src="${esc(src(S.portrait))}" alt="${esc(S.about_name||"Yafit Mor")} in her studio">`:"";
   view.innerHTML=`
   <section class="about">
-    <figure class="portrait concrete">${portrait}</figure>
-    <div>
+    <figure class="hero"><div class="portrait concrete">${hero}</div>${S.hero_caption?`<figcaption class="art">${esc(S.hero_caption)}</figcaption>`:""}</figure>
+    <div class="bio">
       <span class="kicker">About the artist</span>
       <h1>${esc(S.about_name||"Yafit Mor")}</h1>
       ${S.about_lead?`<p class="lead">${esc(S.about_lead)}</p>`:""}
+      ${me}
       ${paras(S.about_body)}
-      ${(S.facts||[]).length?`<div class="facts" style="grid-template-columns:repeat(${Math.min(S.facts.length,4)},minmax(0,1fr))">${S.facts.map(f=>`<div><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join("")}</div>`:""}
+      ${S.statement?`<p class="statement">${esc(S.statement).replace(/\bART\b/,"<b>ART</b>").replace(/one of one/i,m=>`<span>${m}</span>`)}</p>`:""}
     </div>
   </section>
   ${S.story_title||S.story_text?`<section class="birth">
@@ -344,12 +363,12 @@ function category(c){
   view.innerHTML=`<a class="back" href="#about">← Back to the studio</a>
   <div class="sec-h" style="margin-top:8px"><h2>${esc(c.name)}</h2><span class="note">${list.length} ${list.length===1?"piece":"pieces"}</span></div>
   ${list.length?`<div class="grid">${list.map(it=>{
-    const pr=it.price!=null&&it.price!=="";const msg=`Hi Yafit, I saw on your site and would like to order: ${c.name}, ${it.name}${pr?` (₪${it.price})`:""}. Is it available?`;
+    const pr=it.price!=null&&it.price!=="";const msg=`היי יפית, ראיתי באתר ואשמח לשאול על: ${it.name}${it.serial?` (מס׳ ${it.serial})`:""}${pr?`, ₪${it.price}`:""}. האם היא עדיין זמינה?`;
     const k=esc(keyOf(it));
-    const btn=it.sold?`<button class="addbtn" disabled>Sold</button>`:it.reserved?`<button class="addbtn" disabled>Reserved</button>`:inCart(it)?`<button class="addbtn in" data-k="${k}" aria-pressed="true">✓ In your request · Remove</button>`:`<button class="addbtn" data-k="${k}" aria-pressed="false">Add to request</button>`;
-    const vid=it.video?`<a href="${esc(it.video)}" target="_blank" rel="noopener">Making-of video →</a>`:"";
+    const btn=it.sold?`<button class="addbtn" disabled>Sold out</button>`:it.reserved?`<button class="addbtn" disabled>Reserved</button>`:inCart(it)?`<button class="addbtn in" data-k="${k}" aria-pressed="true">✓ In your request · Remove</button>`:`<button class="addbtn" data-k="${k}" aria-pressed="false">Add to request</button>`;
+    const vid=it.video?`<a href="${esc(it.video)}" target="_blank" rel="noopener">Making-of video on Instagram →</a>`:"";
     const img=it.image?`<img src="${esc(src(it.image))}" alt="${esc(it.name)}" loading="lazy">`:svg(c.shape);
-    const flag=it.sold?'<span class="flag">Sold</span>':it.reserved?'<span class="flag res">Reserved</span>':'';
+    const flag=it.sold?'<span class="flag">Sold out</span>':it.reserved?'<span class="flag res">Reserved</span>':'';
     return `<article class="piece${it.sold?" sold":""}"><div class="img concrete">${img}${flag}</div>
       <div class="meta"><h3>${esc(it.name)}</h3><span class="price">${pr?"₪"+esc(it.price):'<span class="tbd">Price on request</span>'}</span></div>
       ${it.serial?`<p class="sn">No. ${esc(it.serial)}</p>`:""}${it.desc?`<p class="desc">${esc(it.desc)}</p>`:""}${it.size?`<p class="size">${esc(it.size)}</p>`:""}<div class="links">${vid}</div>${btn}</article>`}).join("")}</div>
@@ -420,7 +439,7 @@ function request(){
 
 function thanks(){
   let t={};try{t=JSON.parse(sessionStorage.getItem("ym-thanks")||"{}")}catch(e){}
-  const wa=(hasWa()?`<a class="cta" href="${waLink("Hi Yafit, I just sent a request on your site")}" target="_blank" rel="noopener">Message Yafit on WhatsApp</a>`:"")+(hasMail()?`<a class="cta ghost" href="${mailLink("My request on yafitmor.com")}">Email Yafit</a>`:"");
+  const wa=(hasWa()?`<a class="cta" href="${waLink("היי יפית, שלחתי עכשיו בקשה באתר")}" target="_blank" rel="noopener">Message Yafit on WhatsApp</a>`:"")+(hasMail()?`<a class="cta ghost" href="${mailLink("הבקשה שלי באתר yafitmor.com")}">Email Yafit</a>`:"");
   view.innerHTML=`<section class="thanks"><span class="kicker">Request sent · הבקשה נשלחה</span>
   <h1>Thank you${t.name?", "+esc(t.name):""}.</h1>
   <p class="lead">Your request has been sent to Yafit. She will get back to you in the coming days.</p>
@@ -429,8 +448,8 @@ function thanks(){
   <div class="contact">${wa}<a class="tl" href="#about">Back to the studio</a></div></section>`;
 }
 
-function policy(){view.innerHTML=`<section class="legal"><div class="he" lang="he" dir="rtl">${md(LEGAL.terms_he)}</div><hr><div lang="en">${md(LEGAL.terms_en)}</div></section>`}
-function access(){view.innerHTML=`<section class="legal"><div class="he" lang="he" dir="rtl">${md(LEGAL.access_he)}</div><hr><div lang="en">${md(LEGAL.access_en)}</div></section>`}
+function policy(){view.innerHTML=`<section class="legal"><div class="he" lang="he" dir="rtl">${md(LEGAL.terms_he)}</div></section>`}
+function access(){view.innerHTML=`<section class="legal"><div class="he" lang="he" dir="rtl">${md(LEGAL.access_he)}</div></section>`}
 
 function terms(){
   view.innerHTML=`<section class="terms"><span class="kicker">Information</span><h1 style="font-size:clamp(36px,4.4vw,56px);margin-top:10px">Ordering &amp; pickup</h1>
@@ -438,7 +457,7 @@ function terms(){
   ${contactBlock()}</section>`;
 }
 function contactBlock(){
-  const wa=hasWa()?`<a class="cta" href="${waLink("Hi Yafit, I found your site and would like to ask about your work")}" target="_blank" rel="noopener">WhatsApp · ${esc(fmtNum(CONFIG.whatsapp))}</a>`:"";
+  const wa=hasWa()?`<a class="cta" href="${waLink("היי יפית, הגעתי לאתר שלך ואשמח לשאול על העבודות שלך")}" target="_blank" rel="noopener">WhatsApp · ${esc(fmtNum(CONFIG.whatsapp))}</a>`:"";
   const em=hasMail()?`<a class="cta ghost" href="${mailLink()}">Email · ${esc(CONFIG.email)}</a>`:"";
   return `<div class="contact">${wa}${em}${!wa&&!em?'<span class="num">Contact details coming soon</span>':""}</div>`;
 }
@@ -474,7 +493,7 @@ async function boot(){
   saveCart();
   CONFIG.whatsapp=String(CONFIG.whatsapp||"").replace(/\D/g,"").replace(/^0/,"972");
   document.getElementById("igSide").href=CONFIG.instagram;
-  const ws=document.getElementById("waSide");if(hasWa()){ws.href=waLink("Hi Yafit, I found your site and would like to ask about your work");ws.target="_blank";ws.rel="noopener"}
+  const ws=document.getElementById("waSide");if(hasWa()){ws.href=waLink("היי יפית, הגעתי לאתר שלך ואשמח לשאול על העבודות שלך");ws.target="_blank";ws.rel="noopener"}
   const ms=document.getElementById("mailSide");if(hasMail())ms.href=mailLink();
   addEventListener("hashchange",route);
   route();
@@ -503,6 +522,10 @@ boot();
   apply();
 }
 }
+
+/* cookie notice: first visit only, choice kept in localStorage. No analytics or tracking scripts on this site. */
+(function(){const b=document.getElementById("cookieBar");if(!b)return;let seen=false;try{seen=localStorage.getItem("ym-cookies")==="ok"}catch(e){}
+if(!seen)b.hidden=false;document.getElementById("cookieOk").addEventListener("click",()=>{try{localStorage.setItem("ym-cookies","ok")}catch(e){}b.hidden=true})})();
 </script>
 </body>
 </html>

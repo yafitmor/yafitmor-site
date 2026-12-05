@@ -1,15 +1,17 @@
 // Netlify runs this on every publish: it gathers every piece from content/pieces/
-// into content/items.json, which the site reads. Newest first, unless "order" is set.
+// into content/items.json, which the site reads.
+// Order: pieces with a fixed "order" first, then by price (lowest first; no price last), then newest.
 // Pieces are never deleted (only hidden), so their serial numbers stay unique forever.
 const fs = require("fs");
 const dir = "content/pieces";
+const num = v => (v === "" || v == null || !Number.isFinite(+v)) ? null : +v;
 const items = fs.readdirSync(dir)
   .filter(f => f.endsWith(".json"))
   .map(f => JSON.parse(fs.readFileSync(`${dir}/${f}`, "utf8")))
   .sort((a, b) => {
-    const oa = Number.isFinite(+a.order) && a.order !== "" && a.order != null ? +a.order : 9999;
-    const ob = Number.isFinite(+b.order) && b.order !== "" && b.order != null ? +b.order : 9999;
-    return oa - ob || String(b.date || "").localeCompare(String(a.date || ""));
+    const oa = num(a.order) ?? 9999, ob = num(b.order) ?? 9999;
+    const pa = num(a.price) ?? 1e9, pb = num(b.price) ?? 1e9;
+    return oa - ob || pa - pb || String(b.date || "").localeCompare(String(a.date || ""));
   });
 const seen = {};
 for (const it of items) {
