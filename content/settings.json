@@ -2,27 +2,15 @@
   "whatsapp": "0578777272",
   "email": "yafitmba@gmail.com",
   "instagram": "https://www.instagram.com/yafit.mor/",
-  "portrait": "images/bird-of-paradise-platter.jpg",
-  "portrait_caption": "Bird of Paradise serving platter",
+  "hero": "images/peacock-plate.jpg",
+  "hero_caption": "ART ON A PLATE",
+  "portrait": "images/yafit-mor-studio.jpg",
   "about_name": "Yafit Mor",
-  "about_lead": "Interior designer and ceramic artist, always looking for the practice inside the object.",
-  "about_body": "I graduated in interior design some 27 years ago. After many years working in the field, I returned seven years ago to my first love: ceramics.\n\nInstead of large canvases, I hand-paint series of plates: animals, plants and desserts. They hang on the wall as works of art, and come down to the table as everyday tableware.\n\nOut of a deep connection to plants, and to cacti in particular, I also design and make carefully crafted ceramic bags that serve as planters and pencil holders. It is where interior design, design, fashion and the worlds of flora and fauna meet.",
-  "facts": [
-    {
-      "value": "27",
-      "label": "years in interior design"
-    },
-    {
-      "value": "7",
-      "label": "years in ceramics"
-    },
-    {
-      "value": "13.6K",
-      "label": "followers worldwide"
-    }
-  ],
+  "about_lead": "Interior designer and ceramic artist, bridging the gap between art and everyday function.",
+  "about_body": "Three decades ago, I graduated in interior design. After many years in the field, I found my way back to my first loves — painting and ceramics.\n\nInstead of large canvases, I hand-paint series of plates featuring animals, plants, and desserts. They hang on the wall as works of art, and come down to the table as everyday tableware. Every piece is handmade and one of a kind.\n\nOut of a deep connection to plants, and to cacti in particular, I also design and craft ceramic bags that serve as planters or versatile storage vessels. It is where interior design, fashion, and the worlds of flora and fauna meet.\n\nEvery piece is one-of-a-kind art.",
+  "statement": "Every piece is ART one of one",
   "story_title": "Every piece has a birth certificate.",
-  "story_text": "Each piece is documented in a video that follows it from raw clay to the final glaze. The video is its identity card, telling the story of how it came to be. Next to every piece on this site you will find a link to its video.",
+  "story_text": "To preserve the story behind each creation, every piece comes with its own personal ID card and a \"birth\" video documenting its making in the studio.\n\nNext to every piece on this site you will find a link to its making-of video on Instagram.",
   "terms": [
     {
       "title": "Order",
