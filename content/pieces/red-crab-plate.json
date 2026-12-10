@@ -1,0 +1,12 @@
+{
+  "serial": "10019",
+  "name": "Red Crab Plate",
+  "category": "main-plates",
+  "image": "images/img_0423.jpeg",
+  "price": 300,
+  "size": "25 cm",
+  "sold": false,
+  "reserved": false,
+  "hidden": false,
+  "date": "10.12.2026"
+}
