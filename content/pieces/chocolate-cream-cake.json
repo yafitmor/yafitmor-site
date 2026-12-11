@@ -1,0 +1,13 @@
+{
+  "serial": "10020",
+  "name": "Chocolate & Cream Cake",
+  "category": "main-plates",
+  "image": "images/img_9110.jpeg",
+  "price": 500,
+  "size": "25 cm",
+  "video": "https://www.instagram.com/reel/DfW39R6iU-I/?bqrl=NjRzNWtzZ3ZtdGFw",
+  "sold": false,
+  "reserved": false,
+  "hidden": false,
+  "date": "11.12.2026"
+}
