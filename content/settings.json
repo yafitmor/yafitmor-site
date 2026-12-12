@@ -4,33 +4,50 @@
   "instagram": "https://www.instagram.com/yafit.mor/",
   "hero": "images/peacock-plate.jpg",
   "hero_caption": "ART ON A PLATE",
+  "hero_caption_he": "אמנות על צלחת",
   "portrait": "images/yafit-mor-studio.jpg",
   "about_name": "Yafit Mor",
-  "about_lead": "Interior designer and ceramic artist, bridging the gap between art and everyday function.",
-  "about_body": "Three decades ago, I graduated in interior design. After many years in the field, I found my way back to my first loves — painting and ceramics.\n\nInstead of large canvases, I hand-paint series of plates featuring animals, plants, and desserts. They hang on the wall as works of art, and come down to the table as everyday tableware. Every piece is handmade and one of a kind.\n\nOut of a deep connection to plants, and to cacti in particular, I also design and craft ceramic bags that serve as planters or versatile storage vessels. It is where interior design, fashion, and the worlds of flora and fauna meet.\n\nEvery piece is one-of-a-kind art.",
+  "about_name_he": "יפית מור",
+  "about_lead": "Interior designer turned ceramic artist, creating hand-painted pieces that move between the gallery wall and the dinner table.",
+  "about_lead_he": "מעצבת פנים שהפכה לאמנית קרמיקה, ויוצרת עבודות בציור יד שעוברות בין קיר הגלריה לשולחן האוכל.",
+  "about_body": "I trained as an interior designer and spent three decades shaping spaces. Along the way, I came back to my first loves: painting and clay.\n\nInstead of large canvases, I paint in series of animals, botanicals and desserts, each one drawn by hand on a single plate. On the wall, they are works of art. At the table, they become everyday tableware. No two are ever alike.\n\nA deep bond with plants, and with cacti above all, led me to a second body of work: sculptural ceramic bags that hold a living plant or stand on their own as vessels for the home. This is where interior design, fashion and the natural world meet.\n\nEvery piece is painted by hand in my studio in Israel, and its making is documented on video, from the first brushstroke to the finished work.",
+  "about_body_he": "למדתי עיצוב פנים ובמשך שלושה עשורים עיצבתי חללים. לאורך הדרך חזרתי לאהבות הראשונות שלי: ציור וחומר.\n\nבמקום קנבסים גדולים, אני מציירת בסדרות של בעלי חיים, צמחים וקינוחים, כל אחד מצויר ביד על צלחת אחת. על הקיר הן יצירות אמנות, ועל השולחן הן כלים לשימוש יומיומי. אין שתיים זהות.\n\nהחיבור העמוק שלי לצמחים, ובמיוחד לקקטוסים, הוביל אותי לגוף עבודות נוסף: תיקים מקרמיקה, פיסוליים, שמחזיקים צמח חי או עומדים בפני עצמם ככלי לבית. כאן נפגשים עיצוב פנים, אופנה ועולם הטבע.\n\nכל יצירה מצוירת ביד בסטודיו שלי בישראל, והכנתה מתועדת בסרטון, מהמשיכה הראשונה של המכחול ועד היצירה הגמורה.",
   "statement": "Every piece is ART one of one",
+  "statement_he": "כל יצירה היא אמנות · אחת ויחידה",
   "story_title": "Every piece has a birth certificate.",
+  "story_title_he": "לכל יצירה יש תעודת לידה.",
   "story_text": "To preserve the story behind each creation, every piece comes with its own personal ID card and a \"birth\" video documenting its making in the studio.\n\nNext to every piece on this site you will find a link to its making-of video on Instagram.",
+  "story_text_he": "כדי לשמר את הסיפור שמאחורי כל יצירה, כל עבודה מגיעה עם תעודת זהות אישית וסרטון \"לידה\" שמתעד את הכנתה בסטודיו.\n\nליד כל יצירה באתר תמצאו קישור לסרטון ההכנה שלה באינסטגרם.",
   "terms": [
     {
       "title": "Order",
-      "text": "Tap “Add to request” on the pieces you love, then send your request with your details. Yafit will get back to you in the coming days. A request is not an order: a sale is confirmed only after coordination on WhatsApp or by email, and after payment."
+      "title_he": "הזמנה",
+      "text": "Tap “Add to request” on the pieces you love, then send your request with your details. Yafit will get back to you in the coming days. A request is not an order: a sale is confirmed only after coordination on WhatsApp or by email, and after payment.",
+      "text_he": "לוחצים \"הוספה לבקשה\" על היצירות שאהבתם, ושולחים את הבקשה עם הפרטים שלכם. יפית תחזור אליכם בימים הקרובים. בקשה אינה הזמנה: המכירה מאושרת רק אחרי תיאום בוואטסאפ או במייל, ואחרי התשלום."
     },
     {
       "title": "Contact",
-      "text": "Questions before you send a request? Message Yafit on WhatsApp or by email with the buttons below."
+      "title_he": "יצירת קשר",
+      "text": "Questions before you send a request? Message Yafit on WhatsApp or by email with the buttons below.",
+      "text_he": "שאלות לפני ששולחים בקשה? אפשר לכתוב ליפית בוואטסאפ או במייל בכפתורים למטה."
     },
     {
       "title": "Payment",
-      "text": "By Bit or PayBox, once we have confirmed. There is no card payment on this site."
+      "title_he": "תשלום",
+      "text": "By Bit or PayBox, once we have confirmed. There is no card payment on this site.",
+      "text_he": "בביט או בפייבוקס, אחרי שאישרנו. אין תשלום בכרטיס אשראי באתר."
     },
     {
       "title": "Pickup",
-      "text": "Self-pickup from the studio only. A courier of your own can be arranged in advance."
+      "title_he": "איסוף",
+      "text": "Self-pickup from the studio only. A courier of your own can be arranged in advance.",
+      "text_he": "איסוף עצמי מהסטודיו בלבד. אפשר לתאם מראש שליח מטעמכם."
     },
     {
       "title": "The piece",
-      "text": "Every piece is made and painted by hand and is one of a kind, so slight differences from the photo are possible."
+      "title_he": "היצירה",
+      "text": "Every piece is made and painted by hand and is one of a kind, so slight differences from the photo are possible.",
+      "text_he": "כל יצירה עשויה ומצוירת ביד והיא יחידה במינה, ולכן ייתכנו הבדלים קלים מהתמונה."
     }
   ]
 }
