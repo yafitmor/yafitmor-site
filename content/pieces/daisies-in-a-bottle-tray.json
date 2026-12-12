@@ -7,10 +7,11 @@
   "price": 550,
   "size": "approx. Ø32 cm",
   "description": "Round tray with daisies in a glass bottle.",
-  "description_he": "מגש עגול עם חרציות בבקבוק זכוכית.",
+  "description_he": "מגש עגול עם שלוש חרציות לבנות בבקבוק זכוכית.",
   "video": "https://www.instagram.com/yafit.mor/reel/DZXGkv8i_o3/",
   "sold": false,
   "reserved": false,
   "hidden": false,
-  "date": "2026-12-05T12:00:00.000Z"
+  "date": "2026-12-05T12:00:00.000Z",
+  "order": 5
 }
