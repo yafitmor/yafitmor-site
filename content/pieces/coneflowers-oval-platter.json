@@ -1,16 +1,17 @@
 {
   "serial": "40011",
   "name": "Coneflowers Oval Platter",
-  "name_he": "צלחת הגשה אכינצאה",
+  "name_he": "צלחת הגשה חמניית בר",
   "category": "oval-plates",
   "image": "images/img_6991.jpeg",
   "price": 400,
   "size": "approx. 33 × 21 cm",
   "description": "Oval serving platter with orange coneflowers.",
-  "description_he": "צלחת הגשה אובלית עם פרחי אכינצאה כתומים.",
+  "description_he": "צלחת הגשה אובלית עם שלושה פרחי חמנייה בר כתומים.",
   "video": "https://www.instagram.com/yafit.mor/reel/DeWZKlSif-m/",
   "sold": false,
   "reserved": false,
   "hidden": false,
-  "date": "2026-12-05T12:00:00.000Z"
+  "date": "2026-12-05T12:00:00.000Z",
+  "order": 2
 }
