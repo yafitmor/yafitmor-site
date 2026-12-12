@@ -3,7 +3,7 @@
   "name": "Kitchen Utensils — Fork, Spatula & Spoon",
   "name_he": "כלי מטבח: מזלג, מרית וכף",
   "category": "tabletop-accessories",
-  "image": "images/kitchen-utensils-fork-spatula-and-spoon.jpg",
+  "image": "images/img_2688.jpeg",
   "price": 200,
   "size": "approx. Ø18 cm",
   "description": "Hand-painted plate with a fork, spatula and spoon in red-striped handles.",
@@ -12,5 +12,6 @@
   "sold": false,
   "reserved": false,
   "hidden": false,
-  "date": "2026-12-05T12:00:00.000Z"
+  "date": "2026-12-05T12:00:00.000Z",
+  "order": 5
 }
