@@ -1,16 +1,16 @@
 {
   "serial": "20004",
   "name": "Strawberry Cheesecake",
-  "name_he": "עוגת גבינה ותות",
+  "name_he": "עוגת גבינה תותים",
   "category": "dessert-plates",
-  "image": "images/strawberry-cheesecake-plate.jpg",
+  "image": "images/img_2873.jpeg",
   "price": 250,
   "size": "approx. Ø18 cm",
   "description": "From the Dessert collection: a slice of cheesecake topped with a strawberry.",
   "description_he": "מקולקציית הקינוחים: פרוסת עוגת גבינה עם תות.",
   "video": "https://www.instagram.com/yafit.mor/reel/Dge-IQiNnhx/",
   "sold": true,
+  "reserved": false,
   "hidden": false,
-  "date": "2026-12-07T12:00:00.000Z",
-  "reserved": false
+  "date": "2026-12-07T12:00:00.000Z"
 }
