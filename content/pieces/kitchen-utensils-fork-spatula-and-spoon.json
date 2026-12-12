@@ -1,11 +1,13 @@
 {
   "serial": "90001",
   "name": "Kitchen Utensils — Fork, Spatula & Spoon",
+  "name_he": "כלי מטבח: מזלג, מרית וכף",
   "category": "tabletop-accessories",
   "image": "images/kitchen-utensils-fork-spatula-and-spoon.jpg",
   "price": 200,
   "size": "approx. Ø18 cm",
   "description": "Hand-painted plate with a fork, spatula and spoon in red-striped handles.",
+  "description_he": "צלחת מצוירת ביד עם מזלג, מרית וכף בידיות אדומות מפוספסות.",
   "video": "https://www.instagram.com/yafit.mor/reel/DQl-ubsglEs/",
   "sold": false,
   "reserved": false,

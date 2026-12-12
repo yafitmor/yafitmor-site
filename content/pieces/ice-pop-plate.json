@@ -1,11 +1,13 @@
 {
   "serial": "20010",
   "name": "Ice Pop Plate",
+  "name_he": "צלחת ארטיק",
   "category": "dessert-plates",
   "image": "images/ice-pop-plate.jpg",
   "price": 280,
   "size": "approx. Ø18 cm",
   "description": "From the Dessert collection: a pink ice pop with a bite taken.",
+  "description_he": "מקולקציית הקינוחים: ארטיק ורוד עם ביס.",
   "video": "https://www.instagram.com/yafit.mor/reel/DX2CEvzCb_Z/",
   "sold": false,
   "reserved": false,

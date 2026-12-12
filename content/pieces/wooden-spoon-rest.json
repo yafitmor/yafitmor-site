@@ -1,11 +1,13 @@
 {
   "serial": "90003",
   "name": "Wooden Spoon Rest",
+  "name_he": "מעמד כף עץ",
   "category": "tabletop-accessories",
   "image": "images/wooden-spoon-rest.jpg",
   "price": 200,
   "size": "approx. Ø18 cm",
   "description": "Spoon rest painted with a wooden spoon, with a notch for the handle.",
+  "description_he": "מעמד כף מצויר עם כף עץ, עם חריץ לידית.",
   "video": "https://www.instagram.com/yafit.mor/reel/DaSUzBci-cY/",
   "sold": false,
   "reserved": false,

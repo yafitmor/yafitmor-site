@@ -1,11 +1,13 @@
 {
   "serial": "50002",
   "name": "Garden Shelf Tray",
+  "name_he": "מגש מדף עציצים",
   "category": "trays",
   "image": "images/garden-shelf-tray.jpg",
   "price": 800,
   "size": "approx. Ø32 cm",
   "description": "Round tray with a shelf of potted plants.",
+  "description_he": "מגש עגול עם מדף של עציצים.",
   "video": "https://www.instagram.com/yafit.mor/reel/DV6lAF2Anak/",
   "sold": false,
   "reserved": false,

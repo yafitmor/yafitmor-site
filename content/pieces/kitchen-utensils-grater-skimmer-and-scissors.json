@@ -1,11 +1,13 @@
 {
   "serial": "90002",
   "name": "Kitchen Utensils — Grater, Skimmer & Scissors",
+  "name_he": "כלי מטבח: פומפייה, מסננת ומספריים",
   "category": "tabletop-accessories",
   "image": "images/img_0452.jpeg",
   "price": 200,
   "size": "approx. Ø18 cm",
   "description": "Hand-painted plate with a grater, skimmer and scissors in soft teal.",
+  "description_he": "צלחת מצוירת ביד עם פומפייה, כף מחוררת ומספריים בטורקיז רך.",
   "video": "https://www.instagram.com/yafit.mor/reel/DPJLrqpAgV8/",
   "sold": false,
   "reserved": false,

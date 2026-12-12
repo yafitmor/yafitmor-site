@@ -1,11 +1,13 @@
 {
   "serial": "90004",
   "name": "Spatula Rest",
+  "name_he": "מעמד מרית",
   "category": "tabletop-accessories",
   "image": "images/img_5953.jpeg",
   "price": 200,
   "size": "approx. Ø18 cm",
   "description": "Spoon rest painted with a slotted wooden spatula, with a notch for the handle.",
+  "description_he": "מעמד כף מצויר עם מרית עץ מחוררת, עם חריץ לידית.",
   "video": "https://www.instagram.com/yafit.mor/reel/DUGqo6bAmo1/",
   "sold": false,
   "reserved": false,

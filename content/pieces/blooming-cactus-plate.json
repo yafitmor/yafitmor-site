@@ -1,11 +1,13 @@
 {
   "serial": "10006",
   "name": "Blooming Cactus Plate",
+  "name_he": "צלחת קקטוס פורח",
   "category": "main-plates",
   "image": "images/blooming-cactus-plate.jpg",
   "price": 600,
   "size": "approx. 25 cm",
   "description": "Dinner plate with tall cacti in bloom.",
+  "description_he": "צלחת מנה עיקרית עם קקטוסים גבוהים בפריחה.",
   "video": "https://www.instagram.com/yafit.mor/reel/DNDiIfUoVHw/",
   "sold": false,
   "reserved": false,

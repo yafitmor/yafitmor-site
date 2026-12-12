@@ -1,11 +1,13 @@
 {
   "serial": "40002",
   "name": "Blue Cornflowers",
+  "name_he": "דגנייה כחולה",
   "category": "oval-plates",
   "image": "images/cornflower-serving-dish.jpg",
   "price": 400,
   "size": "approx. 33 × 21 cm",
   "description": "Oval serving platter with cornflower stems in blue and soft green.",
+  "description_he": "צלחת הגשה אובלית עם גבעולי דגנייה בכחול ובירוק רך.",
   "video": "https://www.instagram.com/yafit.mor/reel/DfwnnTHi4p-/",
   "sold": false,
   "hidden": false,

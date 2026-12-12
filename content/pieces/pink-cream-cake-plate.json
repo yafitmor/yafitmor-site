@@ -1,11 +1,13 @@
 {
   "serial": "20013",
   "name": "Pink Cream Cake Plate",
+  "name_he": "צלחת עוגת קרם ורודה",
   "category": "dessert-plates",
   "image": "images/pink-cream-cake-plate.jpg",
   "price": 200,
   "size": "approx. Ø18 cm",
   "description": "From the Dessert collection: a pink cream cake slice.",
+  "description_he": "מקולקציית הקינוחים: פרוסת עוגת קרם ורודה.",
   "video": "https://www.instagram.com/yafit.mor/reel/DUNmo1kApeJ/",
   "sold": false,
   "reserved": false,

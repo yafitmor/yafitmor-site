@@ -1,11 +1,13 @@
 {
   "serial": "10008",
   "name": "Candy Jar Plate",
+  "name_he": "צלחת צנצנת סוכריות",
   "category": "main-plates",
   "image": "images/candy-jar-plate.jpg",
   "price": 700,
   "size": "approx. 25 cm",
   "description": "Dinner plate with a glass jar full of candies and candy canes.",
+  "description_he": "צלחת מנה עיקרית עם צנצנת זכוכית מלאה סוכריות ומקלות ממתק.",
   "video": "https://www.instagram.com/yafit.mor/reel/DOvpdIighuW/",
   "sold": false,
   "reserved": false,

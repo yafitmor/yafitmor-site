@@ -1,11 +1,13 @@
 {
   "serial": "20012",
   "name": "Ice Cream Cone Plate",
+  "name_he": "צלחת גביע גלידה",
   "category": "dessert-plates",
   "image": "images/ice-cream-cone-plate.jpg",
   "price": 200,
   "size": "approx. Ø18 cm",
   "description": "From the Dessert collection: a soft-serve ice cream cone.",
+  "description_he": "מקולקציית הקינוחים: גביע גלידה אמריקאית.",
   "video": "https://www.instagram.com/yafit.mor/reel/DVa0Y18AjwM/",
   "sold": false,
   "reserved": false,

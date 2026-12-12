@@ -1,11 +1,13 @@
 {
   "serial": "10004",
   "name": "Fried Egg Plate",
+  "name_he": "צלחת ביצת עין",
   "category": "main-plates",
   "image": "images/fried-egg-plate.jpg",
   "price": 700,
   "size": "approx. 25 cm",
   "description": "Dinner plate with a fried egg in a cast-iron pan.",
+  "description_he": "צלחת מנה עיקרית עם ביצת עין במחבת ברזל.",
   "video": "https://www.instagram.com/yafit.mor/reel/DH_NaoOIf9h/",
   "sold": false,
   "reserved": false,

@@ -1,11 +1,13 @@
 {
   "serial": "10012",
   "name": "Jellyfish Plate",
+  "name_he": "צלחת מדוזות",
   "category": "main-plates",
   "image": "images/img_0336.jpeg",
   "price": 400,
   "size": "approx. 25 cm",
   "description": "Dinner plate with two drifting jellyfish.",
+  "description_he": "צלחת מנה עיקרית עם שתי מדוזות מרחפות.",
   "video": "https://www.instagram.com/yafit.mor/reel/DWi4axRC01_/",
   "sold": true,
   "reserved": false,

@@ -1,11 +1,13 @@
 {
   "serial": "10018",
   "name": "Angelfish Plate",
+  "name_he": "צלחת דג מלאך",
   "category": "main-plates",
   "image": "images/angelfish-plate.jpg",
   "price": 300,
   "size": "approx. 25 cm",
   "description": "Dinner plate with a teal angelfish and bubbles.",
+  "description_he": "צלחת מנה עיקרית עם דג מלאך בטורקיז ובועות אוויר.",
   "video": "https://www.instagram.com/yafit.mor/reel/C8cQaJaIytK/",
   "sold": false,
   "reserved": false,

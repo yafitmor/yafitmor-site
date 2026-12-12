@@ -1,11 +1,13 @@
 {
   "serial": "60002",
   "name": "Fringe Bag",
+  "name_he": "תיק פרנזים",
   "category": "planter-bags",
   "image": "images/fringe-bag-planter.jpg",
   "price": null,
   "size": "",
   "description": "Ceramic planter bag with fringes, from the Plate Pots collection.",
+  "description_he": "תיק עציץ מקרמיקה עם פרנזים.",
   "video": "https://www.instagram.com/yafit.mor/reel/DgZ0wSziqIp/",
   "sold": false,
   "reserved": false,

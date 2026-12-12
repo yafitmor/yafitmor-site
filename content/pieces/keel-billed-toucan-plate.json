@@ -1,11 +1,13 @@
 {
   "serial": "10003",
   "name": "Keel-billed Toucan Plate",
+  "name_he": "צלחת טוקן",
   "category": "main-plates",
   "image": "images/img_0442.jpeg",
   "price": 500,
   "size": "approx. 25 cm",
   "description": "Dinner plate with a keel-billed toucan perched on a branch.",
+  "description_he": "צלחת מנה עיקרית עם טוקן על ענף.",
   "video": "https://www.instagram.com/yafit.mor/reel/DKHh36vI3Vc/",
   "sold": false,
   "reserved": false,

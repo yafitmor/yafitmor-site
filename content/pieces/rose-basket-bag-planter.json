@@ -1,11 +1,13 @@
 {
   "serial": "60003",
   "name": "Rose Basket Bag Planter",
+  "name_he": "תיק סל עם ורד",
   "category": "planter-bags",
   "image": "images/img_0437.jpeg",
   "price": 1800,
   "size": "approx. W 28 × D 20 × H 30 cm",
   "description": "Basket bag planter with a sculpted rose, pre-planted with succulents.",
+  "description_he": "תיק סל עציץ עם ורד מפוסל, שתול בסוקולנטים.",
   "video": "https://www.instagram.com/yafit.mor/reel/DfE2aMNiq6d/",
   "sold": false,
   "reserved": false,

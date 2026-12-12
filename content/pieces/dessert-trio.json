@@ -1,11 +1,13 @@
 {
   "serial": "20001",
   "name": "Dessert Trio",
+  "name_he": "שלישיית קינוחים",
   "category": "dessert-plates",
   "image": "images/dessert-trio-plates.jpg",
   "price": null,
   "size": "",
   "description": "Three plates from the Dessert collection: strawberry cake, ice cream cone and popsicle.",
+  "description_he": "שלוש צלחות מקולקציית הקינוחים: עוגת תותים, גביע גלידה וארטיק.",
   "video": "https://www.instagram.com/yafit.mor/reel/Df1xkSYiy0j/",
   "sold": false,
   "hidden": true,

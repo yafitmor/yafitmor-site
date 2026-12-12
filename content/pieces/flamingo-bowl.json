@@ -1,11 +1,13 @@
 {
   "serial": "80006",
   "name": "Flamingo Bowl",
+  "name_he": "צלחת עמוקה פלמינגו",
   "category": "deep-plates",
   "image": "images/flamingo-bowl.jpg",
   "price": 500,
   "size": "approx. Ø18 cm",
   "description": "Deep plate with a soft pink flamingo.",
+  "description_he": "צלחת עמוקה עם פלמינגו בורוד רך.",
   "video": "https://www.instagram.com/yafit.mor/reel/DRw-GsKApiH/",
   "sold": false,
   "reserved": false,

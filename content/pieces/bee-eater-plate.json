@@ -1,11 +1,13 @@
 {
   "serial": "10014",
   "name": "Bee-eater Plate",
+  "name_he": "צלחת שרקרק",
   "category": "main-plates",
   "image": "images/bee-eater-plate.jpg",
   "price": 700,
   "size": "approx. 25 cm",
   "description": "Dinner plate with a green bee-eater on a branch.",
+  "description_he": "צלחת מנה עיקרית עם שרקרק ירוק על ענף.",
   "video": "https://www.instagram.com/yafit.mor/reel/DdYmAgmKLyq/",
   "sold": false,
   "reserved": false,

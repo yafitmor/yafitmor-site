@@ -1,11 +1,13 @@
 {
   "serial": "20014",
   "name": "Blueberry Tart Plate",
+  "name_he": "צלחת טארט אוכמניות",
   "category": "dessert-plates",
   "image": "images/img_0434.jpeg",
   "price": 250,
   "size": "approx. Ø18 cm",
   "description": "From the Dessert collection: a blueberry tart.",
+  "description_he": "מקולקציית הקינוחים: טארט אוכמניות.",
   "video": "https://www.instagram.com/yafit.mor/reel/DTibSsBAlZk/",
   "sold": false,
   "reserved": false,

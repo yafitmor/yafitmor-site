@@ -1,11 +1,13 @@
 {
   "serial": "80002",
   "name": "Butterflyfish Bowl",
+  "name_he": "צלחת עמוקה דג פרפר",
   "category": "deep-plates",
   "image": "images/butterflyfish-bowl.jpg",
   "price": 300,
   "size": "approx. Ø18 cm",
   "description": "Deep plate with a black, white and yellow butterflyfish.",
+  "description_he": "צלחת עמוקה עם דג פרפר בשחור, לבן וצהוב.",
   "video": "https://www.instagram.com/yafit.mor/reel/DXeE6XpCvmd/",
   "sold": false,
   "reserved": false,

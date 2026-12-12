@@ -1,11 +1,13 @@
 {
   "serial": "50005",
   "name": "Daisies in a Bottle Tray",
+  "name_he": "מגש חרציות בבקבוק",
   "category": "trays",
   "image": "images/img_0456.jpeg",
   "price": 550,
   "size": "approx. Ø32 cm",
   "description": "Round tray with daisies in a glass bottle.",
+  "description_he": "מגש עגול עם חרציות בבקבוק זכוכית.",
   "video": "https://www.instagram.com/yafit.mor/reel/DZXGkv8i_o3/",
   "sold": false,
   "reserved": false,

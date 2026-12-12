@@ -1,11 +1,13 @@
 {
   "serial": "80001",
   "name": "Striped Fish Bowl",
+  "name_he": "צלחת עמוקה דג מפוספס",
   "category": "deep-plates",
   "image": "images/img_0333.jpeg",
   "price": 350,
   "size": "approx. Ø18 cm",
   "description": "Deep plate with a coral-striped tropical fish.",
+  "description_he": "צלחת עמוקה עם דג טרופי בפסים בגוון אלמוג.",
   "video": "https://www.instagram.com/yafit.mor/reel/DZruzC6ij7d/",
   "sold": false,
   "reserved": false,

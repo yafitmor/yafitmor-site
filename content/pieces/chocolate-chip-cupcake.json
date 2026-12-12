@@ -1,11 +1,13 @@
 {
   "serial": "20003",
   "name": "Chocolate Chip Cupcake",
+  "name_he": "קאפקייק שוקולד צ'יפס",
   "category": "dessert-plates",
   "image": "images/chocolate-chip-cupcake-plate.jpg",
   "price": null,
   "size": "",
   "description": "From the Dessert collection: a chocolate chip cupcake.",
+  "description_he": "מקולקציית הקינוחים: קאפקייק שוקולד צ'יפס.",
   "video": "https://www.instagram.com/yafit.mor/reel/DgM8eMACv_u/",
   "sold": false,
   "hidden": true,

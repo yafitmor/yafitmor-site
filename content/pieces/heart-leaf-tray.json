@@ -1,11 +1,13 @@
 {
   "serial": "50004",
   "name": "Heart Leaf Tray",
+  "name_he": "מגש עלה לב",
   "category": "trays",
   "image": "images/heart-leaf-tray.jpg",
   "price": 550,
   "size": "approx. Ø32 cm",
   "description": "Round tray with a heart-leaf plant in a dotted pot.",
+  "description_he": "מגש עגול עם צמח עלי לב בעציץ מנוקד.",
   "video": "https://www.instagram.com/yafit.mor/reel/DSryEboAiS2/",
   "sold": false,
   "reserved": false,

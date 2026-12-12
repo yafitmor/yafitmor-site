@@ -1,11 +1,13 @@
 {
   "serial": "20007",
   "name": "Ice Cream Bar Plate",
+  "name_he": "צלחת ארטיק שוקולד",
   "category": "dessert-plates",
   "image": "images/ice-cream-bar-plate.jpg",
   "price": 280,
   "size": "approx. Ø18 cm",
   "description": "From the Dessert collection: a chocolate-coated ice cream bar.",
+  "description_he": "מקולקציית הקינוחים: ארטיק גלידה מצופה שוקולד.",
   "video": "https://www.instagram.com/yafit.mor/reel/DdleGbkqKrz/",
   "sold": false,
   "reserved": false,

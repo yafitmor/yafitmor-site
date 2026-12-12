@@ -1,11 +1,13 @@
 {
   "serial": "40001",
   "name": "Wildflowers",
+  "name_he": "פרחי בר",
   "category": "oval-plates",
   "image": "images/flowers-serving-dish.jpg",
   "price": null,
   "size": "",
   "description": "Oval serving platter with wildflowers in fine line drawing.",
+  "description_he": "צלחת הגשה אובלית עם פרחי בר ברישום קו עדין.",
   "video": "https://www.instagram.com/yafit.mor/reel/DgUrFL7i5N3/",
   "sold": false,
   "hidden": true,

@@ -1,11 +1,13 @@
 {
   "serial": "10011",
   "name": "Emperor Penguin Family Plate",
+  "name_he": "צלחת משפחת פינגווינים",
   "category": "main-plates",
   "image": "images/emperor-penguin-family-plate.jpg",
   "price": 300,
   "size": "approx. 25 cm",
   "description": "Dinner plate with an emperor penguin family.",
+  "description_he": "צלחת מנה עיקרית עם משפחת פינגווין הקיסר.",
   "video": "https://www.instagram.com/yafit.mor/reel/DWLx1BgivEZ/",
   "sold": false,
   "reserved": false,

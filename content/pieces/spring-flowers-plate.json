@@ -1,11 +1,13 @@
 {
   "serial": "10010",
   "name": "Spring Flowers Plate",
+  "name_he": "צלחת פרחי אביב",
   "category": "main-plates",
   "image": "images/spring-flowers-plate.jpg",
   "price": 300,
   "size": "approx. 25 cm",
   "description": "Dinner plate with spring blossoms and anthuriums in underglaze chalk.",
+  "description_he": "צלחת מנה עיקרית עם פריחת אביב ואנתוריום בגירי זיגוג.",
   "video": "https://www.instagram.com/yafit.mor/reel/DT0SgwUAkXM/",
   "sold": false,
   "reserved": false,

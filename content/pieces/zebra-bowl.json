@@ -1,11 +1,13 @@
 {
   "serial": "80005",
   "name": "Zebra Bowl",
+  "name_he": "צלחת עמוקה זברה",
   "category": "deep-plates",
   "image": "images/img_6073.jpeg",
   "price": 500,
   "size": "approx. Ø18 cm",
   "description": "Deep plate with a black and white zebra portrait.",
+  "description_he": "צלחת עמוקה עם דיוקן זברה בשחור ולבן.",
   "video": "https://www.instagram.com/yafit.mor/reel/DUYj6OSApI7/",
   "sold": false,
   "reserved": false,

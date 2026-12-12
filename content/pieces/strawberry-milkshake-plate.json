@@ -1,11 +1,13 @@
 {
   "serial": "10005",
   "name": "Strawberry Milkshake Plate",
+  "name_he": "צלחת מילקשייק תות",
   "category": "main-plates",
   "image": "images/img_0338.jpeg",
   "price": 700,
   "size": "approx. 25 cm",
   "description": "Dinner plate with a strawberry milkshake, whipped cream and a striped straw.",
+  "description_he": "צלחת מנה עיקרית עם מילקשייק תות, קצפת וקש מפוספס.",
   "video": "https://www.instagram.com/yafit.mor/reel/DLpiFjLoarE/",
   "sold": false,
   "reserved": false,

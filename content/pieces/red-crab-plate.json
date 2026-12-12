@@ -1,11 +1,13 @@
 {
   "serial": "10019",
   "name": "Red Crab Plate",
+  "name_he": "צלחת סרטן אדום",
   "category": "main-plates",
   "image": "images/img_0423.jpeg",
   "price": 300,
   "size": "25 cm",
   "description": "Dinner plate with a red crab and raised black tipped pincers",
+  "description_he": "צלחת מנה עיקרית עם סרטן אדום וצבתות מורמות בקצוות שחורים.",
   "sold": false,
   "reserved": false,
   "hidden": false,

@@ -1,11 +1,13 @@
 {
   "serial": "20008",
   "name": "Berry Cheesecake Plate",
+  "name_he": "צלחת עוגת גבינה ופירות יער",
   "category": "dessert-plates",
   "image": "images/berry-cheesecake-plate.jpg",
   "price": 200,
   "size": "approx. Ø18 cm",
   "description": "From the Dessert collection: a cheesecake slice with berries and syrup.",
+  "description_he": "מקולקציית הקינוחים: פרוסת עוגת גבינה עם פירות יער ורוטב.",
   "video": "https://www.instagram.com/yafit.mor/reel/DdUO0GziWLD/",
   "sold": false,
   "reserved": false,

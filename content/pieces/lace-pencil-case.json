@@ -1,11 +1,13 @@
 {
   "serial": "70001",
   "name": "Lace Pencil Case",
+  "name_he": "קלמר תחרה",
   "category": "planter-bags",
   "image": "images/img_8962.jpeg",
   "price": 1200,
   "size": "approx. W 26 × D 9 × H 13 cm",
   "description": "Ceramic pencil case with a lace pattern pressed into the clay.",
+  "description_he": "קלמר קרמיקה עם דוגמת תחרה מוטבעת בחימר.",
   "video": "https://www.instagram.com/yafit.mor/reel/Dfo8wWwCwiw/",
   "sold": false,
   "reserved": false,

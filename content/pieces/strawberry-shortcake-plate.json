@@ -1,11 +1,13 @@
 {
   "serial": "20011",
   "name": "Strawberry Shortcake Plate",
+  "name_he": "צלחת עוגת תותים",
   "category": "dessert-plates",
   "image": "images/img_0440.jpeg",
   "price": 200,
   "size": "approx. Ø18 cm",
   "description": "From the Dessert collection: a strawberry shortcake slice.",
+  "description_he": "מקולקציית הקינוחים: פרוסת עוגת תותים וקצפת.",
   "video": "https://www.instagram.com/yafit.mor/reel/DV-7RhVAvCH/",
   "sold": false,
   "reserved": false,

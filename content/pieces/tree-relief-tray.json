@@ -1,11 +1,13 @@
 {
   "serial": "50003",
   "name": "Tree Relief Tray",
+  "name_he": "מגש עץ בתבליט",
   "category": "trays",
   "image": "images/tree-relief-tray.jpg",
   "price": 550,
   "size": "approx. Ø32 cm",
   "description": "Round tray with a tree in relief.",
+  "description_he": "מגש עגול עם עץ בתבליט.",
   "video": "https://www.instagram.com/yafit.mor/reel/DO3Q-lLgu4B/",
   "sold": true,
   "reserved": false,

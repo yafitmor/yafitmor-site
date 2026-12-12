@@ -1,11 +1,13 @@
 {
   "serial": "20006",
   "name": "Berry Layer Cake Plate",
+  "name_he": "צלחת עוגת שכבות ופירות יער",
   "category": "dessert-plates",
   "image": "images/berry-layer-cake-plate.jpg",
   "price": 220,
   "size": "approx. Ø18 cm",
   "description": "From the Dessert collection: a layer cake slice with berries.",
+  "description_he": "מקולקציית הקינוחים: פרוסת עוגת שכבות עם פירות יער.",
   "video": "https://www.instagram.com/yafit.mor/reel/DfjvtNfiv4Q/",
   "sold": false,
   "reserved": false,

@@ -1,11 +1,13 @@
 {
   "serial": "10001",
   "name": "The Cactus Collection",
+  "name_he": "קולקציית הקקטוסים",
   "category": "main-plates",
   "image": "images/cactus-collection-plates.jpg",
   "price": null,
   "size": "",
   "description": "Dinner plates, each with a different potted cactus.",
+  "description_he": "צלחות מנה עיקרית, כל אחת עם קקטוס אחר בעציץ.",
   "video": "https://www.instagram.com/yafit.mor/reel/DgH2cv6inSJ/",
   "sold": false,
   "hidden": true,

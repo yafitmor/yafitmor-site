@@ -1,11 +1,13 @@
 {
   "serial": "50001",
   "name": "Home & Garden Tray",
+  "name_he": "מגש בית וגינה",
   "category": "trays",
   "image": "images/home-and-garden-tray.jpg",
   "price": 700,
   "size": "approx. Ø32 cm",
   "description": "Round tray with a watering can, stool and potted cacti.",
+  "description_he": "מגש עגול עם מזלף, שרפרף וקקטוסים בעציצים.",
   "video": "https://www.instagram.com/yafit.mor/reel/DYCq-1VC1fC/",
   "sold": false,
   "reserved": false,

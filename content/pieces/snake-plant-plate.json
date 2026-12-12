@@ -1,11 +1,13 @@
 {
   "serial": "10009",
   "name": "Snake Plant Plate",
+  "name_he": "צלחת סנסיווריה",
   "category": "main-plates",
   "image": "images/img_4456.jpeg",
   "price": 300,
   "size": "approx. 25 cm",
   "description": "Dinner plate with a potted snake plant.",
+  "description_he": "צלחת מנה עיקרית עם סנסיווריה בעציץ.",
   "video": "https://www.instagram.com/yafit.mor/reel/DSUmv2igo7_/",
   "sold": false,
   "reserved": false,

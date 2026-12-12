@@ -1,11 +1,13 @@
 {
   "serial": "10002",
   "name": "Orca Plate",
+  "name_he": "צלחת אורקה",
   "category": "main-plates",
   "image": "images/img_0339.jpeg",
   "price": 300,
   "size": "approx. 25 cm",
   "description": "Dinner plate with a playful orca in black and white.",
+  "description_he": "צלחת מנה עיקרית עם אורקה שובבה בשחור ולבן.",
   "video": "https://www.instagram.com/yafit.mor/reel/DMabweJI0RT/",
   "sold": false,
   "reserved": false,

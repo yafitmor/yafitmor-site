@@ -1,11 +1,13 @@
 {
   "serial": "20002",
   "name": "Ice Cream Coupe",
+  "name_he": "גביע גלידה",
   "category": "dessert-plates",
   "image": "images/ice-cream-plate.jpg",
   "price": null,
   "size": "",
   "description": "From the Dessert collection: pink ice cream scoops in a glass coupe.",
+  "description_he": "מקולקציית הקינוחים: כדורי גלידה ורודים בגביע זכוכית.",
   "video": "https://www.instagram.com/yafit.mor/reel/Df7WyGOC0hA/",
   "sold": false,
   "hidden": true,

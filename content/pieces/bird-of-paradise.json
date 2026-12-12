@@ -1,11 +1,13 @@
 {
   "serial": "40003",
   "name": "Bird of Paradise",
+  "name_he": "ציפור גן עדן",
   "category": "oval-plates",
   "image": "images/bird-of-paradise-platter.jpg",
   "price": null,
   "size": "",
   "description": "Hand-painted oval serving platter with three bird of paradise flowers.",
+  "description_he": "צלחת הגשה אובלית מצוירת ביד עם שלושה פרחי ציפור גן עדן.",
   "video": "https://www.instagram.com/yafit.mor/reel/Db0KutfCPO8/",
   "sold": false,
   "hidden": true,

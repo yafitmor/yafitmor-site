@@ -1,11 +1,13 @@
 {
   "serial": "80007",
   "name": "Sula Bowl",
+  "name_he": "צלחת עמוקה סולה",
   "category": "deep-plates",
   "image": "images/gannets-bowl.jpg",
   "price": 500,
   "size": "approx. Ø18 cm",
   "description": "Deep plate with a pair of gannets in fine line and warm yellow.",
+  "description_he": "צלחת עמוקה עם זוג סולות בקו עדין ובצהוב חם.",
   "video": "https://www.instagram.com/yafit.mor/reel/DNQYGjJIovB/",
   "sold": false,
   "reserved": false,

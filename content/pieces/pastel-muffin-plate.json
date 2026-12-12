@@ -1,11 +1,13 @@
 {
   "serial": "20005",
   "name": "Pastel Muffin Plate",
+  "name_he": "צלחת מאפין פסטל",
   "category": "dessert-plates",
   "image": "images/pastel-muffin-plate.jpg",
   "price": 200,
   "size": "approx. Ø18 cm",
   "description": "From the Dessert collection: a pastel muffin with a swirl of cream.",
+  "description_he": "מקולקציית הקינוחים: מאפין פסטל עם סלסול קצפת.",
   "video": "https://www.instagram.com/yafit.mor/reel/De_tFVaCNhm/",
   "sold": false,
   "reserved": false,

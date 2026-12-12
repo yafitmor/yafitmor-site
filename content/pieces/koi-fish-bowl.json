@@ -1,11 +1,13 @@
 {
   "serial": "80004",
   "name": "Koi Fish Bowl",
+  "name_he": "צלחת עמוקה דג קוי",
   "category": "deep-plates",
   "image": "images/koi-fish-bowl.jpg",
   "price": 350,
   "size": "approx. Ø18 cm",
   "description": "Deep plate with a spotted koi fish swimming along the rim.",
+  "description_he": "צלחת עמוקה עם דג קוי מנומר ששוחה לאורך השוליים.",
   "video": "https://www.instagram.com/yafit.mor/reel/DUx6SxKAhSF/",
   "sold": false,
   "reserved": false,

@@ -1,11 +1,13 @@
 {
   "serial": "20009",
   "name": "Lemon Cupcake Plate",
+  "name_he": "צלחת קאפקייק לימון",
   "category": "dessert-plates",
   "image": "images/img_0435.jpeg",
   "price": 200,
   "size": "approx. Ø18 cm",
   "description": "From the Dessert collection: a lemon cupcake.",
+  "description_he": "מקולקציית הקינוחים: קאפקייק לימון.",
   "video": "https://www.instagram.com/yafit.mor/reel/DYO_5zOOm-a/",
   "sold": false,
   "reserved": false,

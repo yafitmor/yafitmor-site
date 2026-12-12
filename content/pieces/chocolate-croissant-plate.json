@@ -1,11 +1,13 @@
 {
   "serial": "20015",
   "name": "Chocolate Croissant Plate",
+  "name_he": "צלחת קרואסון שוקולד",
   "category": "dessert-plates",
   "image": "images/chocolate-croissant-plate.jpg",
   "price": 250,
   "size": "approx. Ø18 cm",
   "description": "From the Dessert collection: a chocolate croissant.",
+  "description_he": "מקולקציית הקינוחים: קרואסון שוקולד.",
   "video": "https://www.instagram.com/yafit.mor/reel/DeOxTy9iuIM/",
   "sold": true,
   "reserved": false,

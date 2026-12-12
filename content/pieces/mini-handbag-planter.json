@@ -1,11 +1,13 @@
 {
   "serial": "60005",
   "name": "Mini Handbag Planter",
+  "name_he": "מיני תיק עציץ",
   "category": "planter-bags",
   "image": "images/img_0406.jpeg",
   "price": 1200,
   "size": "approx. W 16 × D 9 × H 24 cm",
   "description": "Mini handbag planter, pre-planted with succulents.",
+  "description_he": "מיני תיק עציץ, שתול בסוקולנטים.",
   "video": "https://www.instagram.com/yafit.mor/reel/Dc8RPSbCQ_d/",
   "sold": false,
   "reserved": false,
