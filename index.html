@@ -3,13 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yafit Mor · Ceramics</title>
+<title>Yafit Mor · Hand-painted ceramics</title>
+<meta name="description" content="One-of-a-kind hand-painted ceramic plates, platters and ceramic bags by Israeli artist Yafit Mor. Every piece is art, one of one, made by hand.">
+<link rel="canonical" href="https://yafitmor.com/">
+<link rel="alternate" hreflang="en" href="https://yafitmor.com/?lang=en">
+<link rel="alternate" hreflang="he" href="https://yafitmor.com/?lang=he">
+<link rel="alternate" hreflang="x-default" href="https://yafitmor.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yafit Mor">
+<meta property="og:title" content="Yafit Mor · Hand-painted ceramics, one of one">
+<meta property="og:description" content="One-of-a-kind hand-painted plates and ceramic bags, made by hand in Israel.">
+<meta property="og:url" content="https://yafitmor.com/">
+<meta property="og:image" content="https://yafitmor.com/images/peacock-plate.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f5f1">
+<link rel="preload" href="images/assistant-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin media="(min-width:0)">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Yafit Mor","alternateName":"יפית מור","url":"https://yafitmor.com/","logo":"https://yafitmor.com/images/peacock-plate.jpg","image":"https://yafitmor.com/images/peacock-plate.jpg","description":"One-of-a-kind hand-painted ceramics by Israeli artist Yafit Mor.","email":"yafitmba@gmail.com","telephone":"+972578777272","address":{"@type":"PostalAddress","addressCountry":"IL"},"sameAs":["https://www.instagram.com/yafit.mor/"],"founder":{"@type":"Person","name":"Yafit Mor","jobTitle":"Ceramic artist and interior designer"}}</script>
+<script>/* language before first paint, so Hebrew visitors never see a flash of English */
+try{var q=new URLSearchParams(location.search).get("lang"),l=(q==="he"||q==="en")?q:(localStorage.getItem("ym-lang")||(/^(he|iw)/i.test(navigator.language||"")?"he":"en"));if(l==="he"){document.documentElement.lang="he";document.documentElement.dir="rtl"}}catch(e){}</script>
 <style>
 /* VOICE: an atelier, not a shop — the artist's story first, then the pieces, like the great hand-painted houses of Milan and Paris.
    IDEA: a gallery wall with a fixed catalogue index beside it; each piece hangs alone with a small caption.
    PICTURE: the works on concrete, as in the studio's own photographs; the artist's portrait opens the site.
    COLOUR and TYPE: ivory glaze, concrete grey, graphite ink, peacock slate accent; Instagram’s own web font stack (system sans), Cormorant for the Latin mark.
    LAYOUT: fixed side menu (drawer on phones), main column: about, collections, pieces, purchase terms. */
+@font-face{font-family:Assistant;font-style:normal;font-weight:200 800;font-display:swap;src:url(images/assistant-hebrew-wght-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Assistant;font-style:normal;font-weight:200 800;font-display:swap;src:url(images/assistant-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;--bg:light-dark(#f7f5f1,#141413);--side:light-dark(#efece6,#1a1918);--ink:light-dark(#1e1f20,#ecebe7);--soft:light-dark(#77746e,#9d9992);--line:light-dark(#dcd7cf,#302e2b);--acc:light-dark(#34495a,#9fb3c4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -21,6 +42,73 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .view:focus,.view:focus-visible{outline:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Hebrew: Assistant font, right to left */
+html[lang=he] body,html[lang=he] body *{font-family:Assistant,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+html[lang=he] body{font-size:17px}
+html[lang=he] h1,html[lang=he] h2,html[lang=he] h3{letter-spacing:0;font-weight:700}
+html[lang=he] .lead{font-size:clamp(21px,2.1vw,25px)}
+html[lang=he] .hero .art{letter-spacing:.18em;text-indent:.18em}
+html[lang=he] .statement{letter-spacing:.06em;font-size:15px}
+html[lang=he] .statement b{letter-spacing:.04em}
+html[lang=he] .brand .tag{letter-spacing:.04em;font-size:12px}
+html[lang=he] .kicker,html[lang=he] .grp{letter-spacing:0}
+html[dir=rtl] .bio .me{float:right;margin:6px 0 14px 26px}
+@media(max-width:900px){html[dir=rtl] aside{transform:translateX(100%)}html[dir=rtl] aside.open{transform:none}}
+@media(max-width:760px){html[dir=rtl] .bio .me{float:none;margin:4px auto 22px}}
+html.a-readable[lang=he] body *{font-family:Arial,Helvetica,sans-serif!important}
+.menu a[hidden]{display:none}
+.langbtn{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--ink);min-height:36px;padding:0 14px;cursor:pointer;align-self:flex-start}
+.langbtn:hover{border-color:var(--ink)}
+.mbar .langbtn{min-height:44px;padding:0 10px;border:0;font-size:14px;font-weight:600}
+.foot .langbtn{min-height:0;padding:0;border:0;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* SOLD: a corner strip, the photo stays in full colour */
+.ribbon{position:absolute;top:0;left:0;width:132px;height:132px;overflow:hidden;pointer-events:none;z-index:2}
+.ribbon span{position:absolute;top:30px;left:-44px;width:190px;transform:rotate(-45deg);background:#1e1f20;color:#f7f5f1;text-align:center;font:600 13px/32px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif!important;letter-spacing:.34em;text-indent:.34em;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+@media(max-width:600px){.ribbon{width:96px;height:96px}.ribbon span{top:20px;left:-38px;width:150px;font-size:11px!important;line-height:26px!important}}
+/* picture opens the Instagram video; magnifier opens the large view */
+.iglink{position:absolute;inset:0;display:block;cursor:pointer}
+.igcue{position:absolute;bottom:12px;left:12px;z-index:2;background:rgba(20,20,19,.62);color:#fff;font-size:11px;letter-spacing:.06em;padding:3px 9px;border-radius:999px;opacity:.9;transition:opacity .2s;direction:ltr}
+.iglink:hover .igcue{opacity:1}
+.zoom{position:absolute;bottom:10px;right:10px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(247,245,241,.92);color:#1e1f20;display:grid;place-items:center;cursor:zoom-in;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:transform .2s}
+.zoom:hover{transform:scale(1.08)}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(14,14,13,.95);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pinch-zoom}
+.lb[hidden]{display:none}
+.lb img{max-width:94vw;max-height:90vh;object-fit:contain;cursor:zoom-in;transition:transform .3s;user-select:none;-webkit-user-select:none}
+.lb.z img{transform:scale(2.4);cursor:zoom-out}
+.lb button{position:absolute;background:rgba(247,245,241,.12);color:#fff;border:1px solid rgba(255,255,255,.35);width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer;display:grid;place-items:center;font-family:Arial,sans-serif!important}
+.lbx{top:max(16px,env(safe-area-inset-top));right:16px}
+.lbp{left:14px;top:50%;margin-top:-24px}.lbn{right:14px;top:50%;margin-top:-24px}
+.lb button[hidden]{display:none}
+/* preview banner */
+.prevbar{position:sticky;top:0;z-index:30;background:#b8860b;color:#fff;padding:10px 18px;font-size:14px;display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
+.prevbar[hidden]{display:none}
+.prevbar a{border-bottom:1px solid #fff;font-weight:600}
+/* projects */
+.projs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:44px 28px;margin-top:30px}
+.proj .img{aspect-ratio:4/3;position:relative;overflow:hidden}
+.proj .img img,.proj .img svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.proj:hover .img img{transform:scale(1.03)}
+.proj b{display:block;font-weight:600;font-size:21px;margin-top:14px;line-height:1.3}
+.proj span{display:block;font-size:15px;color:var(--soft);margin-top:4px;line-height:1.55}
+.pdetail h1{font-size:clamp(32px,4.4vw,54px)}
+.ptext{max-width:40em;margin-top:8px}.ptext p{margin:0 0 16px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:34px}
+.gimg{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden}
+.gimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sub{font-size:clamp(24px,2.6vw,32px);margin:clamp(40px,6vw,72px) 0 18px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px}
+.vid{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.vid iframe,.vplay{width:100%;border:0;background:#141413;display:block}
+.vid.yt iframe,.vid.yt .vplay{aspect-ratio:16/9}
+.vid.ig{max-width:400px}.vid.ig iframe,.vid.ig .vplay{aspect-ratio:9/14;max-height:720px}
+.vplay{position:relative;cursor:pointer;color:#fff;overflow:hidden;padding:0}
+.vplay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
+.vplay span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(247,245,241,.92);color:#1e1f20;display:grid;place-items:center;font-size:24px;padding-left:4px}
+.vplay em{position:absolute;bottom:14px;left:0;right:0;font-style:normal;font-size:14px;letter-spacing:.04em}
+@media(max-width:600px){.projs{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr;gap:10px}.zoom{width:36px;height:36px;bottom:8px;right:8px}.igcue{bottom:8px;left:8px;font-size:10px}}
 </style>
 </head>
 <body>
@@ -51,15 +139,16 @@ aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);
 .close{display:none}
 @media(max-width:900px){.close{display:inline-flex;align-self:flex-start;font:inherit;font-size:14px;background:none;border:0;color:var(--soft);min-height:44px;cursor:pointer;padding:0}}
 </style>
-<a class="skip" href="#view">Skip to content</a>
-<div class="mbar"><a class="brand" href="#about"><b>YAFIT MOR</b><small class="tag">Every piece is<br><b class="ooo">One of One</b> · Handmade</small></a><span class="mright"><a class="cartbtn" href="#request" aria-label="Your request">Request <span class="cc" aria-live="polite">0</span></a><button id="openM" aria-expanded="false" aria-controls="side">Menu</button></span></div>
+<div id="prevBar" class="prevbar" hidden><span></span><a href="/admin/">Back to the admin</a></div>
+<a class="skip" href="#view" data-t="skip">Skip to content</a>
+<div class="mbar"><a class="brand" href="#about"><b>YAFIT MOR</b><small class="tag" data-th="tag">Every piece is<br><b class="ooo">One of One</b> · Handmade</small></a><span class="mright"><button class="langbtn short" type="button">עב</button><a class="cartbtn" href="#request" data-ta="yourRequest" aria-label="Your request"><span data-t="request">Request</span> <span class="cc" aria-live="polite">0</span></a><button id="openM" aria-expanded="false" aria-controls="side" data-t="menu">Menu</button></span></div>
 <div class="shell">
 <aside id="side">
-  <button class="close" id="closeM">Close ✕</button>
-  <a class="brand" href="#about"><b>YAFIT MOR</b><small class="tag">Every piece is<br><b class="ooo">One of One</b> · Handmade</small></a>
-  <nav class="menu" aria-label="Studio"><p class="grp">Studio</p><a href="#about">About the artist</a><a href="#terms">Ordering &amp; pickup</a><a href="#contact">Contact</a><a href="#request">Your request <span class="cc pill" aria-live="polite">0</span></a></nav>
-  <nav class="menu" aria-label="Collections" id="catMenu"><p class="grp">Collections</p></nav>
-  <div class="side-foot"><a id="igSide" href="https://www.instagram.com/yafit.mor/" target="_blank" rel="noopener">Instagram · @yafit.mor</a><a id="waSide" href="#contact">WhatsApp</a><a id="mailSide" href="#contact">Email</a></div>
+  <button class="close" id="closeM" data-t="close">Close ✕</button>
+  <a class="brand" href="#about"><b>YAFIT MOR</b><small class="tag" data-th="tag">Every piece is<br><b class="ooo">One of One</b> · Handmade</small></a>
+  <nav class="menu" aria-label="Studio" data-ta="studio"><p class="grp" data-t="studio">Studio</p><a href="#about" data-t="aboutArtist">About the artist</a><a href="#projects" id="projLink" data-t="projects" hidden>Projects</a><a href="#terms" data-t="ordering">Ordering &amp; pickup</a><a href="#contact" data-t="contact">Contact</a><a href="#request"><span data-t="yourRequest">Your request</span> <span class="cc pill" aria-live="polite">0</span></a></nav>
+  <nav class="menu" aria-label="Collections" data-ta="collections" id="catMenu"><p class="grp">Collections</p></nav>
+  <div class="side-foot"><button class="langbtn" type="button">עברית</button><a id="igSide" href="https://www.instagram.com/yafit.mor/" target="_blank" rel="noopener">Instagram · @yafit.mor</a><a id="waSide" href="#contact" data-t="wa">WhatsApp</a><a id="mailSide" href="#contact" data-t="email">Email</a></div>
 </aside>
 
 <main>
@@ -116,7 +205,6 @@ aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);
 .links{display:flex;gap:22px;flex-wrap:wrap;margin-top:6px;font-size:14px;font-weight:400}
 .links a,.links span{display:inline-block;border-bottom:1px solid var(--ink);padding:10px 0 3px;line-height:1.2}
 .links .muted{color:var(--soft);border-color:var(--line)}
-.sold .img{opacity:.55}
 .empty{padding:60px 0;color:var(--soft);border-bottom:1px solid var(--line)}
 .terms dl{margin:30px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 40px;max-width:760px}
 .terms dt,.terms dd{padding:20px 0;border-bottom:1px solid var(--line);margin:0}
@@ -156,8 +244,8 @@ aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);
 </style>
 
 <style>
-.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px}
-.skip:focus{left:8px}
+.skip{position:absolute;inset-inline-start:8px;top:8px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;transform:translateY(-300%)}
+.skip:focus{transform:none}
 .mright{display:flex;gap:10px;align-items:center}
 .cartbtn{font-size:14px;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 4px}
 .cc{display:inline-flex;min-width:22px;height:22px;align-items:center;justify-content:center;border-radius:11px;background:var(--ink);color:var(--bg);font-size:12px;padding:0 6px}
@@ -226,8 +314,8 @@ html.a-still *,html.a-still *::before,html.a-still *::after{animation:none!impor
 @media(max-width:900px){.cartbtn{font-size:13px}}
 </style>
 <div class="pad"><div class="view" id="view" tabindex="-1"></div>
-<div id="cookieBar" class="cookiebar" role="region" aria-label="הודעת עוגיות" lang="he" dir="rtl" hidden><p>האתר עושה שימוש בעוגיות (Cookies) הכרחיות לצורך תפעולו התקין ושיפור חוויית הגלישה. המשך הגלישה באתר מהווה הסכמה לשימוש בהן, כמפורט ב<a href="#policy">תקנון האתר</a>.</p><button id="cookieOk" type="button">הבנתי</button></div>
-<footer class="foot"><span class="lat">© YAFIT MOR · Handmade in Israel</span><span class="flinks"><a href="#contact">Contact</a><a href="#policy" lang="he">תקנון ופרטיות</a><a href="#accessibility" lang="he">הצהרת נגישות</a></span></footer>
+<div id="cookieBar" class="cookiebar" role="region" aria-label="Cookies" hidden><p data-th="cookie"></p><button id="cookieOk" type="button" data-t="ok">Got it</button></div>
+<footer class="foot"><span class="lat" data-t="foot">© YAFIT MOR · Handmade in Israel</span><span class="flinks"><a href="#contact" data-t="contact">Contact</a><a href="#policy" data-t="policy">Terms &amp; privacy (Hebrew)</a><a href="#accessibility" data-t="access">Accessibility statement (Hebrew)</a><button class="langbtn" type="button">עברית</button></span></footer>
 </div>
 </main>
 </div>
@@ -246,6 +334,8 @@ html.a-still *,html.a-still *::before,html.a-still *::after{animation:none!impor
   <div class="a11y-foot"><button id="aReset">Reset · איפוס</button><a href="#accessibility" lang="he">הצהרת נגישות</a></div>
 </div>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image" hidden><img alt=""><button class="lbx" type="button" data-ta="lbClose" aria-label="Close">✕</button><button class="lbnav lbp" type="button" aria-label="Previous">‹</button><button class="lbnav lbn" type="button" aria-label="Next">›</button></div>
+
 <!-- Netlify reads this hidden form at publish time, so request submissions are collected and emailed -->
 <form name="piece-request" netlify netlify-honeypot="bot-field" hidden>
   <input name="bot-field"><input name="name"><input name="phone"><input name="email"><input name="city">
@@ -255,19 +345,70 @@ html.a-still *,html.a-still *::before,html.a-still *::after{animation:none!impor
 
 <script>
 {
-/* התוכן (יצירות, מחירים, טקסטים, וואטסאפ) נערך מעמוד הניהול: yafitmor.com/admin
-   הוא נשמר בקבצים content/items.json ו-content/settings.json. */
-let CONFIG={whatsapp:"",instagram:"https://www.instagram.com/yafit.mor/"},ITEMS=[];
+/* התוכן (יצירות, מחירים, טקסטים, פרויקטים) נערך מעמוד הניהול: yafitmor.com/admin
+   הוא נשמר בקבצים content/items.json, content/settings.json, content/projects.json.
+   שפה: עברית אם שפת הטלפון/הדפדפן עברית, אחרת אנגלית. הבחירה של המבקר נשמרת. */
+let CONFIG={whatsapp:"",instagram:"https://www.instagram.com/yafit.mor/"},ITEMS=[],PROJECTS=[];
+const qs=new URLSearchParams(location.search);
+const PREVIEW=qs.has("preview");
+let LANG="en";
+try{LANG=qs.get("lang")==="he"||qs.get("lang")==="en"?qs.get("lang"):(localStorage.getItem("ym-lang")||(/^(he|iw)/i.test(navigator.language||"")?"he":"en"))}catch(e){LANG=/^(he|iw)/i.test(navigator.language||"")?"he":"en"}
+const HE=()=>LANG==="he";
+const L=(o,k)=>o?(HE()&&String(o[k+"_he"]||"").trim()?o[k+"_he"]:o[k]):"";
+
 const CATEGORIES = [
-  {id:"main-plates",    name:"Dinner Plates",       shape:"plate"},
-  {id:"deep-plates",    name:"Deep Plates",         shape:"plate"},
-  {id:"dessert-plates", name:"Dessert Plates",      shape:"small"},
-  {id:"3d-plates",      name:"3D Plates",           shape:"relief"},
-  {id:"oval-plates",    name:"Oval Serving Platters",shape:"oval"},
-  {id:"trays",          name:"Trays",               shape:"tray"},
-  {id:"tabletop-accessories", name:"Tabletop Accessories", shape:"small"},
-  {id:"planter-bags",   name:"Ceramic Bags",        shape:"bag"}
+  {id:"main-plates",    name:"Dinner Plates",        he:"צלחות מנה עיקרית", shape:"plate"},
+  {id:"deep-plates",    name:"Deep Plates",          he:"צלחות עמוקות",     shape:"plate"},
+  {id:"dessert-plates", name:"Dessert Plates",       he:"צלחות קינוח",      shape:"small"},
+  {id:"3d-plates",      name:"3D Plates",            he:"צלחות תלת ממד",    shape:"relief"},
+  {id:"oval-plates",    name:"Oval Serving Platters",he:"צלחות הגשה אובליות",shape:"oval"},
+  {id:"trays",          name:"Trays",                he:"מגשים",            shape:"tray"},
+  {id:"tabletop-accessories", name:"Tabletop Accessories", he:"אביזרי שולחן", shape:"small"},
+  {id:"planter-bags",   name:"Ceramic Bags",         he:"תיקים מקרמיקה",    shape:"bag"}
 ];
+const cn=c=>HE()?c.he:c.name;
+
+/* interface words, [English, Hebrew] */
+const UI={
+  skip:["Skip to content","דילוג לתוכן"],
+  tag:['Every piece is<br><b class="ooo">One of One</b> · Handmade','כל יצירה היא<br><b class="ooo">אחת ויחידה</b> · עבודת יד'],
+  request:["Request","בקשה"], yourRequest:["Your request","הבקשה שלי"], menu:["Menu","תפריט"], close:["Close ✕","סגירה ✕"],
+  studio:["Studio","הסטודיו"], aboutArtist:["About the artist","אודות האמנית"], projects:["Projects","פרויקטים"],
+  ordering:["Ordering & pickup","רכישה ואיסוף"], contact:["Contact","יצירת קשר"], collections:["Collections","קולקציות"],
+  wa:["WhatsApp","וואטסאפ"], email:["Email","מייל"], langBtn:["עברית","English"], langLabel:["האתר בעברית","Switch to English"],
+  foot:["© YAFIT MOR · Handmade in Israel","© YAFIT MOR · עבודת יד, ישראל"], policy:["Terms & privacy (Hebrew)","תקנון ופרטיות"], access:["Accessibility statement (Hebrew)","הצהרת נגישות"],
+  back:["← Back to the studio","→ חזרה לסטודיו"], keep:["← Keep browsing","→ להמשך גלישה"], allProjects:["← All projects","→ כל הפרויקטים"],
+  piece:["piece","יצירה"], pieces:["pieces","יצירות"], avail1:[" piece available"," יצירה זמינה"], availN:[" pieces available"," יצירות זמינות"], soon:["Coming soon","בקרוב"],
+  allVideos:["All videos on Instagram →","כל הסרטונים באינסטגרם ←"], making:["Making-of video on Instagram →","סרטון ההכנה באינסטגרם ←"],
+  soldOut:["Sold out","נמכרה"], reserved:["Reserved","שמורה"], inReq:["✓ In your request · Remove","✓ בבקשה שלי · הסרה"], add:["Add to request","הוספה לבקשה"],
+  por:["Price on request","מחיר לפי בקשה"], no:["No. ","מס׳ "], zoom:["Enlarge image","הגדלת התמונה"], watch:["Watch the making-of video on Instagram","לצפייה בסרטון ההכנה באינסטגרם"],
+  waitNote:['Selected pieces wait in <a href="#request" style="border-bottom:1px solid var(--ink)">your request</a>. Nothing is charged on this site.','היצירות שבחרתם מחכות ב<a href="#request" style="border-bottom:1px solid var(--ink)">בקשה שלי</a>. אין חיוב כספי באתר.'],
+  emptyCat:["New pieces in this collection are coming soon.","יצירות חדשות בקולקציה הזו יגיעו בקרוב."],
+  estTotal:["Estimated total","סך הכול משוער"], estNote:["Final price is confirmed when we coordinate","המחיר הסופי נקבע בתיאום"], tbc:["To be confirmed","ייקבע בתיאום"], remove:["Remove","הסרה"],
+  leave:["Leave your details and Yafit will get back to you.","השאירו פרטים ויפית תחזור אליכם."],
+  fName:["Full name *","שם מלא *"], fPhone:["Phone (WhatsApp) *","טלפון (וואטסאפ) *"], fEmail:["Email","מייל"], fCity:["City","עיר"], fBest:["Best way to reach you","דרך נוחה ליצירת קשר"],
+  fPickup:["Pickup","איסוף"], pSelf:["Self pickup from the studio","איסוף עצמי מהסטודיו"], pCourier:["My own courier, by arrangement","שליח מטעמי, בתיאום"],
+  fNotes:["Notes","הערות"], fNotesPh:["Anything Yafit should know","משהו שחשוב שיפית תדע"],
+  consent:['I have read the <a href="#policy" style="border-bottom:1px solid var(--ink)">terms &amp; privacy</a> and understand this is a request only. · קראתי את התקנון ואני מבין/ה שזו בקשה בלבד.','קראתי את <a href="#policy" style="border-bottom:1px solid var(--ink)">התקנון ומדיניות הפרטיות</a> ואני מבין/ה שזו בקשה בלבד.'],
+  send:["Send request","שליחת הבקשה"], sending:["Sending…","שולח…"],
+  errName:["Please fill in your name and phone.","נא למלא שם וטלפון."], errConsent:["Please confirm you have read the terms.","נא לאשר שקראת את התקנון."],
+  errSend:["Something went wrong and the request was not sent. Please try again, or contact Yafit on WhatsApp or by email.","משהו השתבש והבקשה לא נשלחה. אפשר לנסות שוב, או לפנות ליפית בוואטסאפ או במייל."],
+  emptyReq:["Your request is empty. Browse the collections and tap “Add to request” on the pieces you love.","הבקשה ריקה. אפשר לעבור על הקולקציות וללחוץ “הוספה לבקשה” על היצירות שאהבתם."],
+  sent:["Request sent · הבקשה נשלחה","הבקשה נשלחה"], thanks:["Thank you","תודה"], thanksLead:["Your request has been sent to Yafit. She will get back to you in the coming days.","הבקשה שלך נשלחה ליפית, והיא תחזור אלייך בימים הקרובים."],
+  msgWa:["Message Yafit on WhatsApp","לכתוב ליפית בוואטסאפ"], msgMail:["Email Yafit","לשלוח מייל ליפית"], backStudio:["Back to the studio","חזרה לסטודיו"],
+  info:["Information","מידע"], soonContact:["Contact details coming soon","פרטי הקשר יעודכנו בקרוב"],
+  getInTouch:["Get in touch","יצירת קשר"], contactLead:["Questions about a piece, a commission or pickup? Yafit answers on WhatsApp or by email.","שאלות על יצירה, הזמנה אישית או איסוף? יפית עונה בוואטסאפ או במייל."],
+  loadErr:["The collection could not be loaded. Please refresh the page.","לא הצלחנו לטעון את הקולקציה. נסו לרענן את הדף."],
+  projLead:["Commissions, collaborations and special series beyond the collections.","הזמנות מיוחדות, שיתופי פעולה וסדרות מיוחדות מעבר לקולקציות."],
+  noProj:["New projects are coming soon.","פרויקטים חדשים יעלו בקרוב."], photos:["Photos","תמונות"], videos:["Videos","סרטונים"], play:["Play video","הפעלת הסרטון"],
+  openIg:["Open on Instagram","פתיחה באינסטגרם"], openYt:["Open on YouTube","פתיחה ביוטיוב"], view:["View project","לפרויקט"],
+  heroAlt:["Hand-painted peacock plate by Yafit Mor","צלחת טווס בציור יד מאת יפית מור"], inStudio:[" in her studio"," בסטודיו"],
+  cookie:['This site uses essential cookies and anonymous, first-party visit statistics (no third parties). By continuing to browse you agree to this, as set out in the <a href="#policy">site terms</a> (Hebrew).','האתר עושה שימוש בעוגיות (Cookies) הכרחיות לתפעולו התקין, ובסטטיסטיקת כניסות אנונימית של האתר עצמו (ללא גורמי צד שלישי). המשך הגלישה באתר מהווה הסכמה לכך, כמפורט ב<a href="#policy">תקנון האתר</a>.'],
+  ok:["Got it","הבנתי"], prevBar:["Preview: this is how the site will look after you publish. Visitors still see the published version.","תצוגה מקדימה: כך האתר ייראה אחרי הפרסום. המבקרים עדיין רואים את הגרסה המפורסמת."],
+  prevBack:["Back to the admin","חזרה לניהול"], prevLogin:["To see a preview, first sign in to the admin on this device.","כדי לראות תצוגה מקדימה צריך להיכנס קודם לתוכנת הניהול במכשיר הזה."],
+  lbClose:["Close","סגירה"], prev:["Previous","הקודמת"], next:["Next","הבאה"]
+};
+const t=k=>(UI[k]||[k,k])[HE()?1:0];
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const view=document.getElementById("view");
@@ -291,8 +432,7 @@ function line(shape){
 const DEFS=`<defs><radialGradient id="gl" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#fbf8f1"/><stop offset=".7" stop-color="#eee7d8"/><stop offset="1" stop-color="#ddd4c2"/></radialGradient><filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter></defs>`;
 const svg=(shape)=>`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${DEFS}${line(shape)}</svg>`;
 
-
-const src=p=>/^(https?:|\/)/.test(p)?p:(p.includes("/")?p:"images/"+p);
+const src=p=>/^(https?:|\/|blob:)/.test(p)?p:(p.includes("/")?p:"images/"+p);
 const hasWa=()=>/^\d{9,15}$/.test(CONFIG.whatsapp);
 const hasMail=()=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(CONFIG.email||"");
 const mailLink=(subj)=>`mailto:${CONFIG.email}?subject=${encodeURIComponent(subj||"פנייה מהאתר yafitmor.com")}`;
@@ -300,41 +440,91 @@ const waLink=msg=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(ms
 const fmtNum=n=>n.replace(/^972/,"0").replace(/^(\d{3})(\d{3})(\d+)$/,"$1-$2-$3");
 const avail=c=>ITEMS.filter(x=>x.cat===c.id&&!x.sold).length;
 const paras=t=>String(t||"").split(/\n\s*\n/).filter(Boolean).map(x=>`<p>${esc(x.trim())}</p>`).join("");
+const nm=it=>L(it,"name");
+const sizeTxt=z=>HE()?String(z).replace(/\bapprox\.?\s*/i,"כ־").replace(/\bdiameter\b/i,"קוטר").replace(/\bcm\b/gi,"ס״מ").replace(/\bheight\b/i,"גובה").replace(/\bwidth\b/i,"רוחב").replace(/\bW\s/,"רוחב ").replace(/\bD\s/,"עומק ").replace(/\bH\s/,"גובה "):z;
+const slugify=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[^\w֐-׿]+/g,"-").replace(/^-+|-+$/g,"")||"project";
+const ZOOM_ICON=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 
-document.getElementById("catMenu").insertAdjacentHTML("beforeend",CATEGORIES.map(c=>`<a href="#${c.id}">${esc(c.name)}</a>`).join(""));
+/* ---------- interface frame (menu, footer) in the chosen language ---------- */
+function paintChrome(){
+  const root=document.documentElement;
+  root.lang=LANG;root.dir=HE()?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=t(e.dataset.t)});
+  document.querySelectorAll("[data-th]").forEach(e=>{e.innerHTML=t(e.dataset.th)});
+  document.querySelectorAll("[data-ta]").forEach(e=>{e.setAttribute("aria-label",t(e.dataset.ta))});
+  document.querySelectorAll(".langbtn").forEach(b=>{b.textContent=b.classList.contains("short")?(HE()?"EN":"עב"):t("langBtn");b.setAttribute("aria-label",t("langLabel"));b.lang=HE()?"en":"he"});
+  document.querySelector(".lbp").setAttribute("aria-label",t(HE()?"next":"prev"));document.querySelector(".lbn").setAttribute("aria-label",t(HE()?"prev":"next"));
+  const cb=document.getElementById("cookieBar");if(cb){cb.lang=LANG;cb.dir=root.dir}
+  document.getElementById("catMenu").innerHTML=`<p class="grp">${esc(t("collections"))}</p>`+CATEGORIES.map(c=>`<a href="#${c.id}">${esc(cn(c))}</a>`).join("");
+  document.getElementById("projLink").hidden=!PROJECTS.length;
+  document.title=HE()?"יפית מור · קרמיקה בציור יד":"Yafit Mor · Hand-painted ceramics";
+}
+function setLang(l){LANG=l;try{localStorage.setItem("ym-lang",l)}catch(e){}paintChrome();route(true)}
+document.querySelectorAll(".langbtn").forEach(b=>b.addEventListener("click",()=>setLang(HE()?"en":"he")));
 
+/* ---------- lightbox with magnifier ---------- */
+const lb=document.getElementById("lb"),lbImg=lb.querySelector("img");
+let LB={list:[],i:0,ret:null};
+function lbShow(){const it=LB.list[LB.i];lb.classList.remove("z");lbImg.src=it.src;lbImg.alt=it.alt||"";lb.querySelectorAll(".lbnav").forEach(b=>b.hidden=LB.list.length<2)}
+function openLB(list,i,ret){LB={list,i:i||0,ret};lbShow();lb.hidden=false;document.body.style.overflow="hidden";lb.querySelector(".lbx").focus()}
+function closeLB(){lb.hidden=true;lbImg.removeAttribute("src");document.body.style.overflow="";LB.ret&&LB.ret.focus()}
+const lbStep=d=>{LB.i=(LB.i+d+LB.list.length)%LB.list.length;lbShow()};
+const origin=(x,y)=>{const r=lbImg.getBoundingClientRect();lbImg.style.transformOrigin=`${Math.max(0,Math.min(100,(x-r.left)/r.width*100))}% ${Math.max(0,Math.min(100,(y-r.top)/r.height*100))}%`};
+lbImg.addEventListener("click",e=>{if(!lb.classList.contains("z"))origin(e.clientX,e.clientY);lb.classList.toggle("z")});
+lbImg.addEventListener("mousemove",e=>{if(lb.classList.contains("z"))origin(e.clientX,e.clientY)});
+lbImg.addEventListener("touchmove",e=>{if(lb.classList.contains("z")&&e.touches.length===1){e.preventDefault();origin(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
+lb.addEventListener("click",e=>{if(e.target===lb)closeLB()});
+lb.querySelector(".lbx").addEventListener("click",closeLB);
+lb.querySelector(".lbp").addEventListener("click",()=>lbStep(HE()?1:-1));
+lb.querySelector(".lbn").addEventListener("click",()=>lbStep(HE()?-1:1));
+document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")closeLB();if(e.key==="ArrowLeft")lbStep(HE()?1:-1);if(e.key==="ArrowRight")lbStep(HE()?-1:1)});
+/* any [data-zoom] button opens its group of pictures */
+view.addEventListener("click",e=>{
+  const b=e.target.closest("[data-zoom]");if(!b)return;
+  e.preventDefault();
+  const g=b.dataset.group;
+  const all=[...view.querySelectorAll(g?`[data-zoom][data-group="${g}"]`:"[data-zoom]")];
+  const list=g?all.map(x=>({src:x.dataset.zoom,alt:x.dataset.alt})):[{src:b.dataset.zoom,alt:b.dataset.alt}];
+  openLB(list,g?all.indexOf(b):0,b);
+});
+
+/* ---------- pages ---------- */
 function about(){
   const S=CONFIG;
-  const hero=S.hero?`<img src="${esc(src(S.hero))}" alt="Hand-painted peacock plate by Yafit Mor">`:svg("plate");
-  const me=S.portrait?`<img class="me" src="${esc(src(S.portrait))}" alt="${esc(S.about_name||"Yafit Mor")} in her studio">`:"";
+  const hero=S.hero?`<img src="${esc(src(S.hero))}" alt="${esc(t("heroAlt"))}" fetchpriority="high">`:svg("plate");
+  const name=L(S,"about_name")||(HE()?"יפית מור":"Yafit Mor");
+  const me=S.portrait?`<img class="me" src="${esc(src(S.portrait))}" alt="${esc(name+t("inStudio"))}">`:"";
+  const st=L(S,"statement");
+  const stHtml=st?(HE()?esc(st).replace(/אמנות/,"<b>אמנות</b>").replace(/אחת ויחידה/,m=>`<span>${m}</span>`):esc(st).replace(/\bART\b/,"<b>ART</b>").replace(/one of one/i,m=>`<span>${m}</span>`)):"";
+  const cap=L(S,"hero_caption");
   view.innerHTML=`
   <section class="about">
-    <figure class="hero"><div class="portrait concrete">${hero}</div>${S.hero_caption?`<figcaption class="art">${esc(S.hero_caption)}</figcaption>`:""}</figure>
+    <figure class="hero"><div class="portrait concrete">${hero}</div>${cap?`<figcaption class="art">${esc(cap)}</figcaption>`:""}</figure>
     <div class="bio">
-      <span class="kicker">About the artist</span>
-      <h1>${esc(S.about_name||"Yafit Mor")}</h1>
-      ${S.about_lead?`<p class="lead">${esc(S.about_lead)}</p>`:""}
+      <span class="kicker">${esc(t("aboutArtist"))}</span>
+      <h1>${esc(name)}</h1>
+      ${L(S,"about_lead")?`<p class="lead">${esc(L(S,"about_lead"))}</p>`:""}
       ${me}
-      ${paras(S.about_body)}
-      ${S.statement?`<p class="statement">${esc(S.statement).replace(/\bART\b/,"<b>ART</b>").replace(/one of one/i,m=>`<span>${m}</span>`)}</p>`:""}
+      ${paras(L(S,"about_body"))}
+      ${stHtml?`<p class="statement">${stHtml}</p>`:""}
     </div>
   </section>
   ${S.story_title||S.story_text?`<section class="birth">
-    <blockquote>${esc(S.story_title||"")}</blockquote>
-    <div>${paras(S.story_text)}
-    <a class="tl" href="${esc(S.instagram)}" target="_blank" rel="noopener">All videos on Instagram →</a></div>
+    <blockquote>${esc(L(S,"story_title")||"")}</blockquote>
+    <div>${paras(L(S,"story_text"))}
+    <a class="tl" href="${esc(S.instagram)}" target="_blank" rel="noopener">${esc(t("allVideos"))}</a></div>
   </section>`:""}
-  <div class="sec-h"><h2>Collections</h2></div>
-  <div class="tiles">${CATEGORIES.map(c=>{const n=avail(c);const f=ITEMS.find(x=>x.cat===c.id&&x.image);const pic=f?`<img src="${esc(src(f.image))}" alt="${esc(c.name)}" loading="lazy">`:svg(c.shape);return `<a class="tile" href="#${c.id}"><div class="img concrete">${pic}</div><b>${esc(c.name)}</b><span>${n?n+(n===1?" piece available":" pieces available"):"Coming soon"}</span></a>`}).join("")}</div>`;
+  <div class="sec-h"><h2>${esc(t("collections"))}</h2></div>
+  <div class="tiles">${CATEGORIES.map(c=>{const n=avail(c);const f=ITEMS.find(x=>x.cat===c.id&&x.image);const pic=f?`<img src="${esc(src(f.image))}" alt="${esc(cn(c))}" loading="lazy">`:svg(c.shape);return `<a class="tile" href="#${c.id}"><div class="img concrete">${pic}</div><b>${esc(cn(c))}</b><span>${n?n+(n===1?t("avail1"):t("availN")):t("soon")}</span></a>`}).join("")}</div>
+  ${PROJECTS.length?`<div class="sec-h"><h2>${esc(t("projects"))}</h2><a class="tl" href="#projects">${esc(HE()?"לכל הפרויקטים ←":"All projects →")}</a></div>${projCards(PROJECTS.slice(0,3))}`:""}`;
 }
-
 
 const keyOf=it=>String(it.serial||it.image||it.name);
 let CART=[];try{CART=JSON.parse(localStorage.getItem("ym-request")||"[]")}catch(e){CART=[]}
 const saveCart=()=>{try{localStorage.setItem("ym-request",JSON.stringify(CART))}catch(e){}document.querySelectorAll(".cc").forEach(e=>{e.textContent=CART.length;e.dataset.n=CART.length})};
 const inCart=it=>CART.includes(keyOf(it));
 const cartItems=()=>CART.map(k=>ITEMS.find(x=>keyOf(x)===k)).filter(Boolean);
-const catName=id=>(CATEGORIES.find(c=>c.id===id)||{}).name||"";
+const catObj=id=>CATEGORIES.find(c=>c.id===id)||{name:"",he:""};
 let LEGAL={};
 const tok=t=>String(t||"").replace(/\{\{(\w+)\}\}/g,(m,k)=>{const v=(LEGAL[k]||"").trim();return v?v:"\u0000"+k+"\u0001"});
 const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\u0000(\w+)\u0001/g,(m,k)=>`<span class="fill">[${FILL[k]||k}]</span>`);
@@ -354,31 +544,34 @@ function md(t){
   if(list)out.push("</ul>");
   return out.join("");
 }
-const NOTICE=`<div class="notice" role="note"><p><b>Please note:</b> this is a request only, not an order or a confirmed purchase. Yafit will get back to you in the coming days to continue. A sale is confirmed only after coordination with Yafit on WhatsApp or by email, and after payment. The piece you selected may no longer be available, and sending this request creates no obligation.</p>
-<p class="he" lang="he" dir="rtl"><b>חשוב לדעת:</b> זוהי בקשה בלבד, ולא הזמנה או רכישה מאושרת. יפית תחזור אלייך בימים הקרובים להמשך. אישור המכירה ייעשה רק לאחר תיאום עם יפית בוואטסאפ או במייל, ולאחר ביצוע התשלום. ייתכן שהפריט שסימנת כבר לא יהיה במלאי, ואין בשליחת הבקשה כל התחייבות.</p></div>`;
+const NOTICE_EN=`<p><b>Please note:</b> this is a request only, not an order or a confirmed purchase. Yafit will get back to you in the coming days to continue. A sale is confirmed only after coordination with Yafit on WhatsApp or by email, and after payment. The piece you selected may no longer be available, and sending this request creates no obligation.</p>`;
+const NOTICE_HE=`<b>חשוב לדעת:</b> זוהי בקשה בלבד, ולא הזמנה או רכישה מאושרת. יפית תחזור אלייך בימים הקרובים להמשך. אישור המכירה ייעשה רק לאחר תיאום עם יפית בוואטסאפ או במייל, ולאחר ביצוע התשלום. ייתכן שהפריט שסימנת כבר לא יהיה במלאי, ואין בשליחת הבקשה כל התחייבות.`;
+const notice=()=>HE()?`<div class="notice" role="note"><p>${NOTICE_HE}</p></div>`:`<div class="notice" role="note">${NOTICE_EN}<p class="he" lang="he" dir="rtl">${NOTICE_HE}</p></div>`;
 
 function category(c){
   const list=ITEMS.filter(x=>x.cat===c.id);
-  view.innerHTML=`<a class="back" href="#about">← Back to the studio</a>
-  <div class="sec-h" style="margin-top:8px"><h2>${esc(c.name)}</h2><span class="note">${list.length} ${list.length===1?"piece":"pieces"}</span></div>
+  view.innerHTML=`<a class="back" href="#about">${esc(t("back"))}</a>
+  <div class="sec-h" style="margin-top:8px"><h2>${esc(cn(c))}</h2><span class="note">${list.length} ${list.length===1?t("piece"):t("pieces")}</span></div>
   ${list.length?`<div class="grid">${list.map(it=>{
     const pr=it.price!=null&&it.price!=="";const msg=`היי יפית, ראיתי באתר ואשמח לשאול על: ${it.name}${it.serial?` (מס׳ ${it.serial})`:""}${pr?`, ₪${it.price}`:""}. האם היא עדיין זמינה?`;
-    const k=esc(keyOf(it));
-    const btn=it.sold?`<button class="addbtn" disabled>Sold out</button>`:it.reserved?`<button class="addbtn" disabled>Reserved</button>`:inCart(it)?`<button class="addbtn in" data-k="${k}" aria-pressed="true">✓ In your request · Remove</button>`:`<button class="addbtn" data-k="${k}" aria-pressed="false">Add to request</button>`;
-    const vid=it.video?`<a href="${esc(it.video)}" target="_blank" rel="noopener">Making-of video on Instagram →</a>`:"";
-    const img=it.image?`<img src="${esc(src(it.image))}" alt="${esc(it.name)}" loading="lazy">`:svg(c.shape);
-    const flag=it.sold?'<span class="flag">Sold out</span>':it.reserved?'<span class="flag res">Reserved</span>':'';
-    return `<article class="piece${it.sold?" sold":""}"><div class="img concrete">${img}${flag}</div>
-      <div class="meta"><h3>${esc(it.name)}</h3><span class="price">${pr?"₪"+esc(it.price):'<span class="tbd">Price on request</span>'}</span></div>
-      ${it.serial?`<p class="sn">No. ${esc(it.serial)}</p>`:""}${it.desc?`<p class="desc">${esc(it.desc)}</p>`:""}${it.size?`<p class="size">${esc(it.size)}</p>`:""}<div class="links">${vid}</div>${btn}</article>`}).join("")}</div>
-  <p class="note" style="margin-top:36px">Selected pieces wait in <a href="#request" style="border-bottom:1px solid var(--ink)">your request</a>. Nothing is charged on this site.</p>`
-  :`<div class="empty">New pieces in this collection are coming soon.</div>`}`;
+    const k=esc(keyOf(it)),n=nm(it),d=L(it,"desc");
+    const btn=it.sold?`<button class="addbtn" disabled>${t("soldOut")}</button>`:it.reserved?`<button class="addbtn" disabled>${t("reserved")}</button>`:inCart(it)?`<button class="addbtn in" data-k="${k}" aria-pressed="true">${t("inReq")}</button>`:`<button class="addbtn" data-k="${k}" aria-pressed="false">${t("add")}</button>`;
+    const vid=it.video?`<a href="${esc(it.video)}" target="_blank" rel="noopener">${esc(t("making"))}</a>`:"";
+    const pic=it.image?`<img src="${esc(src(it.image))}" alt="${esc(n)}" loading="lazy">`:svg(c.shape);
+    const img=it.video?`<a class="iglink" href="${esc(it.video)}" target="_blank" rel="noopener" aria-label="${esc(t("watch"))}: ${esc(n)}">${pic}<span class="igcue" aria-hidden="true">▶ Instagram</span></a>`:pic;
+    const zoom=it.image?`<button class="zoom" type="button" data-zoom="${esc(src(it.image))}" data-alt="${esc(n)}" aria-label="${esc(t("zoom"))}: ${esc(n)}">${ZOOM_ICON}</button>`:"";
+    const flag=it.sold?'<span class="ribbon" aria-hidden="true"><span>SOLD</span></span>':it.reserved?`<span class="flag res">${t("reserved")}</span>`:'';
+    return `<article class="piece${it.sold?" sold":""}"><div class="img concrete">${img}${flag}${zoom}</div>
+      <div class="meta"><h3>${esc(n)}${it.sold?`<span class="vh"> · ${t("soldOut")}</span>`:""}</h3><span class="price">${pr?"₪"+esc(it.price):`<span class="tbd">${t("por")}</span>`}</span></div>
+      ${it.serial?`<p class="sn">${t("no")}${esc(it.serial)}</p>`:""}${d?`<p class="desc">${esc(d)}</p>`:""}${it.size?`<p class="size">${esc(sizeTxt(it.size))}</p>`:""}<div class="links">${vid}</div>${btn}</article>`}).join("")}</div>
+  <p class="note" style="margin-top:36px">${t("waitNote")}</p>`
+  :`<div class="empty">${esc(t("emptyCat"))}</div>`}`;
   view.querySelectorAll(".addbtn[data-k]").forEach(b=>b.addEventListener("click",()=>{
     const k=b.dataset.k,i=CART.indexOf(k);
     if(i>=0)CART.splice(i,1);else CART.push(k);
     saveCart();
     const on=CART.includes(k);b.classList.toggle("in",on);b.setAttribute("aria-pressed",on);
-    b.textContent=on?"✓ In your request · Remove":"Add to request";
+    b.textContent=on?t("inReq"):t("add");
   }));
 }
 
@@ -387,114 +580,190 @@ function request(){
   const list=cartItems();
   const priced=list.filter(x=>x.price!=null&&x.price!=="");
   const total=priced.reduce((s,x)=>s+Number(x.price||0),0);
-  view.innerHTML=`<a class="back" href="#about">← Keep browsing</a>
-  <div class="sec-h" style="margin-top:8px"><h2>Your request</h2><span class="note">${list.length} ${list.length===1?"piece":"pieces"}</span></div>
+  view.innerHTML=`<a class="back" href="#about">${esc(t("keep"))}</a>
+  <div class="sec-h" style="margin-top:8px"><h2>${esc(t("yourRequest"))}</h2><span class="note">${list.length} ${list.length===1?t("piece"):t("pieces")}</span></div>
   ${list.length?`<div class="req">
     <div>
       <div class="rlist">${list.map(it=>`<div class="ritem">${it.image?`<img src="${esc(src(it.image))}" alt="">`:`<span class="ph concrete"></span>`}
-        <div><b>${esc(it.name)}</b><small>${it.serial?"No. "+esc(it.serial)+" · ":""}${esc(catName(it.cat))}${it.reserved?" · Reserved":""}</small></div>
-        <div style="text-align:end"><div>${it.price!=null&&it.price!==""?"₪"+esc(it.price):'<small>Price on request</small>'}</div><button data-rm="${esc(keyOf(it))}" aria-label="Remove ${esc(it.name)}">Remove</button></div></div>`).join("")}</div>
-      <div class="rtotal"><span>Estimated total<small>Final price is confirmed when we coordinate</small></span><b>${priced.length?"₪"+total+(priced.length<list.length?" +":""):"To be confirmed"}</b></div>
+        <div><b>${esc(nm(it))}</b><small>${it.serial?t("no")+esc(it.serial)+" · ":""}${esc(cn(catObj(it.cat)))}${it.reserved?" · "+t("reserved"):""}</small></div>
+        <div style="text-align:end"><div>${it.price!=null&&it.price!==""?"₪"+esc(it.price):`<small>${t("por")}</small>`}</div><button data-rm="${esc(keyOf(it))}" aria-label="${t("remove")} ${esc(nm(it))}">${t("remove")}</button></div></div>`).join("")}</div>
+      <div class="rtotal"><span>${t("estTotal")}<small>${t("estNote")}</small></span><b>${priced.length?"₪"+total+(priced.length<list.length?" +":""):t("tbc")}</b></div>
     </div>
     <form class="rform" id="rform" novalidate>
-      <p style="margin:0">Leave your details and Yafit will get back to you.</p>
-      <label>Full name *<input name="name" autocomplete="name" required></label>
-      <div class="two"><label>Phone (WhatsApp) *<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-      <label>Email<input name="email" type="email" autocomplete="email"></label></div>
-      <div class="two"><label>City<input name="city" autocomplete="address-level2"></label>
-      <label>Best way to reach you<select name="contact_by"><option>WhatsApp</option><option>Email</option></select></label></div>
-      <label>Pickup<select name="pickup"><option>Self pickup from the studio</option><option>My own courier, by arrangement</option></select></label>
-      <label>Notes<textarea name="notes" placeholder="Anything Yafit should know"></textarea></label>
-      ${NOTICE}
-      <label class="chk"><input type="checkbox" name="consent" required><span>I have read the <a href="#policy" style="border-bottom:1px solid var(--ink)">terms &amp; privacy</a> and understand this is a request only. · קראתי את התקנון ואני מבין/ה שזו בקשה בלבד.</span></label>
+      <p style="margin:0">${t("leave")}</p>
+      <label>${t("fName")}<input name="name" autocomplete="name" required></label>
+      <div class="two"><label>${t("fPhone")}<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label>${t("fEmail")}<input name="email" type="email" autocomplete="email"></label></div>
+      <div class="two"><label>${t("fCity")}<input name="city" autocomplete="address-level2"></label>
+      <label>${t("fBest")}<select name="contact_by"><option value="WhatsApp">${t("wa")}</option><option value="Email">${t("email")}</option></select></label></div>
+      <label>${t("fPickup")}<select name="pickup"><option value="Self pickup from the studio">${t("pSelf")}</option><option value="My own courier, by arrangement">${t("pCourier")}</option></select></label>
+      <label>${t("fNotes")}<textarea name="notes" placeholder="${esc(t("fNotesPh"))}"></textarea></label>
+      ${notice()}
+      <label class="chk"><input type="checkbox" name="consent" required><span>${t("consent")}</span></label>
       <input name="bot-field" hidden tabindex="-1" autocomplete="off">
       <p class="err" id="rerr" role="alert"></p>
-      <button class="cta" type="submit" style="justify-content:center;border:0;cursor:pointer;font:inherit">Send request</button>
+      <button class="cta" type="submit" style="justify-content:center;border:0;cursor:pointer;font:inherit">${t("send")}</button>
     </form></div>`
-  :`<div class="empty">Your request is empty. Browse the collections and tap “Add to request” on the pieces you love.</div>`}`;
+  :`<div class="empty">${esc(t("emptyReq"))}</div>`}`;
   view.querySelectorAll("[data-rm]").forEach(b=>b.addEventListener("click",()=>{CART=CART.filter(k=>k!==b.dataset.rm);saveCart();request()}));
   const f=document.getElementById("rform");if(!f)return;
   f.addEventListener("submit",async e=>{
     e.preventDefault();
     const err=document.getElementById("rerr");err.textContent="";
     const d=new FormData(f);
-    if(!String(d.get("name")||"").trim()||!String(d.get("phone")||"").trim()){err.textContent="Please fill in your name and phone.";return}
-    if(!d.get("consent")){err.textContent="Please confirm you have read the terms.";return}
-    const lines=list.map(it=>`• ${it.serial?"No. "+it.serial+" | ":""}${it.name} | ${catName(it.cat)} | ${it.price!=null&&it.price!==""?"₪"+it.price:"price on request"}${it.video?" | "+it.video:""}`).join("\n");
-    const body=new URLSearchParams({"form-name":"piece-request","bot-field":d.get("bot-field")||"",name:d.get("name"),phone:d.get("phone"),email:d.get("email")||"",city:d.get("city")||"",contact_by:d.get("contact_by"),pickup:d.get("pickup"),notes:d.get("notes")||"",pieces:lines,estimated_total:priced.length?"₪"+total+(priced.length<list.length?" + pieces with price on request":""):"price on request",consent:"Read terms; understands this is a request only"});
+    if(!String(d.get("name")||"").trim()||!String(d.get("phone")||"").trim()){err.textContent=t("errName");return}
+    if(!d.get("consent")){err.textContent=t("errConsent");return}
+    if(PREVIEW){err.textContent=HE()?"בתצוגה מקדימה לא שולחים בקשות.":"Requests are not sent in preview.";return}
+    const lines=list.map(it=>`• ${it.serial?"No. "+it.serial+" | ":""}${it.name} | ${catObj(it.cat).name} | ${it.price!=null&&it.price!==""?"₪"+it.price:"price on request"}${it.video?" | "+it.video:""}`).join("\n");
+    const body=new URLSearchParams({"form-name":"piece-request","bot-field":d.get("bot-field")||"",name:d.get("name"),phone:d.get("phone"),email:d.get("email")||"",city:d.get("city")||"",contact_by:d.get("contact_by"),pickup:d.get("pickup"),notes:(d.get("notes")||"")+(HE()?"\n[האתר בעברית]":""),pieces:lines,estimated_total:priced.length?"₪"+total+(priced.length<list.length?" + pieces with price on request":""):"price on request",consent:"Read terms; understands this is a request only"});
     const crm=(col,o)=>location.origin+"/admin/crm/#/collections/"+col+"/new?"+new URLSearchParams(o).toString().replace(/\+/g,"%20");
     const est=priced.length?"₪"+total+(priced.length<list.length?" + price on request":""):"price on request";
     body.set("add_customer",crm("customers",{name:d.get("name"),phone:d.get("phone"),email:d.get("email")||"",city:d.get("city")||"",contact_by:d.get("contact_by")||"",source:"האתר"}));
     body.set("add_purchase",crm("orders",{customer:d.get("name"),status:"בקשה חדשה",delivery:/courier/i.test(d.get("pickup")||"")?"שליח":"איסוף עצמי מהסטודיו",request:lines+"\nEstimated: "+est+"\nPickup: "+(d.get("pickup")||"")+(d.get("notes")?"\nNotes: "+d.get("notes"):"")}));
-    const btn=f.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="Sending…";
+    const btn=f.querySelector("button[type=submit]");btn.disabled=true;btn.textContent=t("sending");
     try{
       const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});
       if(!r.ok)throw r.status;
       try{sessionStorage.setItem("ym-thanks",JSON.stringify({name:String(d.get("name")).split(" ")[0],n:list.length}))}catch(e){}
       CART=[];saveCart();location.hash="thank-you";
-    }catch(x){btn.disabled=false;btn.textContent="Send request";err.textContent="Something went wrong and the request was not sent. Please try again, or contact Yafit on WhatsApp or by email."}
+    }catch(x){btn.disabled=false;btn.textContent=t("send");err.textContent=t("errSend")}
   });
 }
 
 function thanks(){
-  let t={};try{t=JSON.parse(sessionStorage.getItem("ym-thanks")||"{}")}catch(e){}
-  const wa=(hasWa()?`<a class="cta" href="${waLink("היי יפית, שלחתי עכשיו בקשה באתר")}" target="_blank" rel="noopener">Message Yafit on WhatsApp</a>`:"")+(hasMail()?`<a class="cta ghost" href="${mailLink("הבקשה שלי באתר yafitmor.com")}">Email Yafit</a>`:"");
-  view.innerHTML=`<section class="thanks"><span class="kicker">Request sent · הבקשה נשלחה</span>
-  <h1>Thank you${t.name?", "+esc(t.name):""}.</h1>
-  <p class="lead">Your request has been sent to Yafit. She will get back to you in the coming days.</p>
-  <p lang="he" dir="rtl" style="text-align:right;font-size:18px">תודה! הבקשה שלך נשלחה ליפית, והיא תחזור אלייך בימים הקרובים.</p>
-  ${NOTICE}
-  <div class="contact">${wa}<a class="tl" href="#about">Back to the studio</a></div></section>`;
+  let o={};try{o=JSON.parse(sessionStorage.getItem("ym-thanks")||"{}")}catch(e){}
+  const wa=(hasWa()?`<a class="cta" href="${waLink("היי יפית, שלחתי עכשיו בקשה באתר")}" target="_blank" rel="noopener">${t("msgWa")}</a>`:"")+(hasMail()?`<a class="cta ghost" href="${mailLink("הבקשה שלי באתר yafitmor.com")}">${t("msgMail")}</a>`:"");
+  view.innerHTML=`<section class="thanks"><span class="kicker">${t("sent")}</span>
+  <h1>${t("thanks")}${o.name?", "+esc(o.name):""}.</h1>
+  <p class="lead">${t("thanksLead")}</p>
+  ${HE()?"":`<p lang="he" dir="rtl" style="text-align:right;font-size:18px">תודה! הבקשה שלך נשלחה ליפית, והיא תחזור אלייך בימים הקרובים.</p>`}
+  ${notice()}
+  <div class="contact">${wa}<a class="tl" href="#about">${t("backStudio")}</a></div></section>`;
 }
 
 function policy(){view.innerHTML=`<section class="legal"><div class="he" lang="he" dir="rtl">${md(LEGAL.terms_he)}</div></section>`}
 function access(){view.innerHTML=`<section class="legal"><div class="he" lang="he" dir="rtl">${md(LEGAL.access_he)}</div></section>`}
 
 function terms(){
-  view.innerHTML=`<section class="terms"><span class="kicker">Information</span><h1 style="font-size:clamp(36px,4.4vw,56px);margin-top:10px">Ordering &amp; pickup</h1>
-  <dl>${(CONFIG.terms||[]).map(t=>`<dt>${esc(t.title)}</dt><dd>${esc(t.text)}</dd>`).join("")}</dl>
+  view.innerHTML=`<section class="terms"><span class="kicker">${t("info")}</span><h1 style="font-size:clamp(36px,4.4vw,56px);margin-top:10px">${esc(t("ordering"))}</h1>
+  <dl>${(CONFIG.terms||[]).map(x=>`<dt>${esc(L(x,"title"))}</dt><dd>${esc(L(x,"text"))}</dd>`).join("")}</dl>
   ${contactBlock()}</section>`;
 }
 function contactBlock(){
-  const wa=hasWa()?`<a class="cta" href="${waLink("היי יפית, הגעתי לאתר שלך ואשמח לשאול על העבודות שלך")}" target="_blank" rel="noopener">WhatsApp · ${esc(fmtNum(CONFIG.whatsapp))}</a>`:"";
-  const em=hasMail()?`<a class="cta ghost" href="${mailLink()}">Email · ${esc(CONFIG.email)}</a>`:"";
-  return `<div class="contact">${wa}${em}${!wa&&!em?'<span class="num">Contact details coming soon</span>':""}</div>`;
+  const wa=hasWa()?`<a class="cta" href="${waLink("היי יפית, הגעתי לאתר שלך ואשמח לשאול על העבודות שלך")}" target="_blank" rel="noopener">${t("wa")} · <span class="num">${esc(fmtNum(CONFIG.whatsapp))}</span></a>`:"";
+  const em=hasMail()?`<a class="cta ghost" href="${mailLink()}">${t("email")} · <span class="num">${esc(CONFIG.email)}</span></a>`:"";
+  return `<div class="contact">${wa}${em}${!wa&&!em?`<span class="num">${t("soonContact")}</span>`:""}</div>`;
 }
 function contact(){
-  view.innerHTML=`<section class="terms"><span class="kicker">Contact · יצירת קשר</span><h1 style="font-size:clamp(36px,4.4vw,56px);margin-top:10px">Get in touch</h1>
-  <p class="lead" style="margin-top:14px">Questions about a piece, a commission or pickup? Yafit answers on WhatsApp or by email.</p>
-  <p lang="he" dir="rtl" style="text-align:right">שאלות על יצירה, הזמנה או איסוף? יפית עונה בוואטסאפ או במייל.</p>
+  view.innerHTML=`<section class="terms"><span class="kicker">${t("contact")}</span><h1 style="font-size:clamp(36px,4.4vw,56px);margin-top:10px">${t("getInTouch")}</h1>
+  <p class="lead" style="margin-top:14px">${t("contactLead")}</p>
   ${contactBlock()}</section>`;
 }
 
+/* ---------- projects ---------- */
+const pImgs=p=>(p.images||[]).map(x=>typeof x==="string"?x:x&&x.image).filter(Boolean);
+const pCover=p=>p.cover||pImgs(p)[0]||"";
+function projCards(list){
+  return `<div class="projs">${list.map(p=>{const c=pCover(p);const s=L(p,"summary");return `<a class="proj" href="#project/${esc(p.slug)}"><div class="img concrete">${c?`<img src="${esc(src(c))}" alt="${esc(L(p,"title"))}" loading="lazy">`:svg("plate")}</div><b>${esc(L(p,"title"))}</b>${s?`<span>${esc(s)}</span>`:""}</a>`}).join("")}</div>`;
+}
+function projects(){
+  view.innerHTML=`<a class="back" href="#about">${esc(t("back"))}</a>
+  <div class="sec-h" style="margin-top:8px"><h2>${esc(t("projects"))}</h2></div>
+  <p class="lead" style="margin-top:18px;max-width:36em">${esc(t("projLead"))}</p>
+  ${PROJECTS.length?projCards(PROJECTS):`<div class="empty">${esc(t("noProj"))}</div>`}`;
+}
+function videoInfo(u){
+  u=String(u||"").trim();let m;
+  if((m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/)))return{kind:"yt",embed:`https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0`,url:u,thumb:`https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`};
+  if((m=u.match(/instagram\.com\/(?:[\w.]+\/)?(p|reel|reels|tv)\/([\w-]+)/)))return{kind:"ig",embed:`https://www.instagram.com/${m[1]==="reels"?"reel":m[1]}/${m[2]}/embed/`,url:u};
+  return null;
+}
+function project(slug){
+  const p=PROJECTS.find(x=>x.slug===slug);
+  if(!p){projects();return}
+  const imgs=pImgs(p),vids=(p.videos||[]).map(v=>videoInfo(typeof v==="string"?v:v&&v.url)).filter(Boolean);
+  const title=L(p,"title"),c=pCover(p);
+  view.innerHTML=`<a class="back" href="#projects">${esc(t("allProjects"))}</a>
+  <article class="pdetail">
+    <div class="sec-h" style="margin-top:8px"><h1>${esc(title)}</h1></div>
+    ${L(p,"summary")?`<p class="lead" style="margin-top:20px">${esc(L(p,"summary"))}</p>`:""}
+    <div class="ptext">${paras(L(p,"text"))}</div>
+    ${imgs.length||c?`<div class="gal">${(imgs.length?imgs:[c]).map((x,i)=>`<figure class="gimg concrete"><img src="${esc(src(x))}" alt="${esc(title)} ${i+1}" loading="lazy"><button class="zoom" type="button" data-zoom="${esc(src(x))}" data-alt="${esc(title)} ${i+1}" data-group="p" aria-label="${esc(t("zoom"))}">${ZOOM_ICON}</button></figure>`).join("")}</div>`:""}
+    ${vids.length?`<h2 class="sub">${esc(t("videos"))}</h2><div class="vids">${vids.map(v=>`<div class="vid ${v.kind}"><button class="vplay" type="button" data-embed="${esc(v.embed)}" aria-label="${esc(t("play"))}">${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span>▶</span><em>${esc(t("play"))}</em></button><a class="tl" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(t(v.kind==="yt"?"openYt":"openIg"))}</a></div>`).join("")}</div>`:""}
+  </article>`;
+  view.querySelectorAll(".vplay").forEach(b=>b.addEventListener("click",()=>{
+    const f=document.createElement("iframe");f.src=b.dataset.embed;f.title=title;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.loading="lazy";
+    b.replaceWith(f);
+  }));
+}
+
+/* ---------- menu + routing ---------- */
 const side=document.getElementById("side"),openM=document.getElementById("openM");
 const setMenu=o=>{side.classList.toggle("open",o);openM.setAttribute("aria-expanded",o)};
 openM.addEventListener("click",()=>setMenu(true));
 document.getElementById("closeM").addEventListener("click",()=>setMenu(false));
 
-function route(){
-  const id=location.hash.slice(1)||"about";
+function route(keepScroll){
+  const id=decodeURIComponent(location.hash.slice(1))||"about";
   const c=CATEGORIES.find(x=>x.id===id);
-  const pages={terms,contact,request,"thank-you":thanks,policy,accessibility:access};
-  if(c)category(c);else if(pages[id])pages[id]();else about();
-  const on=c||pages[id]?id:"about";
+  const pages={terms,contact,request,"thank-you":thanks,policy,accessibility:access,projects};
+  let on="about";
+  if(c){category(c);on=id}
+  else if(id.startsWith("project/")){project(id.slice(8));on="projects"}
+  else if(pages[id]){pages[id]();on=id}
+  else about();
   for(const a of side.querySelectorAll(".menu a"))a.classList.toggle("on",a.getAttribute("href")==="#"+on);
-  setMenu(false);scrollTo(0,0);
-  if(location.hash)view.focus({preventScroll:true});
+  setMenu(false);
+  if(keepScroll!==true){scrollTo(0,0);if(location.hash)view.focus({preventScroll:true})}
+}
+
+/* ---------- data: published files, or the latest saves in preview ---------- */
+const num=v=>(v===""||v==null||!Number.isFinite(+v))?null:+v;
+const sortPieces=a=>a.sort((a,b)=>{const oa=num(a.order)??9999,ob=num(b.order)??9999,pa=num(a.price)??1e9,pb=num(b.price)??1e9;return oa-ob||pa-pb||String(b.date||"").localeCompare(String(a.date||""))});
+const ghToken=()=>{try{return JSON.parse(localStorage.getItem("decap-cms-user")||"{}").token||""}catch(e){return ""}};
+async function loadLatest(){
+  const tk=ghToken();if(!tk)throw "NO_LOGIN";
+  const f=e=>`object(expression:"main:${e}"){... on Blob{text}}`;
+  const q=`{repository(owner:"yafitmor",name:"yafitmor-site"){s:${f("content/settings.json")} l:${f("content/legal.json")} p:${f("content/projects.json")} pc:object(expression:"main:content/pieces"){... on Tree{entries{name object{... on Blob{text}}}}}}}`;
+  const r=await fetch("https://api.github.com/graphql",{method:"POST",headers:{Authorization:"bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify({query:q})});
+  const j=(await r.json()).data.repository;
+  const P=x=>{try{return JSON.parse(x&&x.text||"{}")}catch(e){return {}}};
+  const items=sortPieces((j.pc&&j.pc.entries||[]).filter(e=>e.name.endsWith(".json")).map(e=>P(e.object)));
+  /* a picture saved in the admin but not yet published: load it from the repository */
+  document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IMG"||im.dataset.gh)return;let p;try{p=new URL(im.src).pathname.replace(/^\//,"")}catch(x){return}if(!/^images\//.test(p))return;im.dataset.gh=1;const orig=im.getAttribute("src");
+    fetch(`https://api.github.com/repos/yafitmor/yafitmor-site/contents/${p}?ref=main`,{headers:{Authorization:"token "+tk,Accept:"application/vnd.github.raw"},cache:"no-store"}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{const u=URL.createObjectURL(b);im.src=u;document.querySelectorAll(`[data-zoom="${CSS.escape(orig)}"]`).forEach(z=>z.dataset.zoom=u)}).catch(()=>{})},true);
+  return [P(j.s),{items},P(j.l),P(j.p)];
+}
+async function loadPublished(){
+  const g=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+  const [s,i]=await Promise.all([g("content/settings.json"),g("content/items.json")]);
+  const [l,p]=await Promise.all([g("content/legal.json").catch(()=>({})),g("content/projects.json").catch(()=>({}))]);
+  return [s,i,l,p];
 }
 async function boot(){
-  try{
-    const [s,i]=await Promise.all(["content/settings.json","content/items.json"].map(u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.json()})));
-    CONFIG={...CONFIG,...s};
-    ITEMS=(i.items||[]).filter(x=>x&&x.name&&!x.hidden).map(x=>({...x,cat:x.category,desc:x.description}));
-  }catch(e){view.innerHTML='<p class="empty">The collection could not be loaded. Please refresh the page.</p>';return}
-  try{LEGAL=await fetch("content/legal.json",{cache:"no-store"}).then(r=>r.ok?r.json():{})}catch(e){LEGAL={}}
+  paintChrome();
+  let data;
+  if(PREVIEW){
+    const bar=document.getElementById("prevBar");bar.hidden=false;
+    try{data=await loadLatest();bar.querySelector("span").textContent=t("prevBar")}
+    catch(e){bar.querySelector("span").textContent=t("prevLogin")}
+    bar.querySelector("a").textContent=t("prevBack");
+  }
+  try{data=data||await loadPublished()}catch(e){view.innerHTML=`<p class="empty">${esc(t("loadErr"))}</p>`;return}
+  const [s,i,l,p]=data;
+  CONFIG={...CONFIG,...s};
+  ITEMS=(i.items||[]).filter(x=>x&&x.name&&!x.hidden).map(x=>({...x,cat:x.category,desc:x.description,desc_he:x.description_he}));
+  LEGAL=l||{};
+  const used={};
+  PROJECTS=((p&&p.projects)||[]).filter(x=>x&&x.title&&!x.hidden).map((x,n)=>{let sl=slugify(x.title);while(used[sl])sl+="-"+(n+1);used[sl]=1;return {...x,slug:sl,_n:n}})
+    .sort((a,b)=>(num(a.order)??9999)-(num(b.order)??9999)||a._n-b._n);
   saveCart();
   CONFIG.whatsapp=String(CONFIG.whatsapp||"").replace(/\D/g,"").replace(/^0/,"972");
   document.getElementById("igSide").href=CONFIG.instagram;
   const ws=document.getElementById("waSide");if(hasWa()){ws.href=waLink("היי יפית, הגעתי לאתר שלך ואשמח לשאול על העבודות שלך");ws.target="_blank";ws.rel="noopener"}
   const ms=document.getElementById("mailSide");if(hasMail())ms.href=mailLink();
-  addEventListener("hashchange",route);
+  paintChrome();
+  addEventListener("hashchange",()=>route());
   route();
 }
 boot();
@@ -522,9 +791,10 @@ boot();
 }
 }
 
-/* cookie notice: first visit only, choice kept in localStorage. No analytics or tracking scripts on this site. */
-(function(){const b=document.getElementById("cookieBar");if(!b)return;let seen=false;try{seen=localStorage.getItem("ym-cookies")==="ok"}catch(e){}
-if(!seen)b.hidden=false;document.getElementById("cookieOk").addEventListener("click",()=>{try{localStorage.setItem("ym-cookies","ok")}catch(e){}b.hidden=true})})();
+
+/* cookie notice: first visit only. Visits are counted anonymously by the site itself (no third-party analytics or tracking). */
+(function(){const b=document.getElementById("cookieBar");if(!b)return;let seen=false;try{seen=localStorage.getItem("ym-cookies2")==="ok"}catch(e){}
+if(!seen)b.hidden=false;document.getElementById("cookieOk").addEventListener("click",()=>{try{localStorage.setItem("ym-cookies2","ok")}catch(e){}b.hidden=true})})();
 </script>
 </body>
 </html>
