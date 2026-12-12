@@ -25,16 +25,16 @@ public_folder: "images"
 
 collections:
   - name: pieces
-    label: "היצירות"
+    label: "כל היצירות"
     label_singular: "יצירה"
-    description: "כל יצירה היא כרטיס. לוחצים על כרטיס כדי לערוך, או על 'יצירה חדשה' כדי להוסיף. בכל כרטיס לוחצים 'שמירה'. השינויים עולים לאתר רק אחרי לחיצה אחת על 'פרסום לאתר' בפס השחור למעלה, אז אפשר לעשות כמה שינויים ולפרסם פעם אחת בסוף. לסימון כמה יצירות בבת אחת (נמכרה, שמורה, מוסתרת): 'פעולות על כמה יצירות'. יצירות לא נמחקות: כדי להוריד יצירה מהאתר מסמנים 'להסתיר מהאתר', והמספר הסידורי שלה נשמר לתמיד."
+    description: "כל יצירה היא כרטיס. לוחצים על כרטיס כדי לערוך, או על 'יצירה חדשה' כדי להוסיף. בכל כרטיס לוחצים 'שמירה'. השינויים עולים לאתר רק אחרי לחיצה אחת על 'פרסום לאתר' בפס השחור למעלה, אז אפשר לעשות כמה שינויים ולפרסם פעם אחת בסוף. לסימון כמה יצירות בבת אחת (נמכרה, שמורה, מוסתרת): 'פעולות על כמה יצירות'. כדי להוריד יצירה מהאתר מסמנים 'להסתיר מהאתר'. למחיקה גמורה: 'פעולות על כמה יצירות' ← מחיקה (המספר הסידורי נשמר בארכיון ולא חוזר). לראות איך האתר ייראה לפני פרסום: 'תצוגה מקדימה' בפס השחור."
     folder: "content/pieces"
     format: json
     create: true
     delete: false
     identifier_field: name
     slug: "{{fields.name}}"
-    summary: "{{serial}} · {{name}}"
+    summary: "{{serial}} · {{name}}{{sold | ternary('  · נמכרה', '')}}{{hidden | ternary('  · מוסתרת מהאתר', '')}}"
     sortable_fields: ["serial", "date", "name", "category", "price"]
     view_filters:
       - { label: "Dinner Plates", field: category, pattern: "^main-plates$" }
@@ -63,6 +63,11 @@ collections:
         label: "שם היצירה (באנגלית)"
         widget: string
         hint: "למשל: Strawberry Cheesecake"
+      - name: name_he
+        label: "שם היצירה (בעברית)"
+        widget: string
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית. אם ריק, יופיע השם באנגלית."
       - name: category
         label: "קולקציה"
         widget: select
@@ -97,6 +102,11 @@ collections:
         widget: text
         required: false
         hint: "משפט או שניים. מופיע מתחת לשם היצירה."
+      - name: description_he
+        label: "תיאור קצר (בעברית)"
+        widget: text
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית."
       - name: video
         label: "קישור לסרטון ההכנה באינסטגרם"
         widget: string
@@ -133,6 +143,1034 @@ collections:
         required: false
         hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
 
+  - name: cat-main-plates
+    label: "צלחות מנה עיקרית"
+    label_singular: "יצירה"
+    description: "היצירות בקולקציה צלחות מנה עיקרית בלבד. 'יצירה חדשה' כאן נכנסת ישר לקולקציה הזו."
+    folder: "content/pieces"
+    format: json
+    create: true
+    delete: false
+    identifier_field: name
+    slug: "{{fields.name}}"
+    summary: "{{serial}} · {{name}}{{sold | ternary('  · נמכרה', '')}}{{hidden | ternary('  · מוסתרת מהאתר', '')}}"
+    filter: {field: category, value: "main-plates"}
+    sortable_fields: ["serial", "date", "name", "price"]
+    view_filters:
+      - { label: "נמכרו", field: sold, pattern: true }
+      - { label: "שמורות", field: reserved, pattern: true }
+      - { label: "מוסתרות", field: hidden, pattern: true }
+    editor:
+      preview: true
+    fields:
+      - name: serial
+        label: "מספר סידורי"
+        widget: serial
+        hint: "נקבע לבד ברגע שבוחרים קולקציה, ולא משתנה לעולם. הספרה הראשונה היא הקולקציה: 1 מנה עיקרית, 2 קינוח, 3 תלת ממד, 4 הגשה אובליות, 5 מגשים, 6 תיקים מקרמיקה, 7 (לא בשימוש), 8 צלחות עמוקות, 9 אביזרי שולחן."
+        pattern: ['^[1-9][0-9]{4,}$', "ספרת קולקציה ואחריה לפחות 4 ספרות, למשל 20005"]
+      - name: name
+        label: "שם היצירה (באנגלית)"
+        widget: string
+        hint: "למשל: Strawberry Cheesecake"
+      - name: name_he
+        label: "שם היצירה (בעברית)"
+        widget: string
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית. אם ריק, יופיע השם באנגלית."
+      - name: category
+        label: "קולקציה"
+        widget: select
+        default: "main-plates"
+        options:
+          - { label: "צלחות מנה עיקרית · Dinner Plates", value: "main-plates" }
+          - { label: "צלחות עמוקות · Deep Plates", value: "deep-plates" }
+          - { label: "צלחות קינוח · Dessert Plates", value: "dessert-plates" }
+          - { label: "צלחות תלת ממד · 3D Plates", value: "3d-plates" }
+          - { label: "צלחות הגשה אובליות · Oval Serving Platters", value: "oval-plates" }
+          - { label: "מגשים · Trays", value: "trays" }
+          - { label: "אביזרי שולחן · Tabletop Accessories", value: "tabletop-accessories" }
+          - { label: "תיקים מקרמיקה · Ceramic Bags", value: "planter-bags" }
+      - name: image
+        label: "תמונה"
+        widget: image
+        hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
+        choose_url: false
+      - name: price
+        label: "מחיר בש״ח"
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
+      - name: size
+        label: "מידה"
+        widget: string
+        required: false
+        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+      - name: description
+        label: "תיאור קצר (באנגלית)"
+        widget: text
+        required: false
+        hint: "משפט או שניים. מופיע מתחת לשם היצירה."
+      - name: description_he
+        label: "תיאור קצר (בעברית)"
+        widget: text
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית."
+      - name: video
+        label: "קישור לסרטון ההכנה באינסטגרם"
+        widget: string
+        required: false
+        hint: "באינסטגרם: שלוש הנקודות על הסרטון ← העתקת קישור, ולהדביק כאן."
+        pattern: ['^$|^https://(www\.)?instagram\.com/.+', "צריך להיות קישור שמתחיל ב-https://www.instagram.com/"]
+      - name: sold
+        label: "נמכרה"
+        widget: boolean
+        default: false
+        hint: "היצירה נשארת באתר עם תווית Sold, בלי כפתור הזמנה."
+      - name: reserved
+        label: "שמורה (בתהליך מכירה)"
+        widget: boolean
+        default: false
+        required: false
+        hint: "מסמנים כשמישהו ביקש את היצירה ואתם בתיאום. באתר יופיע Reserved, ואי אפשר יהיה לבקש אותה."
+      - name: hidden
+        label: "להסתיר מהאתר"
+        widget: boolean
+        default: false
+        hint: "במקום למחוק: היצירה והמספר הסידורי נשמרים כאן, אבל היא לא מופיעה באתר. אפשר להחזיר אותה בכל רגע."
+      - name: date
+        label: "תאריך הוספה"
+        widget: datetime
+        default: "{{now}}"
+        date_format: "DD.MM.YYYY"
+        time_format: false
+        hint: "היצירות החדשות מופיעות ראשונות באתר."
+      - name: order
+        label: "מיקום קבוע (לא חובה)"
+        widget: number
+        value_type: int
+        required: false
+        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+
+  - name: cat-deep-plates
+    label: "צלחות עמוקות"
+    label_singular: "יצירה"
+    description: "היצירות בקולקציה צלחות עמוקות בלבד. 'יצירה חדשה' כאן נכנסת ישר לקולקציה הזו."
+    folder: "content/pieces"
+    format: json
+    create: true
+    delete: false
+    identifier_field: name
+    slug: "{{fields.name}}"
+    summary: "{{serial}} · {{name}}{{sold | ternary('  · נמכרה', '')}}{{hidden | ternary('  · מוסתרת מהאתר', '')}}"
+    filter: {field: category, value: "deep-plates"}
+    sortable_fields: ["serial", "date", "name", "price"]
+    view_filters:
+      - { label: "נמכרו", field: sold, pattern: true }
+      - { label: "שמורות", field: reserved, pattern: true }
+      - { label: "מוסתרות", field: hidden, pattern: true }
+    editor:
+      preview: true
+    fields:
+      - name: serial
+        label: "מספר סידורי"
+        widget: serial
+        hint: "נקבע לבד ברגע שבוחרים קולקציה, ולא משתנה לעולם. הספרה הראשונה היא הקולקציה: 1 מנה עיקרית, 2 קינוח, 3 תלת ממד, 4 הגשה אובליות, 5 מגשים, 6 תיקים מקרמיקה, 7 (לא בשימוש), 8 צלחות עמוקות, 9 אביזרי שולחן."
+        pattern: ['^[1-9][0-9]{4,}$', "ספרת קולקציה ואחריה לפחות 4 ספרות, למשל 20005"]
+      - name: name
+        label: "שם היצירה (באנגלית)"
+        widget: string
+        hint: "למשל: Strawberry Cheesecake"
+      - name: name_he
+        label: "שם היצירה (בעברית)"
+        widget: string
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית. אם ריק, יופיע השם באנגלית."
+      - name: category
+        label: "קולקציה"
+        widget: select
+        default: "deep-plates"
+        options:
+          - { label: "צלחות מנה עיקרית · Dinner Plates", value: "main-plates" }
+          - { label: "צלחות עמוקות · Deep Plates", value: "deep-plates" }
+          - { label: "צלחות קינוח · Dessert Plates", value: "dessert-plates" }
+          - { label: "צלחות תלת ממד · 3D Plates", value: "3d-plates" }
+          - { label: "צלחות הגשה אובליות · Oval Serving Platters", value: "oval-plates" }
+          - { label: "מגשים · Trays", value: "trays" }
+          - { label: "אביזרי שולחן · Tabletop Accessories", value: "tabletop-accessories" }
+          - { label: "תיקים מקרמיקה · Ceramic Bags", value: "planter-bags" }
+      - name: image
+        label: "תמונה"
+        widget: image
+        hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
+        choose_url: false
+      - name: price
+        label: "מחיר בש״ח"
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
+      - name: size
+        label: "מידה"
+        widget: string
+        required: false
+        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+      - name: description
+        label: "תיאור קצר (באנגלית)"
+        widget: text
+        required: false
+        hint: "משפט או שניים. מופיע מתחת לשם היצירה."
+      - name: description_he
+        label: "תיאור קצר (בעברית)"
+        widget: text
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית."
+      - name: video
+        label: "קישור לסרטון ההכנה באינסטגרם"
+        widget: string
+        required: false
+        hint: "באינסטגרם: שלוש הנקודות על הסרטון ← העתקת קישור, ולהדביק כאן."
+        pattern: ['^$|^https://(www\.)?instagram\.com/.+', "צריך להיות קישור שמתחיל ב-https://www.instagram.com/"]
+      - name: sold
+        label: "נמכרה"
+        widget: boolean
+        default: false
+        hint: "היצירה נשארת באתר עם תווית Sold, בלי כפתור הזמנה."
+      - name: reserved
+        label: "שמורה (בתהליך מכירה)"
+        widget: boolean
+        default: false
+        required: false
+        hint: "מסמנים כשמישהו ביקש את היצירה ואתם בתיאום. באתר יופיע Reserved, ואי אפשר יהיה לבקש אותה."
+      - name: hidden
+        label: "להסתיר מהאתר"
+        widget: boolean
+        default: false
+        hint: "במקום למחוק: היצירה והמספר הסידורי נשמרים כאן, אבל היא לא מופיעה באתר. אפשר להחזיר אותה בכל רגע."
+      - name: date
+        label: "תאריך הוספה"
+        widget: datetime
+        default: "{{now}}"
+        date_format: "DD.MM.YYYY"
+        time_format: false
+        hint: "היצירות החדשות מופיעות ראשונות באתר."
+      - name: order
+        label: "מיקום קבוע (לא חובה)"
+        widget: number
+        value_type: int
+        required: false
+        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+
+  - name: cat-dessert-plates
+    label: "צלחות קינוח"
+    label_singular: "יצירה"
+    description: "היצירות בקולקציה צלחות קינוח בלבד. 'יצירה חדשה' כאן נכנסת ישר לקולקציה הזו."
+    folder: "content/pieces"
+    format: json
+    create: true
+    delete: false
+    identifier_field: name
+    slug: "{{fields.name}}"
+    summary: "{{serial}} · {{name}}{{sold | ternary('  · נמכרה', '')}}{{hidden | ternary('  · מוסתרת מהאתר', '')}}"
+    filter: {field: category, value: "dessert-plates"}
+    sortable_fields: ["serial", "date", "name", "price"]
+    view_filters:
+      - { label: "נמכרו", field: sold, pattern: true }
+      - { label: "שמורות", field: reserved, pattern: true }
+      - { label: "מוסתרות", field: hidden, pattern: true }
+    editor:
+      preview: true
+    fields:
+      - name: serial
+        label: "מספר סידורי"
+        widget: serial
+        hint: "נקבע לבד ברגע שבוחרים קולקציה, ולא משתנה לעולם. הספרה הראשונה היא הקולקציה: 1 מנה עיקרית, 2 קינוח, 3 תלת ממד, 4 הגשה אובליות, 5 מגשים, 6 תיקים מקרמיקה, 7 (לא בשימוש), 8 צלחות עמוקות, 9 אביזרי שולחן."
+        pattern: ['^[1-9][0-9]{4,}$', "ספרת קולקציה ואחריה לפחות 4 ספרות, למשל 20005"]
+      - name: name
+        label: "שם היצירה (באנגלית)"
+        widget: string
+        hint: "למשל: Strawberry Cheesecake"
+      - name: name_he
+        label: "שם היצירה (בעברית)"
+        widget: string
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית. אם ריק, יופיע השם באנגלית."
+      - name: category
+        label: "קולקציה"
+        widget: select
+        default: "dessert-plates"
+        options:
+          - { label: "צלחות מנה עיקרית · Dinner Plates", value: "main-plates" }
+          - { label: "צלחות עמוקות · Deep Plates", value: "deep-plates" }
+          - { label: "צלחות קינוח · Dessert Plates", value: "dessert-plates" }
+          - { label: "צלחות תלת ממד · 3D Plates", value: "3d-plates" }
+          - { label: "צלחות הגשה אובליות · Oval Serving Platters", value: "oval-plates" }
+          - { label: "מגשים · Trays", value: "trays" }
+          - { label: "אביזרי שולחן · Tabletop Accessories", value: "tabletop-accessories" }
+          - { label: "תיקים מקרמיקה · Ceramic Bags", value: "planter-bags" }
+      - name: image
+        label: "תמונה"
+        widget: image
+        hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
+        choose_url: false
+      - name: price
+        label: "מחיר בש״ח"
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
+      - name: size
+        label: "מידה"
+        widget: string
+        required: false
+        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+      - name: description
+        label: "תיאור קצר (באנגלית)"
+        widget: text
+        required: false
+        hint: "משפט או שניים. מופיע מתחת לשם היצירה."
+      - name: description_he
+        label: "תיאור קצר (בעברית)"
+        widget: text
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית."
+      - name: video
+        label: "קישור לסרטון ההכנה באינסטגרם"
+        widget: string
+        required: false
+        hint: "באינסטגרם: שלוש הנקודות על הסרטון ← העתקת קישור, ולהדביק כאן."
+        pattern: ['^$|^https://(www\.)?instagram\.com/.+', "צריך להיות קישור שמתחיל ב-https://www.instagram.com/"]
+      - name: sold
+        label: "נמכרה"
+        widget: boolean
+        default: false
+        hint: "היצירה נשארת באתר עם תווית Sold, בלי כפתור הזמנה."
+      - name: reserved
+        label: "שמורה (בתהליך מכירה)"
+        widget: boolean
+        default: false
+        required: false
+        hint: "מסמנים כשמישהו ביקש את היצירה ואתם בתיאום. באתר יופיע Reserved, ואי אפשר יהיה לבקש אותה."
+      - name: hidden
+        label: "להסתיר מהאתר"
+        widget: boolean
+        default: false
+        hint: "במקום למחוק: היצירה והמספר הסידורי נשמרים כאן, אבל היא לא מופיעה באתר. אפשר להחזיר אותה בכל רגע."
+      - name: date
+        label: "תאריך הוספה"
+        widget: datetime
+        default: "{{now}}"
+        date_format: "DD.MM.YYYY"
+        time_format: false
+        hint: "היצירות החדשות מופיעות ראשונות באתר."
+      - name: order
+        label: "מיקום קבוע (לא חובה)"
+        widget: number
+        value_type: int
+        required: false
+        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+
+  - name: cat-3d-plates
+    label: "צלחות תלת ממד"
+    label_singular: "יצירה"
+    description: "היצירות בקולקציה צלחות תלת ממד בלבד. 'יצירה חדשה' כאן נכנסת ישר לקולקציה הזו."
+    folder: "content/pieces"
+    format: json
+    create: true
+    delete: false
+    identifier_field: name
+    slug: "{{fields.name}}"
+    summary: "{{serial}} · {{name}}{{sold | ternary('  · נמכרה', '')}}{{hidden | ternary('  · מוסתרת מהאתר', '')}}"
+    filter: {field: category, value: "3d-plates"}
+    sortable_fields: ["serial", "date", "name", "price"]
+    view_filters:
+      - { label: "נמכרו", field: sold, pattern: true }
+      - { label: "שמורות", field: reserved, pattern: true }
+      - { label: "מוסתרות", field: hidden, pattern: true }
+    editor:
+      preview: true
+    fields:
+      - name: serial
+        label: "מספר סידורי"
+        widget: serial
+        hint: "נקבע לבד ברגע שבוחרים קולקציה, ולא משתנה לעולם. הספרה הראשונה היא הקולקציה: 1 מנה עיקרית, 2 קינוח, 3 תלת ממד, 4 הגשה אובליות, 5 מגשים, 6 תיקים מקרמיקה, 7 (לא בשימוש), 8 צלחות עמוקות, 9 אביזרי שולחן."
+        pattern: ['^[1-9][0-9]{4,}$', "ספרת קולקציה ואחריה לפחות 4 ספרות, למשל 20005"]
+      - name: name
+        label: "שם היצירה (באנגלית)"
+        widget: string
+        hint: "למשל: Strawberry Cheesecake"
+      - name: name_he
+        label: "שם היצירה (בעברית)"
+        widget: string
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית. אם ריק, יופיע השם באנגלית."
+      - name: category
+        label: "קולקציה"
+        widget: select
+        default: "3d-plates"
+        options:
+          - { label: "צלחות מנה עיקרית · Dinner Plates", value: "main-plates" }
+          - { label: "צלחות עמוקות · Deep Plates", value: "deep-plates" }
+          - { label: "צלחות קינוח · Dessert Plates", value: "dessert-plates" }
+          - { label: "צלחות תלת ממד · 3D Plates", value: "3d-plates" }
+          - { label: "צלחות הגשה אובליות · Oval Serving Platters", value: "oval-plates" }
+          - { label: "מגשים · Trays", value: "trays" }
+          - { label: "אביזרי שולחן · Tabletop Accessories", value: "tabletop-accessories" }
+          - { label: "תיקים מקרמיקה · Ceramic Bags", value: "planter-bags" }
+      - name: image
+        label: "תמונה"
+        widget: image
+        hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
+        choose_url: false
+      - name: price
+        label: "מחיר בש״ח"
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
+      - name: size
+        label: "מידה"
+        widget: string
+        required: false
+        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+      - name: description
+        label: "תיאור קצר (באנגלית)"
+        widget: text
+        required: false
+        hint: "משפט או שניים. מופיע מתחת לשם היצירה."
+      - name: description_he
+        label: "תיאור קצר (בעברית)"
+        widget: text
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית."
+      - name: video
+        label: "קישור לסרטון ההכנה באינסטגרם"
+        widget: string
+        required: false
+        hint: "באינסטגרם: שלוש הנקודות על הסרטון ← העתקת קישור, ולהדביק כאן."
+        pattern: ['^$|^https://(www\.)?instagram\.com/.+', "צריך להיות קישור שמתחיל ב-https://www.instagram.com/"]
+      - name: sold
+        label: "נמכרה"
+        widget: boolean
+        default: false
+        hint: "היצירה נשארת באתר עם תווית Sold, בלי כפתור הזמנה."
+      - name: reserved
+        label: "שמורה (בתהליך מכירה)"
+        widget: boolean
+        default: false
+        required: false
+        hint: "מסמנים כשמישהו ביקש את היצירה ואתם בתיאום. באתר יופיע Reserved, ואי אפשר יהיה לבקש אותה."
+      - name: hidden
+        label: "להסתיר מהאתר"
+        widget: boolean
+        default: false
+        hint: "במקום למחוק: היצירה והמספר הסידורי נשמרים כאן, אבל היא לא מופיעה באתר. אפשר להחזיר אותה בכל רגע."
+      - name: date
+        label: "תאריך הוספה"
+        widget: datetime
+        default: "{{now}}"
+        date_format: "DD.MM.YYYY"
+        time_format: false
+        hint: "היצירות החדשות מופיעות ראשונות באתר."
+      - name: order
+        label: "מיקום קבוע (לא חובה)"
+        widget: number
+        value_type: int
+        required: false
+        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+
+  - name: cat-oval-plates
+    label: "צלחות הגשה אובליות"
+    label_singular: "יצירה"
+    description: "היצירות בקולקציה צלחות הגשה אובליות בלבד. 'יצירה חדשה' כאן נכנסת ישר לקולקציה הזו."
+    folder: "content/pieces"
+    format: json
+    create: true
+    delete: false
+    identifier_field: name
+    slug: "{{fields.name}}"
+    summary: "{{serial}} · {{name}}{{sold | ternary('  · נמכרה', '')}}{{hidden | ternary('  · מוסתרת מהאתר', '')}}"
+    filter: {field: category, value: "oval-plates"}
+    sortable_fields: ["serial", "date", "name", "price"]
+    view_filters:
+      - { label: "נמכרו", field: sold, pattern: true }
+      - { label: "שמורות", field: reserved, pattern: true }
+      - { label: "מוסתרות", field: hidden, pattern: true }
+    editor:
+      preview: true
+    fields:
+      - name: serial
+        label: "מספר סידורי"
+        widget: serial
+        hint: "נקבע לבד ברגע שבוחרים קולקציה, ולא משתנה לעולם. הספרה הראשונה היא הקולקציה: 1 מנה עיקרית, 2 קינוח, 3 תלת ממד, 4 הגשה אובליות, 5 מגשים, 6 תיקים מקרמיקה, 7 (לא בשימוש), 8 צלחות עמוקות, 9 אביזרי שולחן."
+        pattern: ['^[1-9][0-9]{4,}$', "ספרת קולקציה ואחריה לפחות 4 ספרות, למשל 20005"]
+      - name: name
+        label: "שם היצירה (באנגלית)"
+        widget: string
+        hint: "למשל: Strawberry Cheesecake"
+      - name: name_he
+        label: "שם היצירה (בעברית)"
+        widget: string
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית. אם ריק, יופיע השם באנגלית."
+      - name: category
+        label: "קולקציה"
+        widget: select
+        default: "oval-plates"
+        options:
+          - { label: "צלחות מנה עיקרית · Dinner Plates", value: "main-plates" }
+          - { label: "צלחות עמוקות · Deep Plates", value: "deep-plates" }
+          - { label: "צלחות קינוח · Dessert Plates", value: "dessert-plates" }
+          - { label: "צלחות תלת ממד · 3D Plates", value: "3d-plates" }
+          - { label: "צלחות הגשה אובליות · Oval Serving Platters", value: "oval-plates" }
+          - { label: "מגשים · Trays", value: "trays" }
+          - { label: "אביזרי שולחן · Tabletop Accessories", value: "tabletop-accessories" }
+          - { label: "תיקים מקרמיקה · Ceramic Bags", value: "planter-bags" }
+      - name: image
+        label: "תמונה"
+        widget: image
+        hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
+        choose_url: false
+      - name: price
+        label: "מחיר בש״ח"
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
+      - name: size
+        label: "מידה"
+        widget: string
+        required: false
+        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+      - name: description
+        label: "תיאור קצר (באנגלית)"
+        widget: text
+        required: false
+        hint: "משפט או שניים. מופיע מתחת לשם היצירה."
+      - name: description_he
+        label: "תיאור קצר (בעברית)"
+        widget: text
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית."
+      - name: video
+        label: "קישור לסרטון ההכנה באינסטגרם"
+        widget: string
+        required: false
+        hint: "באינסטגרם: שלוש הנקודות על הסרטון ← העתקת קישור, ולהדביק כאן."
+        pattern: ['^$|^https://(www\.)?instagram\.com/.+', "צריך להיות קישור שמתחיל ב-https://www.instagram.com/"]
+      - name: sold
+        label: "נמכרה"
+        widget: boolean
+        default: false
+        hint: "היצירה נשארת באתר עם תווית Sold, בלי כפתור הזמנה."
+      - name: reserved
+        label: "שמורה (בתהליך מכירה)"
+        widget: boolean
+        default: false
+        required: false
+        hint: "מסמנים כשמישהו ביקש את היצירה ואתם בתיאום. באתר יופיע Reserved, ואי אפשר יהיה לבקש אותה."
+      - name: hidden
+        label: "להסתיר מהאתר"
+        widget: boolean
+        default: false
+        hint: "במקום למחוק: היצירה והמספר הסידורי נשמרים כאן, אבל היא לא מופיעה באתר. אפשר להחזיר אותה בכל רגע."
+      - name: date
+        label: "תאריך הוספה"
+        widget: datetime
+        default: "{{now}}"
+        date_format: "DD.MM.YYYY"
+        time_format: false
+        hint: "היצירות החדשות מופיעות ראשונות באתר."
+      - name: order
+        label: "מיקום קבוע (לא חובה)"
+        widget: number
+        value_type: int
+        required: false
+        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+
+  - name: cat-trays
+    label: "מגשים"
+    label_singular: "יצירה"
+    description: "היצירות בקולקציה מגשים בלבד. 'יצירה חדשה' כאן נכנסת ישר לקולקציה הזו."
+    folder: "content/pieces"
+    format: json
+    create: true
+    delete: false
+    identifier_field: name
+    slug: "{{fields.name}}"
+    summary: "{{serial}} · {{name}}{{sold | ternary('  · נמכרה', '')}}{{hidden | ternary('  · מוסתרת מהאתר', '')}}"
+    filter: {field: category, value: "trays"}
+    sortable_fields: ["serial", "date", "name", "price"]
+    view_filters:
+      - { label: "נמכרו", field: sold, pattern: true }
+      - { label: "שמורות", field: reserved, pattern: true }
+      - { label: "מוסתרות", field: hidden, pattern: true }
+    editor:
+      preview: true
+    fields:
+      - name: serial
+        label: "מספר סידורי"
+        widget: serial
+        hint: "נקבע לבד ברגע שבוחרים קולקציה, ולא משתנה לעולם. הספרה הראשונה היא הקולקציה: 1 מנה עיקרית, 2 קינוח, 3 תלת ממד, 4 הגשה אובליות, 5 מגשים, 6 תיקים מקרמיקה, 7 (לא בשימוש), 8 צלחות עמוקות, 9 אביזרי שולחן."
+        pattern: ['^[1-9][0-9]{4,}$', "ספרת קולקציה ואחריה לפחות 4 ספרות, למשל 20005"]
+      - name: name
+        label: "שם היצירה (באנגלית)"
+        widget: string
+        hint: "למשל: Strawberry Cheesecake"
+      - name: name_he
+        label: "שם היצירה (בעברית)"
+        widget: string
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית. אם ריק, יופיע השם באנגלית."
+      - name: category
+        label: "קולקציה"
+        widget: select
+        default: "trays"
+        options:
+          - { label: "צלחות מנה עיקרית · Dinner Plates", value: "main-plates" }
+          - { label: "צלחות עמוקות · Deep Plates", value: "deep-plates" }
+          - { label: "צלחות קינוח · Dessert Plates", value: "dessert-plates" }
+          - { label: "צלחות תלת ממד · 3D Plates", value: "3d-plates" }
+          - { label: "צלחות הגשה אובליות · Oval Serving Platters", value: "oval-plates" }
+          - { label: "מגשים · Trays", value: "trays" }
+          - { label: "אביזרי שולחן · Tabletop Accessories", value: "tabletop-accessories" }
+          - { label: "תיקים מקרמיקה · Ceramic Bags", value: "planter-bags" }
+      - name: image
+        label: "תמונה"
+        widget: image
+        hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
+        choose_url: false
+      - name: price
+        label: "מחיר בש״ח"
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
+      - name: size
+        label: "מידה"
+        widget: string
+        required: false
+        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+      - name: description
+        label: "תיאור קצר (באנגלית)"
+        widget: text
+        required: false
+        hint: "משפט או שניים. מופיע מתחת לשם היצירה."
+      - name: description_he
+        label: "תיאור קצר (בעברית)"
+        widget: text
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית."
+      - name: video
+        label: "קישור לסרטון ההכנה באינסטגרם"
+        widget: string
+        required: false
+        hint: "באינסטגרם: שלוש הנקודות על הסרטון ← העתקת קישור, ולהדביק כאן."
+        pattern: ['^$|^https://(www\.)?instagram\.com/.+', "צריך להיות קישור שמתחיל ב-https://www.instagram.com/"]
+      - name: sold
+        label: "נמכרה"
+        widget: boolean
+        default: false
+        hint: "היצירה נשארת באתר עם תווית Sold, בלי כפתור הזמנה."
+      - name: reserved
+        label: "שמורה (בתהליך מכירה)"
+        widget: boolean
+        default: false
+        required: false
+        hint: "מסמנים כשמישהו ביקש את היצירה ואתם בתיאום. באתר יופיע Reserved, ואי אפשר יהיה לבקש אותה."
+      - name: hidden
+        label: "להסתיר מהאתר"
+        widget: boolean
+        default: false
+        hint: "במקום למחוק: היצירה והמספר הסידורי נשמרים כאן, אבל היא לא מופיעה באתר. אפשר להחזיר אותה בכל רגע."
+      - name: date
+        label: "תאריך הוספה"
+        widget: datetime
+        default: "{{now}}"
+        date_format: "DD.MM.YYYY"
+        time_format: false
+        hint: "היצירות החדשות מופיעות ראשונות באתר."
+      - name: order
+        label: "מיקום קבוע (לא חובה)"
+        widget: number
+        value_type: int
+        required: false
+        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+
+  - name: cat-tabletop-accessories
+    label: "אביזרי שולחן"
+    label_singular: "יצירה"
+    description: "היצירות בקולקציה אביזרי שולחן בלבד. 'יצירה חדשה' כאן נכנסת ישר לקולקציה הזו."
+    folder: "content/pieces"
+    format: json
+    create: true
+    delete: false
+    identifier_field: name
+    slug: "{{fields.name}}"
+    summary: "{{serial}} · {{name}}{{sold | ternary('  · נמכרה', '')}}{{hidden | ternary('  · מוסתרת מהאתר', '')}}"
+    filter: {field: category, value: "tabletop-accessories"}
+    sortable_fields: ["serial", "date", "name", "price"]
+    view_filters:
+      - { label: "נמכרו", field: sold, pattern: true }
+      - { label: "שמורות", field: reserved, pattern: true }
+      - { label: "מוסתרות", field: hidden, pattern: true }
+    editor:
+      preview: true
+    fields:
+      - name: serial
+        label: "מספר סידורי"
+        widget: serial
+        hint: "נקבע לבד ברגע שבוחרים קולקציה, ולא משתנה לעולם. הספרה הראשונה היא הקולקציה: 1 מנה עיקרית, 2 קינוח, 3 תלת ממד, 4 הגשה אובליות, 5 מגשים, 6 תיקים מקרמיקה, 7 (לא בשימוש), 8 צלחות עמוקות, 9 אביזרי שולחן."
+        pattern: ['^[1-9][0-9]{4,}$', "ספרת קולקציה ואחריה לפחות 4 ספרות, למשל 20005"]
+      - name: name
+        label: "שם היצירה (באנגלית)"
+        widget: string
+        hint: "למשל: Strawberry Cheesecake"
+      - name: name_he
+        label: "שם היצירה (בעברית)"
+        widget: string
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית. אם ריק, יופיע השם באנגלית."
+      - name: category
+        label: "קולקציה"
+        widget: select
+        default: "tabletop-accessories"
+        options:
+          - { label: "צלחות מנה עיקרית · Dinner Plates", value: "main-plates" }
+          - { label: "צלחות עמוקות · Deep Plates", value: "deep-plates" }
+          - { label: "צלחות קינוח · Dessert Plates", value: "dessert-plates" }
+          - { label: "צלחות תלת ממד · 3D Plates", value: "3d-plates" }
+          - { label: "צלחות הגשה אובליות · Oval Serving Platters", value: "oval-plates" }
+          - { label: "מגשים · Trays", value: "trays" }
+          - { label: "אביזרי שולחן · Tabletop Accessories", value: "tabletop-accessories" }
+          - { label: "תיקים מקרמיקה · Ceramic Bags", value: "planter-bags" }
+      - name: image
+        label: "תמונה"
+        widget: image
+        hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
+        choose_url: false
+      - name: price
+        label: "מחיר בש״ח"
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
+      - name: size
+        label: "מידה"
+        widget: string
+        required: false
+        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+      - name: description
+        label: "תיאור קצר (באנגלית)"
+        widget: text
+        required: false
+        hint: "משפט או שניים. מופיע מתחת לשם היצירה."
+      - name: description_he
+        label: "תיאור קצר (בעברית)"
+        widget: text
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית."
+      - name: video
+        label: "קישור לסרטון ההכנה באינסטגרם"
+        widget: string
+        required: false
+        hint: "באינסטגרם: שלוש הנקודות על הסרטון ← העתקת קישור, ולהדביק כאן."
+        pattern: ['^$|^https://(www\.)?instagram\.com/.+', "צריך להיות קישור שמתחיל ב-https://www.instagram.com/"]
+      - name: sold
+        label: "נמכרה"
+        widget: boolean
+        default: false
+        hint: "היצירה נשארת באתר עם תווית Sold, בלי כפתור הזמנה."
+      - name: reserved
+        label: "שמורה (בתהליך מכירה)"
+        widget: boolean
+        default: false
+        required: false
+        hint: "מסמנים כשמישהו ביקש את היצירה ואתם בתיאום. באתר יופיע Reserved, ואי אפשר יהיה לבקש אותה."
+      - name: hidden
+        label: "להסתיר מהאתר"
+        widget: boolean
+        default: false
+        hint: "במקום למחוק: היצירה והמספר הסידורי נשמרים כאן, אבל היא לא מופיעה באתר. אפשר להחזיר אותה בכל רגע."
+      - name: date
+        label: "תאריך הוספה"
+        widget: datetime
+        default: "{{now}}"
+        date_format: "DD.MM.YYYY"
+        time_format: false
+        hint: "היצירות החדשות מופיעות ראשונות באתר."
+      - name: order
+        label: "מיקום קבוע (לא חובה)"
+        widget: number
+        value_type: int
+        required: false
+        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+
+  - name: cat-planter-bags
+    label: "תיקים מקרמיקה"
+    label_singular: "יצירה"
+    description: "היצירות בקולקציה תיקים מקרמיקה בלבד. 'יצירה חדשה' כאן נכנסת ישר לקולקציה הזו."
+    folder: "content/pieces"
+    format: json
+    create: true
+    delete: false
+    identifier_field: name
+    slug: "{{fields.name}}"
+    summary: "{{serial}} · {{name}}{{sold | ternary('  · נמכרה', '')}}{{hidden | ternary('  · מוסתרת מהאתר', '')}}"
+    filter: {field: category, value: "planter-bags"}
+    sortable_fields: ["serial", "date", "name", "price"]
+    view_filters:
+      - { label: "נמכרו", field: sold, pattern: true }
+      - { label: "שמורות", field: reserved, pattern: true }
+      - { label: "מוסתרות", field: hidden, pattern: true }
+    editor:
+      preview: true
+    fields:
+      - name: serial
+        label: "מספר סידורי"
+        widget: serial
+        hint: "נקבע לבד ברגע שבוחרים קולקציה, ולא משתנה לעולם. הספרה הראשונה היא הקולקציה: 1 מנה עיקרית, 2 קינוח, 3 תלת ממד, 4 הגשה אובליות, 5 מגשים, 6 תיקים מקרמיקה, 7 (לא בשימוש), 8 צלחות עמוקות, 9 אביזרי שולחן."
+        pattern: ['^[1-9][0-9]{4,}$', "ספרת קולקציה ואחריה לפחות 4 ספרות, למשל 20005"]
+      - name: name
+        label: "שם היצירה (באנגלית)"
+        widget: string
+        hint: "למשל: Strawberry Cheesecake"
+      - name: name_he
+        label: "שם היצירה (בעברית)"
+        widget: string
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית. אם ריק, יופיע השם באנגלית."
+      - name: category
+        label: "קולקציה"
+        widget: select
+        default: "planter-bags"
+        options:
+          - { label: "צלחות מנה עיקרית · Dinner Plates", value: "main-plates" }
+          - { label: "צלחות עמוקות · Deep Plates", value: "deep-plates" }
+          - { label: "צלחות קינוח · Dessert Plates", value: "dessert-plates" }
+          - { label: "צלחות תלת ממד · 3D Plates", value: "3d-plates" }
+          - { label: "צלחות הגשה אובליות · Oval Serving Platters", value: "oval-plates" }
+          - { label: "מגשים · Trays", value: "trays" }
+          - { label: "אביזרי שולחן · Tabletop Accessories", value: "tabletop-accessories" }
+          - { label: "תיקים מקרמיקה · Ceramic Bags", value: "planter-bags" }
+      - name: image
+        label: "תמונה"
+        widget: image
+        hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
+        choose_url: false
+      - name: price
+        label: "מחיר בש״ח"
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
+      - name: size
+        label: "מידה"
+        widget: string
+        required: false
+        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+      - name: description
+        label: "תיאור קצר (באנגלית)"
+        widget: text
+        required: false
+        hint: "משפט או שניים. מופיע מתחת לשם היצירה."
+      - name: description_he
+        label: "תיאור קצר (בעברית)"
+        widget: text
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית."
+      - name: video
+        label: "קישור לסרטון ההכנה באינסטגרם"
+        widget: string
+        required: false
+        hint: "באינסטגרם: שלוש הנקודות על הסרטון ← העתקת קישור, ולהדביק כאן."
+        pattern: ['^$|^https://(www\.)?instagram\.com/.+', "צריך להיות קישור שמתחיל ב-https://www.instagram.com/"]
+      - name: sold
+        label: "נמכרה"
+        widget: boolean
+        default: false
+        hint: "היצירה נשארת באתר עם תווית Sold, בלי כפתור הזמנה."
+      - name: reserved
+        label: "שמורה (בתהליך מכירה)"
+        widget: boolean
+        default: false
+        required: false
+        hint: "מסמנים כשמישהו ביקש את היצירה ואתם בתיאום. באתר יופיע Reserved, ואי אפשר יהיה לבקש אותה."
+      - name: hidden
+        label: "להסתיר מהאתר"
+        widget: boolean
+        default: false
+        hint: "במקום למחוק: היצירה והמספר הסידורי נשמרים כאן, אבל היא לא מופיעה באתר. אפשר להחזיר אותה בכל רגע."
+      - name: date
+        label: "תאריך הוספה"
+        widget: datetime
+        default: "{{now}}"
+        date_format: "DD.MM.YYYY"
+        time_format: false
+        hint: "היצירות החדשות מופיעות ראשונות באתר."
+      - name: order
+        label: "מיקום קבוע (לא חובה)"
+        widget: number
+        value_type: int
+        required: false
+        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+
+  - name: hidden-pieces
+    label: "מוסתרות מהאתר"
+    label_singular: "יצירה"
+    description: "יצירות שסומנו 'להסתיר מהאתר'. כדי להחזיר יצירה לאתר: פותחים אותה, מבטלים את הסימון, 'שמירה' ואז 'פרסום לאתר'."
+    folder: "content/pieces"
+    format: json
+    create: false
+    delete: false
+    identifier_field: name
+    slug: "{{fields.name}}"
+    summary: "{{serial}} · {{name}}{{sold | ternary('  · נמכרה', '')}}{{hidden | ternary('  · מוסתרת מהאתר', '')}}"
+    filter: {field: hidden, value: true}
+    editor:
+      preview: true
+    fields:
+      - name: serial
+        label: "מספר סידורי"
+        widget: serial
+        hint: "נקבע לבד ברגע שבוחרים קולקציה, ולא משתנה לעולם. הספרה הראשונה היא הקולקציה: 1 מנה עיקרית, 2 קינוח, 3 תלת ממד, 4 הגשה אובליות, 5 מגשים, 6 תיקים מקרמיקה, 7 (לא בשימוש), 8 צלחות עמוקות, 9 אביזרי שולחן."
+        pattern: ['^[1-9][0-9]{4,}$', "ספרת קולקציה ואחריה לפחות 4 ספרות, למשל 20005"]
+      - name: name
+        label: "שם היצירה (באנגלית)"
+        widget: string
+        hint: "למשל: Strawberry Cheesecake"
+      - name: name_he
+        label: "שם היצירה (בעברית)"
+        widget: string
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית. אם ריק, יופיע השם באנגלית."
+      - name: category
+        label: "קולקציה"
+        widget: select
+        options:
+          - { label: "צלחות מנה עיקרית · Dinner Plates", value: "main-plates" }
+          - { label: "צלחות עמוקות · Deep Plates", value: "deep-plates" }
+          - { label: "צלחות קינוח · Dessert Plates", value: "dessert-plates" }
+          - { label: "צלחות תלת ממד · 3D Plates", value: "3d-plates" }
+          - { label: "צלחות הגשה אובליות · Oval Serving Platters", value: "oval-plates" }
+          - { label: "מגשים · Trays", value: "trays" }
+          - { label: "אביזרי שולחן · Tabletop Accessories", value: "tabletop-accessories" }
+          - { label: "תיקים מקרמיקה · Ceramic Bags", value: "planter-bags" }
+      - name: image
+        label: "תמונה"
+        widget: image
+        hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
+        choose_url: false
+      - name: price
+        label: "מחיר בש״ח"
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
+      - name: size
+        label: "מידה"
+        widget: string
+        required: false
+        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+      - name: description
+        label: "תיאור קצר (באנגלית)"
+        widget: text
+        required: false
+        hint: "משפט או שניים. מופיע מתחת לשם היצירה."
+      - name: description_he
+        label: "תיאור קצר (בעברית)"
+        widget: text
+        required: false
+        hint: "מופיע כשהאתר מוצג בעברית."
+      - name: video
+        label: "קישור לסרטון ההכנה באינסטגרם"
+        widget: string
+        required: false
+        hint: "באינסטגרם: שלוש הנקודות על הסרטון ← העתקת קישור, ולהדביק כאן."
+        pattern: ['^$|^https://(www\.)?instagram\.com/.+', "צריך להיות קישור שמתחיל ב-https://www.instagram.com/"]
+      - name: sold
+        label: "נמכרה"
+        widget: boolean
+        default: false
+        hint: "היצירה נשארת באתר עם תווית Sold, בלי כפתור הזמנה."
+      - name: reserved
+        label: "שמורה (בתהליך מכירה)"
+        widget: boolean
+        default: false
+        required: false
+        hint: "מסמנים כשמישהו ביקש את היצירה ואתם בתיאום. באתר יופיע Reserved, ואי אפשר יהיה לבקש אותה."
+      - name: hidden
+        label: "להסתיר מהאתר"
+        widget: boolean
+        default: false
+        hint: "במקום למחוק: היצירה והמספר הסידורי נשמרים כאן, אבל היא לא מופיעה באתר. אפשר להחזיר אותה בכל רגע."
+      - name: date
+        label: "תאריך הוספה"
+        widget: datetime
+        default: "{{now}}"
+        date_format: "DD.MM.YYYY"
+        time_format: false
+        hint: "היצירות החדשות מופיעות ראשונות באתר."
+      - name: order
+        label: "מיקום קבוע (לא חובה)"
+        widget: number
+        value_type: int
+        required: false
+        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+
+
+  - name: projects
+    label: "פרויקטים"
+    description: "עמוד הפרויקטים באתר (בתפריט מתחת ל'אודות'). לכל פרויקט: שם, טקסט, תמונות וקישורים לסרטונים מאינסטגרם או מיוטיוב. העמוד מופיע באתר ברגע שיש פרויקט אחד לפחות שלא מוסתר."
+    editor:
+      preview: false
+    files:
+      - name: projects
+        label: "כל הפרויקטים"
+        file: "content/projects.json"
+        fields:
+          - name: projects
+            label: "פרויקטים"
+            label_singular: "פרויקט"
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.title}}"
+            add_to_top: true
+            fields:
+              - { name: title, label: "שם הפרויקט (באנגלית)", widget: string }
+              - { name: title_he, label: "שם הפרויקט (בעברית)", widget: string, required: false }
+              - { name: cover, label: "תמונה ראשית", widget: image, required: false, choose_url: false, hint: "אם ריק, תוצג התמונה הראשונה מהגלריה." }
+              - { name: summary, label: "משפט קצר (באנגלית)", widget: string, required: false, hint: "מופיע מתחת לשם בכרטיס הפרויקט." }
+              - { name: summary_he, label: "משפט קצר (בעברית)", widget: string, required: false }
+              - { name: text, label: "טקסט (באנגלית)", widget: text, required: false, hint: "שורה ריקה בין פסקאות." }
+              - { name: text_he, label: "טקסט (בעברית)", widget: text, required: false }
+              - name: images
+                label: "תמונות"
+                label_singular: "תמונה"
+                widget: list
+                required: false
+                summary: "{{fields.image}}"
+                field: { name: image, label: "תמונה", widget: image, choose_url: false }
+              - name: videos
+                label: "סרטונים"
+                label_singular: "סרטון"
+                widget: list
+                required: false
+                summary: "{{fields.url}}"
+                field: { name: url, label: "קישור לסרטון", widget: string, hint: "קישור מאינסטגרם (https://www.instagram.com/reel/...) או מיוטיוב (https://youtu.be/...)", pattern: ['^https://(www\.)?(instagram\.com|youtube\.com|youtu\.be|m\.youtube\.com)/.+', "צריך קישור מאינסטגרם או מיוטיוב"] }
+              - { name: hidden, label: "להסתיר מהאתר", widget: boolean, default: false, required: false }
+              - { name: order, label: "מיקום קבוע (לא חובה)", widget: number, value_type: int, required: false, hint: "1 = ראשון. ריק = לפי הסדר ברשימה." }
+
   - name: site
     label: "הגדרות האתר"
     editor:
@@ -166,6 +1204,7 @@ collections:
             widget: string
             required: false
             hint: "כרגע: ART ON A PLATE"
+          - { name: hero_caption_he, label: "כיתוב מתחת לתמונה הראשית (בעברית)", widget: string, required: false }
           - name: portrait
             label: "התמונה שלך ליד הטקסט"
             widget: image
@@ -175,33 +1214,41 @@ collections:
           - name: about_name
             label: "שם (כותרת דף הבית)"
             widget: string
+          - { name: about_name_he, label: "שם (בעברית)", widget: string, required: false }
           - name: about_lead
-            label: "משפט פתיחה"
+            label: "משפט פתיחה (באנגלית)"
             widget: text
+          - { name: about_lead_he, label: "משפט פתיחה (בעברית)", widget: text, required: false }
           - name: about_body
-            label: "טקסט אודות"
+            label: "טקסט אודות (באנגלית)"
             widget: text
             hint: "שורה ריקה בין פסקאות."
+          - { name: about_body_he, label: "טקסט אודות (בעברית)", widget: text, required: false, hint: "שורה ריקה בין פסקאות." }
           - name: statement
             label: "שורת סיום מתחת לטקסט"
             widget: string
             required: false
             hint: "כרגע: Every piece is ART one of one"
+          - { name: statement_he, label: "שורת סיום (בעברית)", widget: string, required: false, hint: "המילה 'אמנות' מודגשת אוטומטית." }
           - name: story_title
-            label: "כותרת קטע הסרטונים"
+            label: "כותרת קטע הסרטונים (באנגלית)"
             widget: string
             required: false
+          - { name: story_title_he, label: "כותרת קטע הסרטונים (בעברית)", widget: string, required: false }
           - name: story_text
-            label: "טקסט קטע הסרטונים"
+            label: "טקסט קטע הסרטונים (באנגלית)"
             widget: text
             required: false
+          - { name: story_text_he, label: "טקסט קטע הסרטונים (בעברית)", widget: text, required: false }
           - name: terms
             label: "רכישה ואיסוף"
             widget: list
             summary: "{{fields.title}}"
             fields:
-              - { name: title, label: "כותרת", widget: string }
-              - { name: text, label: "טקסט", widget: text }
+              - { name: title, label: "כותרת (באנגלית)", widget: string }
+              - { name: title_he, label: "כותרת (בעברית)", widget: string, required: false }
+              - { name: text, label: "טקסט (באנגלית)", widget: text }
+              - { name: text_he, label: "טקסט (בעברית)", widget: text, required: false }
       - name: legal
         label: "תקנון והצהרת נגישות"
         file: "content/legal.json"

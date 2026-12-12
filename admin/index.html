@@ -21,14 +21,16 @@
       .g{display:grid;grid-template-columns:minmax(0,320px);gap:28px}
       .p img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#c9c6c0;display:block}
       .p h3{margin:10px 0 0;font-size:17px}.p .m{color:#77746e;font-size:13px}
-      .p.sold img{opacity:.5}.p.hid{outline:2px dashed #c33;outline-offset:4px}
+      .p.sold img{opacity:1}.p.hid{outline:2px dashed #c33;outline-offset:4px}
     `));
     const CATS={"main-plates":"Dinner Plates","deep-plates":"Deep Plates","dessert-plates":"Dessert Plates","3d-plates":"3D Plates","oval-plates":"Oval Serving Platters","trays":"Trays","tabletop-accessories":"Tabletop Accessories","planter-bags":"Ceramic Bags"};
     // publish bar: shows how many saves are waiting, and publishes them all at once
     YM.renameSaveButtons(CMS);
     const ymRefresh=YM.mountTopBar({links:[
-      {href:"/admin/bulk.html",text:"פעולות על כמה יצירות"},
-      {href:"/admin/crm/",text:"לקוחות ורכישות ↗",blank:true}]});
+      {href:"/?preview=1",text:"תצוגה מקדימה ↗",blank:true},
+      {href:"/admin/bulk.html",text:"פעולות ומחיקה"},
+      {href:"/admin/stats.html",text:"סטטיסטיקה"},
+      {href:"/admin/crm/",text:"לקוחות ↗",blank:true}]});
     CMS.registerEventListener({name:"postSave",handler:()=>{setTimeout(ymRefresh,1500)}});
     const h=window.h||React.createElement;
 
@@ -40,11 +42,14 @@
       try{
         const u=JSON.parse(localStorage.getItem("decap-cms-user")||localStorage.getItem("netlify-cms-user")||"{}");
         if(u.token){
-          const q='{repository(owner:"yafitmor",name:"yafitmor-site"){object(expression:"main:content/pieces"){... on Tree{entries{object{... on Blob{text}}}}}}}';
+          // pieces on the site AND deleted pieces in content/archive: a serial is never given twice
+          const q='{repository(owner:"yafitmor",name:"yafitmor-site"){object(expression:"main:content/pieces"){... on Tree{entries{object{... on Blob{text}}}}} archive:object(expression:"main:content/archive"){... on Tree{entries{object{... on Blob{text}}}}}}}';
           const r=await fetch("https://api.github.com/graphql",{method:"POST",headers:{Authorization:"bearer "+u.token,"Content-Type":"application/json"},body:JSON.stringify({query:q})});
           const j=await r.json();
-          const es=(((j.data||{}).repository||{}).object||{}).entries;
+          const repo=(j.data||{}).repository||{};
+          const es=(repo.object||{}).entries;
           if(!es)throw new Error("no data");
+          ((repo.archive||{}).entries||[]).forEach(e=>{try{const s=JSON.parse(e.object.text).serial;if(s)out.add(String(s))}catch(_){}});
           es.forEach(e=>{try{const s=JSON.parse(e.object.text).serial;if(s)out.add(String(s))}catch(_){}});
           out.ok=true;
         }
@@ -90,18 +95,20 @@
       }
     });
     CMS.registerWidget("serial",SerialControl,({value})=>h("span",null,value?"No. "+value:""));
-    CMS.registerPreviewTemplate("pieces",({entry,getAsset})=>{
+    const piecePreview=({entry,getAsset})=>{
       const d=k=>entry.getIn(["data",k]);
       const img=d("image");
       return h("div",{className:"g"},h("div",{className:"p"+(d("sold")?" sold":"")+(d("hidden")?" hid":"")},
         img?h("img",{src:getAsset(img).toString()}):h("div",{style:{aspectRatio:"4/5",background:"#c9c6c0"}}),
         h("h3",null,d("name")||"(ללא שם)"),
+        d("name_he")?h("div",{style:{fontSize:"15px",direction:"rtl"}},d("name_he")):null,
         d("serial")?h("div",{className:"m",style:{letterSpacing:".08em"}},"No. "+d("serial")):null,
         h("div",{className:"m"},[CATS[d("category")]||"",d("price")?("₪"+d("price")):"Price on request",d("size")||""].filter(Boolean).join(" · ")),
         d("description")?h("p",{style:{fontSize:"14px",color:"#77746e",margin:"6px 0 0"}},d("description")):null,
         h("div",{className:"m",style:{marginTop:"8px",color:"#c33"}},[d("sold")?"נמכרה":"",d("hidden")?"מוסתרת מהאתר":""].filter(Boolean).join(" · "))
       ));
-    });
+    };
+    ["pieces","hidden-pieces",...Object.keys(CATS).map(c=>"cat-"+c)].forEach(n=>CMS.registerPreviewTemplate(n,piecePreview));
   </script>
 </body>
 </html>

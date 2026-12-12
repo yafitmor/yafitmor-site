@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>YAFIT MOR · פעולות על כמה יצירות</title>
+<title>YAFIT MOR · פעולות ומחיקה</title>
 <style>
 :root{--ink:#1e1f20;--soft:#77746e;--line:#dcd7cf;--bg:#f7f5f1}
 *{box-sizing:border-box}
@@ -28,6 +28,10 @@ tr.sel td{background:#f3efe7}
 .bar b{margin-left:8px}
 .bar button{font:inherit;padding:9px 12px;border:1px solid var(--ink);background:#fff;border-radius:6px;cursor:pointer}
 .bar button.dark{background:var(--ink);color:#fff}
+.bar button.danger{border-color:#b3261e;color:#b3261e}
+td a.ed{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+td small{display:block;color:var(--soft);direction:rtl}
+.new{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:9px 14px;border-radius:6px}
 .bar button:disabled{opacity:.4;cursor:default}
 #msg{margin-inline-start:auto;color:var(--soft)}
 .login{background:#fff;border:1px solid var(--line);padding:24px;border-radius:8px;max-width:520px}
@@ -35,7 +39,7 @@ tr.sel td{background:#f3efe7}
 </style>
 </head>
 <body>
-<div class="wrap" style="padding-bottom:0"><h1 style="font-size:22px;margin:4px 0 6px">פעולות על כמה יצירות בבת אחת</h1></div>
+<div class="wrap" style="padding-bottom:0"><h1 style="font-size:22px;margin:4px 0 6px">כל היצירות: סינון, פעולות ומחיקה</h1><p style="margin:0 0 6px;color:#77746e">מסמנים יצירות בתיבות, ובוחרים פעולה בפס התחתון. לחיצה על שם יצירה פותחת אותה לעריכה.</p></div>
 <div class="wrap" id="app" style="padding-top:0"><p>טוענת יצירות…</p></div>
 <div class="bar" id="bar" hidden>
   <b id="nsel">0 נבחרו</b>
@@ -45,6 +49,7 @@ tr.sel td{background:#f3efe7}
   <button data-a="reserved:false">ביטול שמורה</button>
   <button data-a="hidden:true">הסתרה מהאתר</button>
   <button data-a="hidden:false">החזרה לאתר</button>
+  <button data-a="delete" class="danger">מחיקה</button>
   <span id="msg"></span>
 </div>
 <script src="/admin/publish.js"></script>
@@ -53,19 +58,20 @@ const CATS=[["main-plates","Dinner Plates"],["deep-plates","Deep Plates"],["dess
 const catName=id=>(CATS.find(c=>c[0]===id)||[,id])[1];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const app=document.getElementById("app"),bar=document.getElementById("bar"),msg=document.getElementById("msg");
-let P=[],SEL=new Set(),F={cat:"",st:"",q:""},refreshPub=()=>{};
+let P=[],SEL=new Set(),F={cat:"",st:"active",q:""},refreshPub=()=>{};
 const raw=p=>"https://raw.githubusercontent.com/yafitmor/yafitmor-site/main/"+p;
 
 function visible(){
   const q=F.q.trim().toLowerCase();
   return P.filter(p=>{const d=p.data;
     if(F.cat&&d.category!==F.cat)return false;
+    if(F.st==="active"&&d.hidden)return false;
     if(F.st==="avail"&&(d.sold||d.reserved||d.hidden))return false;
     if(F.st==="sold"&&!d.sold)return false;
     if(F.st==="res"&&!d.reserved)return false;
     if(F.st==="hid"&&!d.hidden)return false;
     if(F.st==="noprice"&&!(d.price===null||d.price===""||d.price===undefined))return false;
-    if(q&&!(String(d.name||"").toLowerCase().includes(q)||String(d.serial||"").includes(q)))return false;
+    if(q&&!(String(d.name||"").toLowerCase().includes(q)||String(d.name_he||"").includes(q)||String(d.serial||"").includes(q)))return false;
     return true});
 }
 function render(){
@@ -73,13 +79,14 @@ function render(){
   const allSel=v.length&&v.every(p=>SEL.has(p.file));
   app.innerHTML=`<div class="filters">
     <select id="fc"><option value="">כל הקולקציות</option>${CATS.map(c=>`<option value="${c[0]}"${F.cat===c[0]?" selected":""}>${c[1]}</option>`).join("")}</select>
-    <select id="fs">${[["","כל המצבים"],["avail","זמינות"],["sold","נמכרו"],["res","שמורות"],["hid","מוסתרות"],["noprice","בלי מחיר"]].map(o=>`<option value="${o[0]}"${F.st===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select>
+    <select id="fs">${[["active","באתר (בלי מוסתרות)"],["","הכול, כולל מוסתרות"],["avail","זמינות"],["sold","נמכרו"],["res","שמורות"],["hid","מוסתרות"],["noprice","בלי מחיר"]].map(o=>`<option value="${o[0]}"${F.st===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select>
     <input type="search" id="fq" placeholder="חיפוש לפי שם או מספר" value="${esc(F.q)}">
+    <a class="new" href="/admin/#/collections/pieces/new">+ יצירה חדשה</a>
   </div>
   <div class="count">${v.length} יצירות מוצגות · ${SEL.size} נבחרו</div>
   <table><thead><tr><th><input type="checkbox" id="all"${allSel?" checked":""} aria-label="בחירת כל המוצגות"></th><th></th><th>מס׳</th><th>שם</th><th class="hide-s">קולקציה</th><th>מחיר</th><th>מצב</th></tr></thead>
   <tbody>${v.map(p=>{const d=p.data;return `<tr class="${SEL.has(p.file)?"sel":""}"><td><input type="checkbox" data-f="${esc(p.file)}"${SEL.has(p.file)?" checked":""} aria-label="בחירת ${esc(d.name)}"></td>
-    <td>${d.image?`<img src="${esc(raw(d.image))}" alt="" loading="lazy">`:""}</td><td>${esc(d.serial||"")}</td><td>${esc(d.name)}</td><td class="hide-s">${esc(catName(d.category))}</td>
+    <td>${d.image?`<img src="${esc(raw(d.image))}" alt="" loading="lazy">`:""}</td><td>${esc(d.serial||"")}</td><td><a class="ed" href="/admin/#/collections/pieces/entries/${encodeURIComponent(p.file.split("/").pop().replace(/\.json$/,""))}">${esc(d.name)}</a>${d.name_he?`<small>${esc(d.name_he)}</small>`:""}</td><td class="hide-s">${esc(catName(d.category))}</td>
     <td>${d.price!==null&&d.price!==""&&d.price!==undefined?"₪"+esc(d.price):"—"}</td>
     <td>${d.sold?'<span class="badge b-sold">נמכרה</span>':""}${d.reserved?'<span class="badge b-res">שמורה</span>':""}${d.hidden?'<span class="badge b-hid">מוסתרת</span>':""}${!d.sold&&!d.reserved&&!d.hidden?'<span class="badge">זמינה</span>':""}</td></tr>`}).join("")}</tbody></table>`;
   document.getElementById("fc").onchange=e=>{F.cat=e.target.value;render()};
@@ -92,6 +99,21 @@ function render(){
 }
 bar.addEventListener("click",async e=>{
   const b=e.target.closest("button[data-a]");if(!b||!SEL.size)return;
+  if(b.dataset.a==="delete"){
+    const del=P.filter(p=>SEL.has(p.file));
+    const names=del.slice(0,6).map(p=>"• "+(p.data.serial||"")+" "+(p.data.name||"")).join("\n")+(del.length>6?`\n…ועוד ${del.length-6}`:"");
+    if(!confirm(`למחוק ${del.length} יצירות?\n\n${names}\n\nהן יורדו מהאתר ומרשימת היצירות. המספר הסידורי שלהן נשמר בארכיון ולא יינתן ליצירה אחרת.\nאם רק רוצים להוריד מהאתר זמנית, עדיף "הסתרה מהאתר".`))return;
+    bar.querySelectorAll("button").forEach(x=>x.disabled=true);msg.textContent="מוחקת…";
+    try{
+      const files=[];
+      del.forEach(p=>{files.push({path:p.file.replace("content/pieces/","content/archive/"),content:JSON.stringify({...p.data,deleted_at:new Date().toISOString()},null,2)+"\n"});files.push({path:p.file,remove:true})});
+      await YM.commitFiles(files,`מחיקה: ${del.length} יצירות`);
+      P=P.filter(p=>!SEL.has(p.file));
+      SEL.clear();render();msg.textContent=`✓ נמחקו ${del.length} יצירות. כדי שזה יופיע באתר, לוחצים "פרסום לאתר".`;
+      refreshPub();
+    }catch(err){msg.textContent="המחיקה לא הצליחה. נסי שוב בעוד רגע.";render()}
+    return;
+  }
   const [k,val]=b.dataset.a.split(":");const v=val==="true";
   const changed=P.filter(p=>SEL.has(p.file)&&!!p.data[k]!==v);
   if(!changed.length){msg.textContent="אין מה לשנות: כל היצירות שנבחרו כבר במצב הזה.";return}
@@ -108,8 +130,10 @@ bar.addEventListener("click",async e=>{
 });
 refreshPub=YM.mountTopBar({shift:"pad",links:[
   {href:"/admin/",text:"← ניהול היצירות"},
-  {href:"/admin/bulk.html",text:"פעולות על כמה יצירות",on:true},
-  {href:"/admin/crm/",text:"לקוחות ורכישות ↗",blank:true}]});
+  {href:"/?preview=1",text:"תצוגה מקדימה ↗",blank:true},
+  {href:"/admin/bulk.html",text:"פעולות ומחיקה",on:true},
+  {href:"/admin/stats.html",text:"סטטיסטיקה"},
+  {href:"/admin/crm/",text:"לקוחות ↗",blank:true}]});
 (async()=>{
   if(!YM.token()){app.innerHTML=`<div class="login"><b>צריך להתחבר קודם.</b><p>נכנסים ל<a href="/admin/">עמוד הניהול</a>, מתחברים, וחוזרים לכאן.</p></div>`;return}
 

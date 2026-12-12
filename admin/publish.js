@@ -48,13 +48,14 @@
     });
   }
 
-  // One commit for many files: [{path, content}] -> commit with "[skip netlify]".
+  // One commit for many files: [{path, content}] or [{path, remove:true}] -> one commit with "[skip netlify]".
   async function commitFiles(files, message) {
     const ref = await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`);
     const head = await gh(`/repos/${OWNER}/${REPO}/git/commits/${ref.object.sha}`);
     const tree = await gh(`/repos/${OWNER}/${REPO}/git/trees`, {
       method: "POST",
-      body: JSON.stringify({ base_tree: head.tree.sha, tree: files.map(f => ({ path: f.path, mode: "100644", type: "blob", content: f.content })) })
+      // {path, content} writes a file; {path, remove: true} deletes it
+      body: JSON.stringify({ base_tree: head.tree.sha, tree: files.map(f => f.remove ? { path: f.path, mode: "100644", type: "blob", sha: null } : { path: f.path, mode: "100644", type: "blob", content: f.content }) })
     });
     const commit = await gh(`/repos/${OWNER}/${REPO}/git/commits`, {
       method: "POST",

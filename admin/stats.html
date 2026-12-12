@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>YAFIT MOR · סטטיסטיקה</title>
+<style>
+:root{--ink:#1e1f20;--soft:#77746e;--line:#dcd7cf;--bg:#f7f5f1;--acc:#34495a;--acc2:#b9c6d1;--warn:#9a6a1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
+h1{font-size:22px;margin:4px 0 4px}
+.sub{color:var(--soft);margin:0 0 16px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.ctl button,.ctl select,.ctl input{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+.ctl button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ctl label{display:flex;gap:6px;align-items:center;color:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.kpi b{display:block;font-size:30px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--soft);font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 4px}
+.card p.h{color:var(--soft);font-size:13px;margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:190px;border-bottom:1px solid var(--line);padding-top:18px;direction:ltr}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative;min-width:0}
+.col i{display:block;background:var(--acc);border-radius:3px 3px 0 0}
+.col i.r{background:var(--acc2);border-radius:0}
+.col em{position:absolute;top:-18px;left:0;right:0;text-align:center;font-style:normal;font-size:11px;color:var(--soft)}
+.xl{display:flex;gap:3px;direction:ltr;font-size:11px;color:var(--soft);margin-top:4px}
+.xl span{flex:1;text-align:center;overflow:hidden;white-space:nowrap;min-width:0}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--soft);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-left:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;font-size:14px}
+th{color:var(--soft);font-weight:500;font-size:12px}
+td.n{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:6px;background:var(--acc2);border-radius:3px;margin-top:3px}
+.tag{font-size:11px;padding:1px 7px;border-radius:10px;background:#f6ecd9;color:var(--warn);margin-right:6px;white-space:nowrap}
+.msg{background:#fff;border:1px solid var(--line);padding:20px;border-radius:8px}
+@media(max-width:760px){.chart em{display:none}.xl span{overflow:visible}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.kpi b{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>סטטיסטיקת כניסות</h1>
+  <p class="sub">נספר באתר עצמו, בלי גוגל ובלי גורמים חיצוניים. כל כניסה נספרת פעם אחת (גם אם עוברים בין כמה עמודים). כניסות של רובוטים לא נספרות.</p>
+  <div class="ctl" id="ctl">
+    <button data-r="today">היום</button>
+    <button data-r="7">7 ימים</button>
+    <button data-r="30" class="on">30 ימים</button>
+    <button data-r="month">החודש</button>
+    <button data-r="90">3 חודשים</button>
+    <button data-r="365">שנה</button>
+    <label>מ־<input type="date" id="from"></label>
+    <label>עד <input type="date" id="to"></label>
+    <label>הצגה לפי <select id="by"><option value="d">יום</option><option value="w">שבוע</option><option value="m">חודש</option></select></label>
+  </div>
+  <div id="out"><div class="msg">טוענת…</div></div>
+</div>
+<script src="/admin/publish.js"></script>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const out=document.getElementById("out"),fromI=document.getElementById("from"),toI=document.getElementById("to"),byS=document.getElementById("by");
+const ilDay=d=>d.toLocaleDateString("en-CA",{timeZone:"Asia/Jerusalem"});
+const addDays=(s,n)=>{const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+let regionName=c=>c;try{const dn=new Intl.DisplayNames(["he"],{type:"region"});regionName=c=>c==="XX"?"לא ידוע":(dn.of(c)||c)}catch(e){}
+const SRC={direct:"ישיר (הקלדה, קישור ששותף, וואטסאפ)",instagram:"אינסטגרם",facebook:"פייסבוק",tiktok:"טיקטוק",linkedin:"לינקדאין","google.com":"גוגל","google.co.il":"גוגל","bing.com":"בינג","duckduckgo.com":"DuckDuckGo","yafitmor.netlify.app":"ישיר",other:"אחר"};
+const srcName=s=>SRC[s]||(/google\./.test(s)?"גוגל":s);
+const fmtD=s=>{const[y,m,d]=s.split("-");return `${+d}.${+m}`};
+const weekStart=s=>{const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()-d.getUTCDay());return d.toISOString().slice(0,10)};
+
+function setRange(r){
+  const today=ilDay(new Date());let f=today;
+  if(r==="today")f=today;else if(r==="month")f=today.slice(0,8)+"01";else f=addDays(today,-(+r-1));
+  fromI.value=f;toI.value=today;
+  byS.value=(+r>=180)?"m":(+r>=60?"w":"d");
+  document.querySelectorAll("#ctl button").forEach(b=>b.classList.toggle("on",b.dataset.r===r));
+  load();
+}
+document.querySelectorAll("#ctl button").forEach(b=>b.onclick=()=>setRange(b.dataset.r));
+fromI.onchange=toI.onchange=()=>{document.querySelectorAll("#ctl button").forEach(b=>b.classList.remove("on"));load()};
+byS.onchange=()=>draw();
+
+let ROWS=[];
+async function load(){
+  if(!YM.token()){out.innerHTML=`<div class="msg"><b>צריך להתחבר קודם.</b> נכנסים ל<a href="/admin/">עמוד הניהול</a>, מתחברים, וחוזרים לכאן.</div>`;return}
+  if(!fromI.value||!toI.value||fromI.value>toI.value){out.innerHTML=`<div class="msg">בחרי טווח תאריכים תקין.</div>`;return}
+  out.innerHTML=`<div class="msg">טוענת…</div>`;
+  try{
+    const r=await fetch(`/api/stats?from=${fromI.value}&to=${toI.value}`,{headers:{Authorization:"token "+YM.token()},cache:"no-store"});
+    if(r.status===401){out.innerHTML=`<div class="msg">אין הרשאה. <a href="/admin/">להתחבר מחדש</a> ולחזור לכאן.</div>`;return}
+    if(!r.ok)throw r.status;
+    ROWS=(await r.json()).rows||[];
+    draw();
+  }catch(e){out.innerHTML=`<div class="msg">לא הצלחתי לטעון את הנתונים. נסי לרענן בעוד רגע.</div>`}
+}
+
+function count(list,keyFn){const m=new Map();list.forEach(x=>{const k=keyFn(x);m.set(k,(m.get(k)||0)+1)});return [...m].sort((a,b)=>b[1]-a[1])}
+function table(rows,total,nameFn,extra){
+  if(!rows.length)return `<p class="h">אין נתונים בטווח הזה.</p>`;
+  return `<table><tbody>${rows.map(([k,n])=>`<tr><td>${nameFn(k)}${extra?extra(k):""}<div class="bar" style="width:${Math.max(2,n/rows[0][1]*100)}%"></div></td><td class="n">${n} · ${Math.round(n/total*100)}%</td></tr>`).join("")}</tbody></table>`;
+}
+function draw(){
+  const all=ROWS,il=all.filter(r=>!r[5]),abroad=all.filter(r=>r[5]);
+  const ret=all.filter(r=>r[4]).length,neu=all.length-ret;
+  // buckets
+  const by=byS.value,buckets=[];
+  if(by==="d"){for(let d=fromI.value;d<=toI.value&&buckets.length<400;d=addDays(d,1))buckets.push([d,fmtD(d)])}
+  else if(by==="w"){for(let d=weekStart(fromI.value);d<=toI.value;d=addDays(d,7))buckets.push([d,fmtD(d)])}
+  else{let d=fromI.value.slice(0,7);while(d<=toI.value.slice(0,7)){buckets.push([d,d.slice(5)+"/"+d.slice(2,4)]);const[y,m]=d.split("-").map(Number);d=m===12?`${y+1}-01`:`${y}-${String(m+1).padStart(2,"0")}`}}
+  const bkey=r=>by==="d"?r[0]:by==="w"?weekStart(r[0]):r[0].slice(0,7);
+  const per=new Map(buckets.map(b=>[b[0],[0,0]]));all.forEach(r=>{const v=per.get(bkey(r));if(v)v[r[4]?1:0]++});
+  const max=Math.max(1,...[...per.values()].map(v=>v[0]+v[1]));
+  const narrow=matchMedia("(max-width:760px)").matches;const step=Math.ceil(buckets.length/(narrow?5:16));
+  const hours=Array.from({length:24},(_,h)=>all.filter(r=>+r[1]===h).length),hmax=Math.max(1,...hours);
+  out.innerHTML=`
+  <div class="kpis">
+    <div class="kpi"><b>${all.length}</b><span>כניסות לאתר</span></div>
+    <div class="kpi"><b>${neu}</b><span>מבקרים חדשים</span></div>
+    <div class="kpi"><b>${ret}</b><span>מבקרים חוזרים${all.length?` (${Math.round(ret/all.length*100)}%)`:""}</span></div>
+    <div class="kpi"><b>${abroad.length}</b><span>ניסו להיכנס מחו״ל (ראו "בקרוב")</span></div>
+  </div>
+  <div class="card"><h2>כניסות ${by==="d"?"לפי יום":by==="w"?"לפי שבוע":"לפי חודש"}</h2>
+    <div class="chart">${buckets.map(([k])=>{const[n,r]=per.get(k);return `<div class="col" title="${k}: ${n+r} כניסות (${r} חוזרים)">${n+r&&buckets.length<=31?`<em>${n+r}</em>`:""}<i class="r" style="height:${r/max*100}%"></i><i style="height:${n/max*100}%"></i></div>`}).join("")}</div>
+    <div class="xl">${buckets.map(([k,l],i)=>`<span>${i%step===0?l:""}</span>`).join("")}</div>
+    <div class="legend"><span><i style="background:var(--acc)"></i>חדשים</span><span><i style="background:var(--acc2)"></i>חוזרים</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>מאיפה הגיעו</h2><p class="h">האתר או האפליקציה שממנה לחצו על הקישור.</p>${table(count(all,r=>srcName(r[3])),all.length,esc)}</div>
+    <div class="card"><h2>מאיזו מדינה</h2><p class="h">מחוץ לישראל רואים את עמוד "בקרוב", אבל הכניסה נספרת כאן.</p>${table(count(all,r=>r[2]),all.length,c=>esc(regionName(c)),c=>c!=="IL"?`<span class="tag">ראו "בקרוב"</span>`:"")}</div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>כניסות מחו״ל: מאיפה הגיעו</h2><p class="h">אנשים שלחצו על הקישור מחוץ לישראל.</p>${table(count(abroad,r=>regionName(r[2])+" · "+srcName(r[3])),Math.max(1,abroad.length),esc)}</div>
+    <div class="card"><h2>שעות ביום</h2><p class="h">באיזו שעה (שעון ישראל) נכנסים הכי הרבה.</p>
+      <div class="chart" style="height:130px">${hours.map(n=>`<div class="col" title="${n}">${n?`<em>${n}</em>`:""}<i style="height:${n/hmax*100}%"></i></div>`).join("")}</div>
+      <div class="xl">${hours.map((_,h)=>`<span>${h%(narrow?6:3)===0?h:""}</span>`).join("")}</div></div>
+  </div>
+  <p class="sub">הספירה התחילה ביום שהעדכון הזה עלה לאתר. כניסות מתוך עמוד הניהול ומתצוגה מקדימה לא נספרות. ${il.length} מהכניסות היו מישראל.</p>`;
+}
+YM.mountTopBar({shift:"pad",links:[
+  {href:"/admin/",text:"← ניהול היצירות"},
+  {href:"/?preview=1",text:"תצוגה מקדימה ↗",blank:true},
+  {href:"/admin/bulk.html",text:"פעולות ומחיקה"},
+  {href:"/admin/stats.html",text:"סטטיסטיקה",on:true},
+  {href:"/admin/crm/",text:"לקוחות ↗",blank:true}]});
+setRange("30");
+</script>
+</body>
+</html>
