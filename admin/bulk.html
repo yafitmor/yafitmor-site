@@ -39,7 +39,7 @@ td small{display:block;color:var(--soft);direction:rtl}
 </style>
 </head>
 <body>
-<div class="wrap" style="padding-bottom:0"><h1 style="font-size:22px;margin:4px 0 6px">כל היצירות: סינון, פעולות ומחיקה</h1><p style="margin:0 0 6px;color:#77746e">מסמנים יצירות בתיבות, ובוחרים פעולה בפס התחתון. לחיצה על שם יצירה פותחת אותה לעריכה.</p></div>
+<div class="wrap" style="padding-bottom:0"><h1 style="font-size:22px;margin:4px 0 6px">כל היצירות: סינון, פעולות ומחיקה</h1><p style="margin:0 0 6px;color:#77746e">מסמנים יצירות בתיבות, ובוחרים פעולה בפס התחתון. לחיצה על שם יצירה פותחת אותה לעריכה. "מקום" הוא המקום של היצירה בקולקציה שלה באתר, ו־📌 מסמן מקום שנקבע ביד (בשדה "מיקום קבוע").</p></div>
 <div class="wrap" id="app" style="padding-top:0"><p>טוענת יצירות…</p></div>
 <div class="bar" id="bar" hidden>
   <b id="nsel">0 נבחרו</b>
@@ -74,8 +74,25 @@ function visible(){
     if(q&&!(String(d.name||"").toLowerCase().includes(q)||String(d.name_he||"").includes(q)||String(d.serial||"").includes(q)))return false;
     return true});
 }
+/* the place each piece has on the site, the same way build.js orders it */
+const num=v=>(v===""||v==null||!Number.isFinite(+v))?null:+v;
+const day=v=>{const t=String(v||"");const m=t.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})/);return m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:t.slice(0,10)};
+const byPrice=(a,b)=>(num(a.price)??1e9)-(num(b.price)??1e9)||day(b.date).localeCompare(day(a.date))||String(a.serial||"").localeCompare(String(b.serial||""));
+function places(){
+  const pos=new Map();
+  CATS.forEach(([c])=>{
+    const list=P.filter(p=>p.data.category===c&&!p.data.hidden).map(p=>p.data);
+    const fx=list.filter(x=>num(x.order)!=null&&num(x.order)>=1).sort((a,b)=>num(a.order)-num(b.order)||byPrice(a,b));
+    const rest=list.filter(x=>!fx.includes(x)).sort(byPrice);const out=[];
+    while(fx.length||rest.length){if(fx.length&&(num(fx[0].order)<=out.length+1||!rest.length))out.push(fx.shift());else out.push(rest.shift())}
+    out.forEach((d,i)=>pos.set(d,i+1));
+  });
+  return pos;
+}
 function render(){
-  const v=visible();
+  const POS=places();
+  const ci=c=>{const i=CATS.findIndex(x=>x[0]===c);return i<0?99:i};
+  const v=visible().sort((a,b)=>ci(a.data.category)-ci(b.data.category)||(POS.get(a.data)||999)-(POS.get(b.data)||999)||String(a.data.serial).localeCompare(String(b.data.serial)));
   const allSel=v.length&&v.every(p=>SEL.has(p.file));
   app.innerHTML=`<div class="filters">
     <select id="fc"><option value="">כל הקולקציות</option>${CATS.map(c=>`<option value="${c[0]}"${F.cat===c[0]?" selected":""}>${c[1]}</option>`).join("")}</select>
@@ -84,9 +101,9 @@ function render(){
     <a class="new" href="/admin/#/collections/pieces/new">+ יצירה חדשה</a>
   </div>
   <div class="count">${v.length} יצירות מוצגות · ${SEL.size} נבחרו</div>
-  <table><thead><tr><th><input type="checkbox" id="all"${allSel?" checked":""} aria-label="בחירת כל המוצגות"></th><th></th><th>מס׳</th><th>שם</th><th class="hide-s">קולקציה</th><th>מחיר</th><th>מצב</th></tr></thead>
+  <table><thead><tr><th><input type="checkbox" id="all"${allSel?" checked":""} aria-label="בחירת כל המוצגות"></th><th></th><th title="המקום של היצירה בקולקציה באתר">מקום</th><th>מס׳</th><th>שם</th><th class="hide-s">קולקציה</th><th>מחיר</th><th>מצב</th></tr></thead>
   <tbody>${v.map(p=>{const d=p.data;return `<tr class="${SEL.has(p.file)?"sel":""}"><td><input type="checkbox" data-f="${esc(p.file)}"${SEL.has(p.file)?" checked":""} aria-label="בחירת ${esc(d.name)}"></td>
-    <td>${d.image?`<img src="${esc(raw(d.image))}" alt="" loading="lazy">`:""}</td><td>${esc(d.serial||"")}</td><td><a class="ed" href="/admin/#/collections/pieces/entries/${encodeURIComponent(p.file.split("/").pop().replace(/\.json$/,""))}">${esc(d.name)}</a>${d.name_he?`<small>${esc(d.name_he)}</small>`:""}</td><td class="hide-s">${esc(catName(d.category))}</td>
+    <td>${d.image?`<img src="${esc("/images/w600/"+String(d.image).split("/").pop())}" data-raw="${esc(raw(d.image))}" onerror="if(this.dataset.raw){this.src=this.dataset.raw;this.dataset.raw=''}" alt="" loading="lazy">`:""}</td><td>${POS.get(d)?POS.get(d)+(num(d.order)!=null?" 📌":""):"—"}</td><td>${esc(d.serial||"")}</td><td><a class="ed" href="/admin/#/collections/pieces/entries/${encodeURIComponent(p.file.split("/").pop().replace(/\.json$/,""))}">${esc(d.name)}</a>${d.name_he?`<small>${esc(d.name_he)}</small>`:""}</td><td class="hide-s">${esc(catName(d.category))}</td>
     <td>${d.price!==null&&d.price!==""&&d.price!==undefined?"₪"+esc(d.price):"—"}</td>
     <td>${d.sold?'<span class="badge b-sold">נמכרה</span>':""}${d.reserved?'<span class="badge b-res">שמורה</span>':""}${d.hidden?'<span class="badge b-hid">מוסתרת</span>':""}${!d.sold&&!d.reserved&&!d.hidden?'<span class="badge">זמינה</span>':""}</td></tr>`}).join("")}</tbody></table>`;
   document.getElementById("fc").onchange=e=>{F.cat=e.target.value;render()};

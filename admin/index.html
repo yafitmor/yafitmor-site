@@ -9,11 +9,51 @@
     /* small touches so the panel feels like the studio */
     body{background:#f7f5f1}
     [class*="AppHeader"]{box-shadow:none!important;border-bottom:1px solid #dcd7cf}
+    /* phone: the collections become one row of buttons you swipe sideways, so the list of pieces is right below */
+    @media (max-width:799px){
+      [class*="SidebarContainer"]{padding:10px 0!important;margin-bottom:10px!important}
+      [class*="SidebarContainer"] > h2,[class*="SidebarContainer"] [class*="SidebarHeading"],[class*="SidebarContainer"] [class*="SearchContainer"]{display:none!important}
+      [class*="SidebarNavList"]{display:flex!important;overflow-x:auto;gap:8px;padding:2px 10px 6px!important;margin:0!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+      [class*="SidebarNavList"] li{flex:0 0 auto}
+      [class*="SidebarNavLink"]{padding:8px 14px!important;border:1px solid #dcd7cf!important;border-radius:20px!important;white-space:nowrap;font-size:14px!important;margin:0!important}
+      [class*="SidebarNavLink"] svg,[class*="SidebarNavLink"] [class*="Icon"]{display:none!important}
+      [class*="SidebarNavLink"]{background:#fff!important;color:#1e1f20!important}
+      a.sidebar-active{background:#1e1f20!important;color:#fff!important;border-color:#1e1f20!important}
+    }
   </style>
+  <script>
+    /* Pictures from an iPhone often share one name (FullSizeRender.jpeg, image.jpg). Uploading one would replace
+       the picture of another piece that has the same name. So every uploaded file gets its own name first. */
+    window.addEventListener("change", e => {
+      const inp = e.target;
+      if (!inp || inp.type !== "file" || !inp.files || !inp.files.length) return;
+      const d = new Date(), p = n => String(n).padStart(2, "0");
+      const stamp = `${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+      const dt = new DataTransfer();
+      [...inp.files].forEach((f, i) => {
+        const m = f.name.match(/^(.*?)(\.[^.]+)?$/);
+        let base = (m[1] || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        if (/^\d{6}-\d{6}/.test(base.split("-").slice(-2).join("-"))) base = base.replace(/-\d{6}-\d{6}(-\d+)?$/, "");
+        if (!base || /^(fullsizerender|image|photo|picture|untitled|\d+)$/.test(base)) base = "photo";
+        let ext = (m[2] || ".jpg").toLowerCase(); if (ext === ".jpeg") ext = ".jpg";
+        dt.items.add(new File([f], `${base}-${stamp}${inp.files.length > 1 ? "-" + (i + 1) : ""}${ext}`, { type: f.type, lastModified: f.lastModified }));
+      });
+      inp.files = dt.files;
+    }, true);
+    /* In the pictures window, deleting a picture can remove it from another piece that uses it. Hide that button:
+       to change a picture, just upload or choose another one. */
+    new MutationObserver(() => {
+      document.querySelectorAll("button").forEach(b => {
+        const t = (b.textContent || "").trim();
+        if ((t === "למחוק את הקובץ המסומן" || t === "Delete selected") && b.style.display !== "none") b.style.display = "none";
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+    addEventListener("hashchange", () => setTimeout(() => { const a = document.querySelector("a.sidebar-active"); if (a && innerWidth < 800) a.scrollIntoView({ inline: "center", block: "nearest" }); }, 400));
+  </script>
 </head>
 <body>
   <script src="/admin/publish.js"></script>
-  <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
+  <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js" integrity="sha384-MAdObDadoqoePDQvPhzv1agDE3KloGTIeks4xnidQUtcLLejonvqG0S6cAMuNa2D" crossorigin="anonymous"></script>
   <script>
     // תצוגה מקדימה של יצירה בתוך עמוד הניהול, בסגנון האתר
     CMS.registerPreviewStyle("data:text/css," + encodeURIComponent(`
@@ -56,6 +96,7 @@
       }catch(_){}
       // 2) and from the live site, as a backup
       try{const r=await fetch("/content/items.json?"+Date.now(),{cache:"no-store"});const j=await r.json();(j.items||[]).forEach(x=>{if(x.serial){out.add(String(x.serial));out.ok=true}})}catch(_){}
+      try{const r=await fetch("/content/serials.json?"+Date.now(),{cache:"no-store"});const j=await r.json();(j.serials||[]).forEach(s=>{out.add(String(s));out.ok=true})}catch(_){}
       return out;
     }
     const SerialControl=createClass({

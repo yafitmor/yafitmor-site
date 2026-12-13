@@ -133,15 +133,16 @@ collections:
         label: "תאריך הוספה"
         widget: datetime
         default: "{{now}}"
+        format: "YYYY-MM-DD"
         date_format: "DD.MM.YYYY"
         time_format: false
-        hint: "היצירות החדשות מופיעות ראשונות באתר."
+        hint: "לשימוש פנימי. כשכמה יצירות באותו מחיר, החדשה מופיעה קודם."
       - name: order
         label: "מיקום קבוע (לא חובה)"
         widget: number
         value_type: int
         required: false
-        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+        hint: "המקום של היצירה בקולקציה: 1 = ראשונה, 2 = שנייה, 5 = במקום החמישי. ריק = לפי המחיר, מהזול ליקר."
 
   - name: cat-main-plates
     label: "צלחות מנה עיקרית"
@@ -243,15 +244,16 @@ collections:
         label: "תאריך הוספה"
         widget: datetime
         default: "{{now}}"
+        format: "YYYY-MM-DD"
         date_format: "DD.MM.YYYY"
         time_format: false
-        hint: "היצירות החדשות מופיעות ראשונות באתר."
+        hint: "לשימוש פנימי. כשכמה יצירות באותו מחיר, החדשה מופיעה קודם."
       - name: order
         label: "מיקום קבוע (לא חובה)"
         widget: number
         value_type: int
         required: false
-        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+        hint: "המקום של היצירה בקולקציה: 1 = ראשונה, 2 = שנייה, 5 = במקום החמישי. ריק = לפי המחיר, מהזול ליקר."
 
   - name: cat-deep-plates
     label: "צלחות עמוקות"
@@ -353,15 +355,16 @@ collections:
         label: "תאריך הוספה"
         widget: datetime
         default: "{{now}}"
+        format: "YYYY-MM-DD"
         date_format: "DD.MM.YYYY"
         time_format: false
-        hint: "היצירות החדשות מופיעות ראשונות באתר."
+        hint: "לשימוש פנימי. כשכמה יצירות באותו מחיר, החדשה מופיעה קודם."
       - name: order
         label: "מיקום קבוע (לא חובה)"
         widget: number
         value_type: int
         required: false
-        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+        hint: "המקום של היצירה בקולקציה: 1 = ראשונה, 2 = שנייה, 5 = במקום החמישי. ריק = לפי המחיר, מהזול ליקר."
 
   - name: cat-dessert-plates
     label: "צלחות קינוח"
@@ -463,15 +466,16 @@ collections:
         label: "תאריך הוספה"
         widget: datetime
         default: "{{now}}"
+        format: "YYYY-MM-DD"
         date_format: "DD.MM.YYYY"
         time_format: false
-        hint: "היצירות החדשות מופיעות ראשונות באתר."
+        hint: "לשימוש פנימי. כשכמה יצירות באותו מחיר, החדשה מופיעה קודם."
       - name: order
         label: "מיקום קבוע (לא חובה)"
         widget: number
         value_type: int
         required: false
-        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+        hint: "המקום של היצירה בקולקציה: 1 = ראשונה, 2 = שנייה, 5 = במקום החמישי. ריק = לפי המחיר, מהזול ליקר."
 
   - name: cat-3d-plates
     label: "צלחות תלת ממד"
@@ -573,15 +577,16 @@ collections:
         label: "תאריך הוספה"
         widget: datetime
         default: "{{now}}"
+        format: "YYYY-MM-DD"
         date_format: "DD.MM.YYYY"
         time_format: false
-        hint: "היצירות החדשות מופיעות ראשונות באתר."
+        hint: "לשימוש פנימי. כשכמה יצירות באותו מחיר, החדשה מופיעה קודם."
       - name: order
         label: "מיקום קבוע (לא חובה)"
         widget: number
         value_type: int
         required: false
-        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+        hint: "המקום של היצירה בקולקציה: 1 = ראשונה, 2 = שנייה, 5 = במקום החמישי. ריק = לפי המחיר, מהזול ליקר."
 
   - name: cat-oval-plates
     label: "צלחות הגשה אובליות"
@@ -683,15 +688,16 @@ collections:
         label: "תאריך הוספה"
         widget: datetime
         default: "{{now}}"
+        format: "YYYY-MM-DD"
         date_format: "DD.MM.YYYY"
         time_format: false
-        hint: "היצירות החדשות מופיעות ראשונות באתר."
+        hint: "לשימוש פנימי. כשכמה יצירות באותו מחיר, החדשה מופיעה קודם."
       - name: order
         label: "מיקום קבוע (לא חובה)"
         widget: number
         value_type: int
         required: false
-        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+        hint: "המקום של היצירה בקולקציה: 1 = ראשונה, 2 = שנייה, 5 = במקום החמישי. ריק = לפי המחיר, מהזול ליקר."
 
   - name: cat-trays
     label: "מגשים"
@@ -793,15 +799,16 @@ collections:
         label: "תאריך הוספה"
         widget: datetime
         default: "{{now}}"
+        format: "YYYY-MM-DD"
         date_format: "DD.MM.YYYY"
         time_format: false
-        hint: "היצירות החדשות מופיעות ראשונות באתר."
+        hint: "לשימוש פנימי. כשכמה יצירות באותו מחיר, החדשה מופיעה קודם."
       - name: order
         label: "מיקום קבוע (לא חובה)"
         widget: number
         value_type: int
         required: false
-        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+        hint: "המקום של היצירה בקולקציה: 1 = ראשונה, 2 = שנייה, 5 = במקום החמישי. ריק = לפי המחיר, מהזול ליקר."
 
   - name: cat-tabletop-accessories
     label: "אביזרי שולחן"
@@ -903,15 +910,16 @@ collections:
         label: "תאריך הוספה"
         widget: datetime
         default: "{{now}}"
+        format: "YYYY-MM-DD"
         date_format: "DD.MM.YYYY"
         time_format: false
-        hint: "היצירות החדשות מופיעות ראשונות באתר."
+        hint: "לשימוש פנימי. כשכמה יצירות באותו מחיר, החדשה מופיעה קודם."
       - name: order
         label: "מיקום קבוע (לא חובה)"
         widget: number
         value_type: int
         required: false
-        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+        hint: "המקום של היצירה בקולקציה: 1 = ראשונה, 2 = שנייה, 5 = במקום החמישי. ריק = לפי המחיר, מהזול ליקר."
 
   - name: cat-planter-bags
     label: "תיקים מקרמיקה"
@@ -1013,15 +1021,16 @@ collections:
         label: "תאריך הוספה"
         widget: datetime
         default: "{{now}}"
+        format: "YYYY-MM-DD"
         date_format: "DD.MM.YYYY"
         time_format: false
-        hint: "היצירות החדשות מופיעות ראשונות באתר."
+        hint: "לשימוש פנימי. כשכמה יצירות באותו מחיר, החדשה מופיעה קודם."
       - name: order
         label: "מיקום קבוע (לא חובה)"
         widget: number
         value_type: int
         required: false
-        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+        hint: "המקום של היצירה בקולקציה: 1 = ראשונה, 2 = שנייה, 5 = במקום החמישי. ריק = לפי המחיר, מהזול ליקר."
 
   - name: hidden-pieces
     label: "מוסתרות מהאתר"
@@ -1117,15 +1126,16 @@ collections:
         label: "תאריך הוספה"
         widget: datetime
         default: "{{now}}"
+        format: "YYYY-MM-DD"
         date_format: "DD.MM.YYYY"
         time_format: false
-        hint: "היצירות החדשות מופיעות ראשונות באתר."
+        hint: "לשימוש פנימי. כשכמה יצירות באותו מחיר, החדשה מופיעה קודם."
       - name: order
         label: "מיקום קבוע (לא חובה)"
         widget: number
         value_type: int
         required: false
-        hint: "כדי להציג יצירה ראשונה, כתבי 1. השאירי ריק כדי למיין לפי תאריך."
+        hint: "המקום של היצירה בקולקציה: 1 = ראשונה, 2 = שנייה, 5 = במקום החמישי. ריק = לפי המחיר, מהזול ליקר."
 
 
   - name: projects
