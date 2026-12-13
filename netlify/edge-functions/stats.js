@@ -15,6 +15,7 @@ async function allowed(auth) {
   if (!r.ok) return false;
   const j = await r.json();
   if (!(j.permissions && (j.permissions.push || j.permissions.admin))) return false;
+  if (ok.size > 50) ok.clear();
   ok.set(tok, Date.now() + 10 * 60 * 1000);
   return true;
 }
