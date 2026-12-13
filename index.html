@@ -109,6 +109,7 @@ html.a-readable[lang=he] body *{font-family:Arial,Helvetica,sans-serif!important
 .vplay span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(247,245,241,.92);color:#1e1f20;display:grid;place-items:center;font-size:24px;padding-left:4px}
 .vplay em{position:absolute;bottom:14px;left:0;right:0;font-style:normal;font-size:14px;letter-spacing:.04em}
 @media(max-width:600px){.projs{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr;gap:10px}.zoom{width:36px;height:36px;bottom:8px;right:8px}.igcue{bottom:8px;left:8px;font-size:10px}}
+@media(max-width:760px){.foot{padding-bottom:96px}}
 </style>
 </head>
 <body>
@@ -371,7 +372,7 @@ const cn=c=>HE()?c.he:c.name;
 /* interface words, [English, Hebrew] */
 const UI={
   skip:["Skip to content","דילוג לתוכן"],
-  tag:['Every piece is<br><b class="ooo">One of One</b> · Handmade','כל יצירה היא<br><b class="ooo">אחת ויחידה</b> · עבודת יד'],
+  tag:['Every piece is<br><b class="ooo">One of One</b> · Handmade','כל יצירה היא<br><b class="ooo">One of One</b> · עבודת יד'],
   request:["Request","בקשה"], yourRequest:["Your request","הבקשה שלי"], menu:["Menu","תפריט"], close:["Close ✕","סגירה ✕"],
   studio:["Studio","הסטודיו"], aboutArtist:["About the artist","אודות האמנית"], projects:["Projects","פרויקטים"],
   ordering:["Ordering & pickup","רכישה ואיסוף"], contact:["Contact","יצירת קשר"], collections:["Collections","קולקציות"],
@@ -433,6 +434,10 @@ const DEFS=`<defs><radialGradient id="gl" cx=".38" cy=".3" r=".85"><stop offset=
 const svg=(shape)=>`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${DEFS}${line(shape)}</svg>`;
 
 const src=p=>/^(https?:|\/|blob:)/.test(p)?p:(p.includes("/")?p:"images/"+p);
+/* grid pictures use the light copy made at publish time (images/w600/); the big one is for the magnifier */
+const thumb=p=>{const u=src(p);return /^images\/[^/]+$/.test(u)?"images/w600/"+u.slice(7):u};
+/* links typed in the admin are used only if they are normal web addresses */
+const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/i.test(String(u||"").trim())?String(u).trim():"";
 const hasWa=()=>/^\d{9,15}$/.test(CONFIG.whatsapp);
 const hasMail=()=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(CONFIG.email||"");
 const mailLink=(subj)=>`mailto:${CONFIG.email}?subject=${encodeURIComponent(subj||"פנייה מהאתר yafitmor.com")}`;
@@ -488,6 +493,9 @@ view.addEventListener("click",e=>{
   openLB(list,g?all.indexOf(b):0,b);
 });
 
+/* a small copy that is not there yet (a picture saved but not published) falls back to the big one */
+document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IMG")return;const a=im.getAttribute("src")||"";if(/^images\/w600\//.test(a)){im.src="images/"+a.slice(12)}},true);
+
 /* ---------- pages ---------- */
 function about(){
   const S=CONFIG;
@@ -495,7 +503,7 @@ function about(){
   const name=L(S,"about_name")||(HE()?"יפית מור":"Yafit Mor");
   const me=S.portrait?`<img class="me" src="${esc(src(S.portrait))}" alt="${esc(name+t("inStudio"))}">`:"";
   const st=L(S,"statement");
-  const stHtml=st?(HE()?esc(st).replace(/אמנות/,"<b>אמנות</b>").replace(/אחת ויחידה/,m=>`<span>${m}</span>`):esc(st).replace(/\bART\b/,"<b>ART</b>").replace(/one of one/i,m=>`<span>${m}</span>`)):"";
+  const stHtml=st?(HE()?esc(st).replace(/אמנות/,"<b>אמנות</b>").replace(/one of one|אחת ויחידה/i,m=>`<span dir="ltr">${m}</span>`):esc(st).replace(/\bART\b/,"<b>ART</b>").replace(/one of one/i,m=>`<span>${m}</span>`)):"";
   const cap=L(S,"hero_caption");
   view.innerHTML=`
   <section class="about">
@@ -512,10 +520,10 @@ function about(){
   ${S.story_title||S.story_text?`<section class="birth">
     <blockquote>${esc(L(S,"story_title")||"")}</blockquote>
     <div>${paras(L(S,"story_text"))}
-    <a class="tl" href="${esc(S.instagram)}" target="_blank" rel="noopener">${esc(t("allVideos"))}</a></div>
+    <a class="tl" href="${esc(safeUrl(S.instagram)||"https://www.instagram.com/yafit.mor/")}" target="_blank" rel="noopener">${esc(t("allVideos"))}</a></div>
   </section>`:""}
   <div class="sec-h"><h2>${esc(t("collections"))}</h2></div>
-  <div class="tiles">${CATEGORIES.map(c=>{const n=avail(c);const f=ITEMS.find(x=>x.cat===c.id&&x.image);const pic=f?`<img src="${esc(src(f.image))}" alt="${esc(cn(c))}" loading="lazy">`:svg(c.shape);return `<a class="tile" href="#${c.id}"><div class="img concrete">${pic}</div><b>${esc(cn(c))}</b><span>${n?n+(n===1?t("avail1"):t("availN")):t("soon")}</span></a>`}).join("")}</div>
+  <div class="tiles">${CATEGORIES.map(c=>{const n=avail(c);const f=ITEMS.find(x=>x.cat===c.id&&x.image);const pic=f?`<img src="${esc(thumb(f.image))}" alt="${esc(cn(c))}" loading="lazy">`:svg(c.shape);return `<a class="tile" href="#${c.id}"><div class="img concrete">${pic}</div><b>${esc(cn(c))}</b><span>${n?n+(n===1?t("avail1"):t("availN")):t("soon")}</span></a>`}).join("")}</div>
   ${PROJECTS.length?`<div class="sec-h"><h2>${esc(t("projects"))}</h2><a class="tl" href="#projects">${esc(HE()?"לכל הפרויקטים ←":"All projects →")}</a></div>${projCards(PROJECTS.slice(0,3))}`:""}`;
 }
 
@@ -556,9 +564,9 @@ function category(c){
     const pr=it.price!=null&&it.price!=="";const msg=`היי יפית, ראיתי באתר ואשמח לשאול על: ${it.name}${it.serial?` (מס׳ ${it.serial})`:""}${pr?`, ₪${it.price}`:""}. האם היא עדיין זמינה?`;
     const k=esc(keyOf(it)),n=nm(it),d=L(it,"desc");
     const btn=it.sold?`<button class="addbtn" disabled>${t("soldOut")}</button>`:it.reserved?`<button class="addbtn" disabled>${t("reserved")}</button>`:inCart(it)?`<button class="addbtn in" data-k="${k}" aria-pressed="true">${t("inReq")}</button>`:`<button class="addbtn" data-k="${k}" aria-pressed="false">${t("add")}</button>`;
-    const vid=it.video?`<a href="${esc(it.video)}" target="_blank" rel="noopener">${esc(t("making"))}</a>`:"";
-    const pic=it.image?`<img src="${esc(src(it.image))}" alt="${esc(n)}" loading="lazy">`:svg(c.shape);
-    const img=it.video?`<a class="iglink" href="${esc(it.video)}" target="_blank" rel="noopener" aria-label="${esc(t("watch"))}: ${esc(n)}">${pic}<span class="igcue" aria-hidden="true">▶ Instagram</span></a>`:pic;
+    const vid=safeUrl(it.video)?`<a href="${esc(safeUrl(it.video))}" target="_blank" rel="noopener">${esc(t("making"))}</a>`:"";
+    const pic=it.image?`<img src="${esc(thumb(it.image))}" alt="${esc(n)}" loading="lazy">`:svg(c.shape);
+    const img=safeUrl(it.video)?`<a class="iglink" href="${esc(safeUrl(it.video))}" target="_blank" rel="noopener" aria-label="${esc(t("watch"))}: ${esc(n)}">${pic}<span class="igcue" aria-hidden="true">▶ Instagram</span></a>`:pic;
     const zoom=it.image?`<button class="zoom" type="button" data-zoom="${esc(src(it.image))}" data-alt="${esc(n)}" aria-label="${esc(t("zoom"))}: ${esc(n)}">${ZOOM_ICON}</button>`:"";
     const flag=it.sold?'<span class="ribbon" aria-hidden="true"><span>SOLD</span></span>':it.reserved?`<span class="flag res">${t("reserved")}</span>`:'';
     return `<article class="piece${it.sold?" sold":""}"><div class="img concrete">${img}${flag}${zoom}</div>
@@ -584,7 +592,7 @@ function request(){
   <div class="sec-h" style="margin-top:8px"><h2>${esc(t("yourRequest"))}</h2><span class="note">${list.length} ${list.length===1?t("piece"):t("pieces")}</span></div>
   ${list.length?`<div class="req">
     <div>
-      <div class="rlist">${list.map(it=>`<div class="ritem">${it.image?`<img src="${esc(src(it.image))}" alt="">`:`<span class="ph concrete"></span>`}
+      <div class="rlist">${list.map(it=>`<div class="ritem">${it.image?`<img src="${esc(thumb(it.image))}" alt="">`:`<span class="ph concrete"></span>`}
         <div><b>${esc(nm(it))}</b><small>${it.serial?t("no")+esc(it.serial)+" · ":""}${esc(cn(catObj(it.cat)))}${it.reserved?" · "+t("reserved"):""}</small></div>
         <div style="text-align:end"><div>${it.price!=null&&it.price!==""?"₪"+esc(it.price):`<small>${t("por")}</small>`}</div><button data-rm="${esc(keyOf(it))}" aria-label="${t("remove")} ${esc(nm(it))}">${t("remove")}</button></div></div>`).join("")}</div>
       <div class="rtotal"><span>${t("estTotal")}<small>${t("estNote")}</small></span><b>${priced.length?"₪"+total+(priced.length<list.length?" +":""):t("tbc")}</b></div>
@@ -614,7 +622,7 @@ function request(){
     if(!String(d.get("name")||"").trim()||!String(d.get("phone")||"").trim()){err.textContent=t("errName");return}
     if(!d.get("consent")){err.textContent=t("errConsent");return}
     if(PREVIEW){err.textContent=HE()?"בתצוגה מקדימה לא שולחים בקשות.":"Requests are not sent in preview.";return}
-    const lines=list.map(it=>`• ${it.serial?"No. "+it.serial+" | ":""}${it.name} | ${catObj(it.cat).name} | ${it.price!=null&&it.price!==""?"₪"+it.price:"price on request"}${it.video?" | "+it.video:""}`).join("\n");
+    const lines=list.map(it=>`• ${it.serial?"No. "+it.serial+" | ":""}${it.name} | ${catObj(it.cat).name} | ${it.price!=null&&it.price!==""?"₪"+it.price:"price on request"}${safeUrl(it.video)?" | "+safeUrl(it.video):""}`).join("\n");
     const body=new URLSearchParams({"form-name":"piece-request","bot-field":d.get("bot-field")||"",name:d.get("name"),phone:d.get("phone"),email:d.get("email")||"",city:d.get("city")||"",contact_by:d.get("contact_by"),pickup:d.get("pickup"),notes:(d.get("notes")||"")+(HE()?"\n[האתר בעברית]":""),pieces:lines,estimated_total:priced.length?"₪"+total+(priced.length<list.length?" + pieces with price on request":""):"price on request",consent:"Read terms; understands this is a request only"});
     const crm=(col,o)=>location.origin+"/admin/crm/#/collections/"+col+"/new?"+new URLSearchParams(o).toString().replace(/\+/g,"%20");
     const est=priced.length?"₪"+total+(priced.length<list.length?" + price on request":""):"price on request";
@@ -664,7 +672,7 @@ function contact(){
 const pImgs=p=>(p.images||[]).map(x=>typeof x==="string"?x:x&&x.image).filter(Boolean);
 const pCover=p=>p.cover||pImgs(p)[0]||"";
 function projCards(list){
-  return `<div class="projs">${list.map(p=>{const c=pCover(p);const s=L(p,"summary");return `<a class="proj" href="#project/${esc(p.slug)}"><div class="img concrete">${c?`<img src="${esc(src(c))}" alt="${esc(L(p,"title"))}" loading="lazy">`:svg("plate")}</div><b>${esc(L(p,"title"))}</b>${s?`<span>${esc(s)}</span>`:""}</a>`}).join("")}</div>`;
+  return `<div class="projs">${list.map(p=>{const c=pCover(p);const s=L(p,"summary");return `<a class="proj" href="#project/${esc(p.slug)}"><div class="img concrete">${c?`<img src="${esc(thumb(c))}" alt="${esc(L(p,"title"))}" loading="lazy">`:svg("plate")}</div><b>${esc(L(p,"title"))}</b>${s?`<span>${esc(s)}</span>`:""}</a>`}).join("")}</div>`;
 }
 function projects(){
   view.innerHTML=`<a class="back" href="#about">${esc(t("back"))}</a>
@@ -689,7 +697,7 @@ function project(slug){
     ${L(p,"summary")?`<p class="lead" style="margin-top:20px">${esc(L(p,"summary"))}</p>`:""}
     <div class="ptext">${paras(L(p,"text"))}</div>
     ${imgs.length||c?`<div class="gal">${(imgs.length?imgs:[c]).map((x,i)=>`<figure class="gimg concrete"><img src="${esc(src(x))}" alt="${esc(title)} ${i+1}" loading="lazy"><button class="zoom" type="button" data-zoom="${esc(src(x))}" data-alt="${esc(title)} ${i+1}" data-group="p" aria-label="${esc(t("zoom"))}">${ZOOM_ICON}</button></figure>`).join("")}</div>`:""}
-    ${vids.length?`<h2 class="sub">${esc(t("videos"))}</h2><div class="vids">${vids.map(v=>`<div class="vid ${v.kind}"><button class="vplay" type="button" data-embed="${esc(v.embed)}" aria-label="${esc(t("play"))}">${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span>▶</span><em>${esc(t("play"))}</em></button><a class="tl" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(t(v.kind==="yt"?"openYt":"openIg"))}</a></div>`).join("")}</div>`:""}
+    ${vids.length?`<h2 class="sub">${esc(t("videos"))}</h2><div class="vids">${vids.map(v=>`<div class="vid ${v.kind}"><button class="vplay" type="button" data-embed="${esc(v.embed)}" aria-label="${esc(t("play"))}">${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span>▶</span><em>${esc(t("play"))}</em></button><a class="tl" href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">${esc(t(v.kind==="yt"?"openYt":"openIg"))}</a></div>`).join("")}</div>`:""}
   </article>`;
   view.querySelectorAll(".vplay").forEach(b=>b.addEventListener("click",()=>{
     const f=document.createElement("iframe");f.src=b.dataset.embed;f.title=title;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.loading="lazy";
@@ -719,7 +727,11 @@ function route(keepScroll){
 
 /* ---------- data: published files, or the latest saves in preview ---------- */
 const num=v=>(v===""||v==null||!Number.isFinite(+v))?null:+v;
-const sortPieces=a=>a.sort((a,b)=>{const oa=num(a.order)??9999,ob=num(b.order)??9999,pa=num(a.price)??1e9,pb=num(b.price)??1e9;return oa-ob||pa-pb||String(b.date||"").localeCompare(String(a.date||""))});
+const day=v=>{const t=String(v||"");const m=t.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})/);return m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:t.slice(0,10)};
+const byPrice=(a,b)=>(num(a.price)??1e9)-(num(b.price)??1e9)||day(b.date).localeCompare(day(a.date))||String(a.serial||"").localeCompare(String(b.serial||""));
+/* same order as build.js: "order" N = place N in its collection, the rest by price */
+const placeIn=list=>{const fx=list.filter(x=>num(x.order)!=null&&num(x.order)>=1).sort((a,b)=>num(a.order)-num(b.order)||byPrice(a,b));const rest=list.filter(x=>!fx.includes(x)).sort(byPrice);const out=[];while(fx.length||rest.length){if(fx.length&&(num(fx[0].order)<=out.length+1||!rest.length))out.push(fx.shift());else out.push(rest.shift())}return out};
+const sortPieces=a=>{const cs=[...new Set(a.map(x=>x.category||""))];return cs.flatMap(c=>placeIn(a.filter(x=>(x.category||"")===c&&!x.hidden))).concat(a.filter(x=>x.hidden))};
 const ghToken=()=>{try{return JSON.parse(localStorage.getItem("decap-cms-user")||"{}").token||""}catch(e){return ""}};
 async function loadLatest(){
   const tk=ghToken();if(!tk)throw "NO_LOGIN";
@@ -730,7 +742,7 @@ async function loadLatest(){
   const P=x=>{try{return JSON.parse(x&&x.text||"{}")}catch(e){return {}}};
   const items=sortPieces((j.pc&&j.pc.entries||[]).filter(e=>e.name.endsWith(".json")).map(e=>P(e.object)));
   /* a picture saved in the admin but not yet published: load it from the repository */
-  document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IMG"||im.dataset.gh)return;let p;try{p=new URL(im.src).pathname.replace(/^\//,"")}catch(x){return}if(!/^images\//.test(p))return;im.dataset.gh=1;const orig=im.getAttribute("src");
+  document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IMG"||im.dataset.gh)return;let p;try{p=new URL(im.src).pathname.replace(/^\//,"")}catch(x){return}if(!/^images\//.test(p)||/^images\/w600\//.test(p))return;im.dataset.gh=1;const orig=im.getAttribute("src");
     fetch(`https://api.github.com/repos/yafitmor/yafitmor-site/contents/${p}?ref=main`,{headers:{Authorization:"token "+tk,Accept:"application/vnd.github.raw"},cache:"no-store"}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{const u=URL.createObjectURL(b);im.src=u;document.querySelectorAll(`[data-zoom="${CSS.escape(orig)}"]`).forEach(z=>z.dataset.zoom=u)}).catch(()=>{})},true);
   return [P(j.s),{items},P(j.l),P(j.p)];
 }
@@ -759,7 +771,7 @@ async function boot(){
     .sort((a,b)=>(num(a.order)??9999)-(num(b.order)??9999)||a._n-b._n);
   saveCart();
   CONFIG.whatsapp=String(CONFIG.whatsapp||"").replace(/\D/g,"").replace(/^0/,"972");
-  document.getElementById("igSide").href=CONFIG.instagram;
+  document.getElementById("igSide").href=safeUrl(CONFIG.instagram)||"https://www.instagram.com/yafit.mor/";
   const ws=document.getElementById("waSide");if(hasWa()){ws.href=waLink("היי יפית, הגעתי לאתר שלך ואשמח לשאול על העבודות שלך");ws.target="_blank";ws.rel="noopener"}
   const ms=document.getElementById("mailSide");if(hasMail())ms.href=mailLink();
   paintChrome();

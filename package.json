@@ -1,8 +1,9 @@
 {
   "name": "yafitmor-site",
   "private": true,
-  "description": "Netlify Blobs is used by the edge functions for the site's private visit statistics.",
+  "description": "Netlify Blobs: private visit statistics. sharp: makes pictures light at publish time.",
   "dependencies": {
-    "@netlify/blobs": "^10.7.0"
+    "@netlify/blobs": "^10.7.0",
+    "sharp": "^0.34.0"
   }
 }
