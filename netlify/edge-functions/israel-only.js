@@ -5,7 +5,7 @@
 // Private visit statistics (no Google, no third parties): one small record per visit is kept in
 // Netlify Blobs, in the site's own account. A record holds only the date, country, where the visitor
 // came from (the referring site, never a full address), whether the browser has visited before
-// (a first-party cookie with a random id), and whether they saw the shop or "Coming soon".
+// (a first-party cookie with a random id), whether they saw the shop or "Coming soon", and the campaign name of a campaign link.
 // No IP address and no personal details are stored. Read them in /admin/stats.html.
 import { getStore } from "@netlify/blobs";
 
@@ -34,6 +34,7 @@ async function logVisit(request, context, url, gated) {
     if (!(request.headers.get("accept") || "").includes("text/html")) return;   // pages only, not pictures
     if (BOT.test(request.headers.get("user-agent") || "")) return;
     if (url.searchParams.has("preview")) return;
+    if (context.cookies.get("ym_admin")) return;                                // the studio itself
     const src = source(request, url);
     if (!src) return;
     if (context.cookies.get("ym_s")) return;                                    // same visit, already counted
@@ -44,7 +45,8 @@ async function logVisit(request, context, url, gated) {
     const day = now.toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });          // YYYY-MM-DD, Israel time
     const hour = now.toLocaleString("en-GB", { timeZone: "Asia/Jerusalem", hour: "2-digit", hour12: false }).slice(0, 2);
     const cc = context.geo?.country?.code || "XX";
-    const key = ["v", day, `${hour}${now.getTime().toString(36)}${Math.random().toString(36).slice(2, 6)}~${cc}~${encodeURIComponent(src)}~${returning ? 1 : 0}~${gated ? 1 : 0}`].join("/");
+    const camp = (url.searchParams.get("utm_campaign") || "").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 40);
+    const key = ["v", day, `${hour}${now.getTime().toString(36)}${Math.random().toString(36).slice(2, 6)}~${cc}~${encodeURIComponent(src)}~${returning ? 1 : 0}~${gated ? 1 : 0}~${camp}`].join("/");
     await getStore("visits").set(key, "");
   } catch (e) { /* statistics must never break the site */ }
 }

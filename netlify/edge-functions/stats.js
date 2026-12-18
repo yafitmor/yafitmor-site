@@ -36,12 +36,20 @@ export default async (request) => {
   lists.forEach((l, i) => {
     for (const b of l.blobs) {
       const last = b.key.split("/").pop();
-      const [id, cc, src, ret, gated] = last.split("~");
+      const [id, cc, src, ret, gated, camp] = last.split("~");
       let s = "direct"; try { s = decodeURIComponent(src || "direct"); } catch (e) {}
-      rows.push([days[i], id.slice(0, 2), cc, s, ret === "1" ? 1 : 0, gated === "1" ? 1 : 0]);
+      rows.push([days[i], id.slice(0, 2), cc, s, ret === "1" ? 1 : 0, gated === "1" ? 1 : 0, camp || ""]);
     }
   });
-  return json({ from, to, rows });
+  // visit summaries sent by the site (pieces seen, buttons used, device, city)
+  const sess = [];
+  const sl = await Promise.all(days.map(day => store.list({ prefix: `s/${day}/` }).catch(() => ({ blobs: [] }))));
+  const keys = sl.flatMap((l, i) => l.blobs.map(b => [days[i], b.key])).slice(-5000);
+  for (let i = 0; i < keys.length; i += 50) {
+    const part = await Promise.all(keys.slice(i, i + 50).map(([day, k]) => store.get(k, { type: "json" }).then(v => v && { ...v, day }).catch(() => null)));
+    part.forEach(v => v && sess.push(v));
+  }
+  return json({ from, to, rows, sess });
 };
 
 export const config = { path: "/api/stats" };
