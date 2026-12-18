@@ -1,3 +1,9 @@
 {
-  "projects": []
+  "projects": [
+    {
+      "hidden": false,
+      "title": "Ceramic Art",
+      "cover": "images/img-0664-261218-131903.jpg"
+    }
+  ]
 }
