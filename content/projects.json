@@ -3,11 +3,14 @@
     {
       "hidden": false,
       "cover": "images/img-0669-261218-175116.png",
-      "title": "Dining Plates Art"
+      "title": "Dining Plates Art",
+      "order": 1
     },
     {
       "hidden": false,
-      "title": "Oval Serving Plate"
+      "title": "Oval Serving Plate",
+      "cover": "images/img-0672-261218-180737.jpg",
+      "order": 2
     },
     {
       "hidden": false,
@@ -22,7 +25,8 @@
     {
       "hidden": false,
       "cover": "images/img-0725-261218-175727.jpg",
-      "title": "Ceramic Heart  Bag"
+      "title": "Ceramic Heart  Bag",
+      "order": 3
     },
     {
       "hidden": false,
@@ -38,7 +42,8 @@
       "hidden": false,
       "cover": "images/img-0722-261218-180403.png",
       "title": "3D Ceramic Tray",
-      "summary": "Kitchen Decor "
+      "summary": "Kitchen Decor ",
+      "order": 4
     },
     {
       "hidden": false,
