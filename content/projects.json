@@ -2,6 +2,18 @@
   "projects": [
     {
       "hidden": false,
+      "cover": "images/img-0691-261218-181004.png",
+      "title": "Ceramic Basket Planter",
+      "order": 5
+    },
+    {
+      "hidden": false,
+      "title": "Dinner Plate",
+      "cover": "images/img-0678-261218-181140.png",
+      "order": 6
+    },
+    {
+      "hidden": false,
       "cover": "images/img-0669-261218-175116.png",
       "title": "Dining Plates Art",
       "order": 1
