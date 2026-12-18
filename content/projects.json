@@ -2,6 +2,11 @@
   "projects": [
     {
       "hidden": false,
+      "cover": "images/img-0670-261218-134306.png",
+      "title": "Ceramic Art"
+    },
+    {
+      "hidden": false,
       "cover": "images/img-0725-261218-133358.jpg",
       "title": "Ceramic Heart  Bag"
     },
