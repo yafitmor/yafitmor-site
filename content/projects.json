@@ -2,6 +2,15 @@
   "projects": [
     {
       "hidden": false,
+      "cover": "images/img-0677-261218-132418.png",
+      "title": "Ceramic Bag"
+    },
+    {
+      "hidden": false,
+      "title": "Bag Decor"
+    },
+    {
+      "hidden": false,
       "cover": "images/img-0667-261218-132037.png",
       "title": "Ceramic Art"
     },
