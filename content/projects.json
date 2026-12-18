@@ -4,13 +4,13 @@
       "hidden": false,
       "cover": "images/img-0691-261218-181004.png",
       "title": "Ceramic Basket Planter",
-      "order": 5
+      "order": 3
     },
     {
       "hidden": false,
       "title": "Dinner Plate",
       "cover": "images/img-0678-261218-181140.png",
-      "order": 6
+      "order": 4
     },
     {
       "hidden": false,
@@ -34,37 +34,39 @@
       "hidden": false,
       "cover": "images/img-0667-261218-175404.png",
       "title": "Artistic Plate Wall",
-      "order": 7
+      "order": 11
     },
     {
       "hidden": false,
       "cover": "images/img-0725-261218-175727.jpg",
       "title": "Ceramic Heart  Bag",
-      "order": 3
+      "order": 6
     },
     {
       "hidden": false,
       "cover": "images/img-0728-261218-180032.png",
-      "title": "Ceramic Planter Bag"
+      "title": "Ceramic Planter Bag",
+      "order": 9
     },
     {
       "hidden": false,
       "title": "Ceramic Planter Bag",
       "cover": "images/img-0675-261218-175958.png",
-      "order": 8
+      "order": 10
     },
     {
       "hidden": false,
       "cover": "images/img-0722-261218-180403.png",
       "title": "3D Ceramic Tray",
       "summary": "Kitchen Decor ",
-      "order": 4
+      "order": 5
     },
     {
       "hidden": false,
       "title": "Ceramic Art",
       "cover": "images/img-0664-261218-131903.jpg",
-      "text": "Ceramic Art"
+      "text": "Ceramic Art",
+      "order": 7
     }
   ]
 }
