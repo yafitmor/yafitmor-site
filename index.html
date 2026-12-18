@@ -86,9 +86,27 @@ html.a-readable[lang=he] body *{font-family:Arial,Helvetica,sans-serif!important
 .prevbar{position:sticky;top:0;z-index:30;background:#b8860b;color:#fff;padding:10px 18px;font-size:14px;display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
 .prevbar[hidden]{display:none}
 .prevbar a{border-bottom:1px solid #fff;font-weight:600}
+/* basket icon */
+.bagslot{display:inline-flex;align-items:center}
+.bagslot.side svg{width:17px;height:17px;margin-inline-end:8px}
+.mbar .cartbtn{position:relative;padding:0 8px}
+.mbar .cartbtn .cc{position:absolute;top:5px;inset-inline-end:0;min-width:17px;height:17px;font-size:10px;padding:0 4px;border-radius:9px}
+.mbar .cartbtn .cc[data-n="0"]{display:none}
+/* second picture of a piece */
+.piece .img .alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;pointer-events:none}
+.piece .img[data-i="1"] .alt{opacity:1;pointer-events:auto}
+.piece .img[data-i="1"] .iglink,.piece .img[data-i="1"] > img.main{visibility:hidden}
+.dots{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;display:flex;gap:2px}
+.dots button{width:30px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(247,245,241,.65);box-shadow:0 0 0 1px rgba(0,0,0,.18);transition:background .2s,transform .2s}
+.dots button.on::before{background:#fff;transform:scale(1.25)}
+.piece .img[data-i="1"] .igcue{display:none}
+@media(max-width:600px){.igt{display:none}.igcue{padding:3px 8px}}
+.projs.home4{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}
+@media(max-width:900px){.projs.home4{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.projs.home4 .proj b{font-size:16px}.projs.home4 .proj span{display:none}}
 /* projects */
 .projs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:44px 28px;margin-top:30px}
-.proj .img{aspect-ratio:4/3;position:relative;overflow:hidden}
+.proj .img{aspect-ratio:4/5;position:relative;overflow:hidden}
 .proj .img img,.proj .img svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
 .proj:hover .img img{transform:scale(1.03)}
 .proj b{display:block;font-weight:600;font-size:21px;margin-top:14px;line-height:1.3}
@@ -142,12 +160,12 @@ aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);
 </style>
 <div id="prevBar" class="prevbar" hidden><span></span><a href="/admin/">Back to the admin</a></div>
 <a class="skip" href="#view" data-t="skip">Skip to content</a>
-<div class="mbar"><a class="brand" href="#about"><b>YAFIT MOR</b><small class="tag" data-th="tag">Every piece is<br><b class="ooo">One of One</b> · Handmade</small></a><span class="mright"><button class="langbtn short" type="button">עב</button><a class="cartbtn" href="#request" data-ta="yourRequest" aria-label="Your request"><span data-t="request">Request</span> <span class="cc" aria-live="polite">0</span></a><button id="openM" aria-expanded="false" aria-controls="side" data-t="menu">Menu</button></span></div>
+<div class="mbar"><a class="brand" href="#about"><b>YAFIT MOR</b><small class="tag" data-th="tag">Every piece is<br><b class="ooo">One of One</b> · Handmade</small></a><span class="mright"><button class="langbtn short" type="button">עב</button><a class="cartbtn" href="#request" data-ta="yourRequest" aria-label="Basket"><span class="bagslot"></span><span class="cc" aria-live="polite">0</span></a><button id="openM" aria-expanded="false" aria-controls="side" data-t="menu">Menu</button></span></div>
 <div class="shell">
 <aside id="side">
   <button class="close" id="closeM" data-t="close">Close ✕</button>
   <a class="brand" href="#about"><b>YAFIT MOR</b><small class="tag" data-th="tag">Every piece is<br><b class="ooo">One of One</b> · Handmade</small></a>
-  <nav class="menu" aria-label="Studio" data-ta="studio"><p class="grp" data-t="studio">Studio</p><a href="#about" data-t="aboutArtist">About the artist</a><a href="#projects" id="projLink" data-t="projects" hidden>Projects</a><a href="#terms" data-t="ordering">Ordering &amp; pickup</a><a href="#contact" data-t="contact">Contact</a><a href="#request"><span data-t="yourRequest">Your request</span> <span class="cc pill" aria-live="polite">0</span></a></nav>
+  <nav class="menu" aria-label="Studio" data-ta="studio"><p class="grp" data-t="studio">Studio</p><a href="#about" data-t="aboutArtist">About the artist</a><a href="#projects" id="projLink" data-t="projects" hidden>Projects</a><a href="#terms" data-t="ordering">Ordering &amp; pickup</a><a href="#contact" data-t="contact">Contact</a><a href="#request"><span class="bagslot side"></span><span data-t="yourRequest">Basket</span> <span class="cc pill" aria-live="polite">0</span></a></nav>
   <nav class="menu" aria-label="Collections" data-ta="collections" id="catMenu"><p class="grp">Collections</p></nav>
   <div class="side-foot"><button class="langbtn" type="button">עברית</button><a id="igSide" href="https://www.instagram.com/yafit.mor/" target="_blank" rel="noopener">Instagram · @yafit.mor</a><a id="waSide" href="#contact" data-t="wa">WhatsApp</a><a id="mailSide" href="#contact" data-t="email">Email</a></div>
 </aside>
@@ -373,17 +391,17 @@ const cn=c=>HE()?c.he:c.name;
 const UI={
   skip:["Skip to content","דילוג לתוכן"],
   tag:['Every piece is<br><b class="ooo">One of One</b> · Handmade','כל יצירה היא<br><b class="ooo">One of One</b> · עבודת יד'],
-  request:["Request","בקשה"], yourRequest:["Your request","הבקשה שלי"], menu:["Menu","תפריט"], close:["Close ✕","סגירה ✕"],
-  studio:["Studio","הסטודיו"], aboutArtist:["About the artist","אודות האמנית"], projects:["Projects","פרויקטים"],
+  request:["Basket","סל"], yourRequest:["Basket","סל"], menu:["Menu","תפריט"], close:["Close ✕","סגירה ✕"],
+  studio:["Studio","הסטודיו"], aboutArtist:["About the artist","אודות האמנית"], projects:["Gallery","גלריה"],
   ordering:["Ordering & pickup","רכישה ואיסוף"], contact:["Contact","יצירת קשר"], collections:["Collections","קולקציות"],
   wa:["WhatsApp","וואטסאפ"], email:["Email","מייל"], langBtn:["עברית","English"], langLabel:["האתר בעברית","Switch to English"],
   foot:["© YAFIT MOR · Handmade in Israel","© YAFIT MOR · עבודת יד, ישראל"], policy:["Terms & privacy (Hebrew)","תקנון ופרטיות"], access:["Accessibility statement (Hebrew)","הצהרת נגישות"],
-  back:["← Back to the studio","→ חזרה לסטודיו"], keep:["← Keep browsing","→ להמשך גלישה"], allProjects:["← All projects","→ כל הפרויקטים"],
+  back:["← Back to the studio","→ חזרה לסטודיו"], keep:["← Keep browsing","→ להמשך גלישה"], allProjects:["← Back to the gallery","→ חזרה לגלריה"],
   piece:["piece","יצירה"], pieces:["pieces","יצירות"], avail1:[" piece available"," יצירה זמינה"], availN:[" pieces available"," יצירות זמינות"], soon:["Coming soon","בקרוב"],
   allVideos:["All videos on Instagram →","כל הסרטונים באינסטגרם ←"], making:["Making-of video on Instagram →","סרטון ההכנה באינסטגרם ←"],
-  soldOut:["Sold out","נמכרה"], reserved:["Reserved","שמורה"], inReq:["✓ In your request · Remove","✓ בבקשה שלי · הסרה"], add:["Add to request","הוספה לבקשה"],
+  soldOut:["Sold out","נמכרה"], reserved:["Reserved","שמורה"], inReq:["✓ In your basket · Remove","✓ בסל · הסרה"], add:["Add to basket","הוספה לסל"],
   por:["Price on request","מחיר לפי בקשה"], no:["No. ","מס׳ "], zoom:["Enlarge image","הגדלת התמונה"], watch:["Watch the making-of video on Instagram","לצפייה בסרטון ההכנה באינסטגרם"],
-  waitNote:['Selected pieces wait in <a href="#request" style="border-bottom:1px solid var(--ink)">your request</a>. Nothing is charged on this site.','היצירות שבחרתם מחכות ב<a href="#request" style="border-bottom:1px solid var(--ink)">בקשה שלי</a>. אין חיוב כספי באתר.'],
+  waitNote:['Selected pieces wait in your <a href="#request" style="border-bottom:1px solid var(--ink)">basket</a>. Nothing is charged on this site.','היצירות שבחרתם מחכות ב<a href="#request" style="border-bottom:1px solid var(--ink)">סל</a>. אין חיוב כספי באתר.'],
   emptyCat:["New pieces in this collection are coming soon.","יצירות חדשות בקולקציה הזו יגיעו בקרוב."],
   estTotal:["Estimated total","סך הכול משוער"], estNote:["Final price is confirmed when we coordinate","המחיר הסופי נקבע בתיאום"], tbc:["To be confirmed","ייקבע בתיאום"], remove:["Remove","הסרה"],
   leave:["Leave your details and Yafit will get back to you.","השאירו פרטים ויפית תחזור אליכם."],
@@ -394,20 +412,20 @@ const UI={
   send:["Send request","שליחת הבקשה"], sending:["Sending…","שולח…"],
   errName:["Please fill in your name and phone.","נא למלא שם וטלפון."], errConsent:["Please confirm you have read the terms.","נא לאשר שקראת את התקנון."],
   errSend:["Something went wrong and the request was not sent. Please try again, or contact Yafit on WhatsApp or by email.","משהו השתבש והבקשה לא נשלחה. אפשר לנסות שוב, או לפנות ליפית בוואטסאפ או במייל."],
-  emptyReq:["Your request is empty. Browse the collections and tap “Add to request” on the pieces you love.","הבקשה ריקה. אפשר לעבור על הקולקציות וללחוץ “הוספה לבקשה” על היצירות שאהבתם."],
+  emptyReq:["Your basket is empty. Browse the collections and tap “Add to basket” on the pieces you love.","הסל ריק. אפשר לעבור על הקולקציות וללחוץ “הוספה לסל” על היצירות שאהבתם."],
   sent:["Request sent · הבקשה נשלחה","הבקשה נשלחה"], thanks:["Thank you","תודה"], thanksLead:["Your request has been sent to Yafit. She will get back to you in the coming days.","הבקשה שלך נשלחה ליפית, והיא תחזור אלייך בימים הקרובים."],
   msgWa:["Message Yafit on WhatsApp","לכתוב ליפית בוואטסאפ"], msgMail:["Email Yafit","לשלוח מייל ליפית"], backStudio:["Back to the studio","חזרה לסטודיו"],
   info:["Information","מידע"], soonContact:["Contact details coming soon","פרטי הקשר יעודכנו בקרוב"],
   getInTouch:["Get in touch","יצירת קשר"], contactLead:["Questions about a piece, a commission or pickup? Yafit answers on WhatsApp or by email.","שאלות על יצירה, הזמנה אישית או איסוף? יפית עונה בוואטסאפ או במייל."],
   loadErr:["The collection could not be loaded. Please refresh the page.","לא הצלחנו לטעון את הקולקציה. נסו לרענן את הדף."],
-  projLead:["Commissions, collaborations and special series beyond the collections.","הזמנות מיוחדות, שיתופי פעולה וסדרות מיוחדות מעבר לקולקציות."],
-  noProj:["New projects are coming soon.","פרויקטים חדשים יעלו בקרוב."], photos:["Photos","תמונות"], videos:["Videos","סרטונים"], play:["Play video","הפעלת הסרטון"],
-  openIg:["Open on Instagram","פתיחה באינסטגרם"], openYt:["Open on YouTube","פתיחה ביוטיוב"], view:["View project","לפרויקט"],
+  projLead:["Selected works, commissions and special pieces from the studio.","עבודות נבחרות, הזמנות מיוחדות ויצירות מיוחדות מהסטודיו."],
+  noProj:["The gallery is coming soon.","הגלריה תעלה בקרוב."], photos:["Photos","תמונות"], videos:["Videos","סרטונים"], play:["Play video","הפעלת הסרטון"],
+  openIg:["Open on Instagram","פתיחה באינסטגרם"], openYt:["Open on YouTube","פתיחה ביוטיוב"], view:["View","לצפייה"],
   heroAlt:["Hand-painted peacock plate by Yafit Mor","צלחת טווס בציור יד מאת יפית מור"], inStudio:[" in her studio"," בסטודיו"],
-  cookie:['This site uses essential cookies and anonymous, first-party visit statistics (no third parties). By continuing to browse you agree to this, as set out in the <a href="#policy">site terms</a> (Hebrew).','האתר עושה שימוש בעוגיות (Cookies) הכרחיות לתפעולו התקין, ובסטטיסטיקת כניסות אנונימית של האתר עצמו (ללא גורמי צד שלישי). המשך הגלישה באתר מהווה הסכמה לכך, כמפורט ב<a href="#policy">תקנון האתר</a>.'],
+  cookie:['This site uses essential cookies and anonymous, first-party usage statistics, such as pages and pieces viewed (no third parties). By continuing to browse you agree to this, as set out in the <a href="#policy">site terms</a> (Hebrew).','האתר עושה שימוש בעוגיות (Cookies) הכרחיות לתפעולו התקין, ובסטטיסטיקת שימוש אנונימית של האתר עצמו, כגון עמודים ויצירות שנצפו (ללא גורמי צד שלישי). המשך הגלישה באתר מהווה הסכמה לכך, כמפורט ב<a href="#policy">תקנון האתר</a>.'],
   ok:["Got it","הבנתי"], prevBar:["Preview: this is how the site will look after you publish. Visitors still see the published version.","תצוגה מקדימה: כך האתר ייראה אחרי הפרסום. המבקרים עדיין רואים את הגרסה המפורסמת."],
   prevBack:["Back to the admin","חזרה לניהול"], prevLogin:["To see a preview, first sign in to the admin on this device.","כדי לראות תצוגה מקדימה צריך להיכנס קודם לתוכנת הניהול במכשיר הזה."],
-  lbClose:["Close","סגירה"], prev:["Previous","הקודמת"], next:["Next","הבאה"]
+  pic:["Picture","תמונה"], lbClose:["Close","סגירה"], prev:["Previous","הקודמת"], next:["Next","הבאה"]
 };
 const t=k=>(UI[k]||[k,k])[HE()?1:0];
 
@@ -448,6 +466,7 @@ const paras=t=>String(t||"").split(/\n\s*\n/).filter(Boolean).map(x=>`<p>${esc(x
 const nm=it=>L(it,"name");
 const sizeTxt=z=>HE()?String(z).replace(/\bapprox\.?\s*/i,"כ־").replace(/\bdiameter\b/i,"קוטר").replace(/\bcm\b/gi,"ס״מ").replace(/\bheight\b/i,"גובה").replace(/\bwidth\b/i,"רוחב").replace(/\bW\s/,"רוחב ").replace(/\bD\s/,"עומק ").replace(/\bH\s/,"גובה "):z;
 const slugify=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[^\w֐-׿]+/g,"-").replace(/^-+|-+$/g,"")||"project";
+const BAG_ICON=`<svg class="bag" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8.2h13.6l-1.05 12.1a1 1 0 0 1-1 .9H7.25a1 1 0 0 1-1-.9z"/><path d="M8.8 10.6V7a3.2 3.2 0 0 1 6.4 0v3.6"/></svg>`;
 const ZOOM_ICON=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 
 /* ---------- interface frame (menu, footer) in the chosen language ---------- */
@@ -455,6 +474,7 @@ function paintChrome(){
   const root=document.documentElement;
   root.lang=LANG;root.dir=HE()?"rtl":"ltr";
   document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=t(e.dataset.t)});
+  document.querySelectorAll(".bagslot").forEach(e=>{if(!e.firstChild)e.innerHTML=BAG_ICON});
   document.querySelectorAll("[data-th]").forEach(e=>{e.innerHTML=t(e.dataset.th)});
   document.querySelectorAll("[data-ta]").forEach(e=>{e.setAttribute("aria-label",t(e.dataset.ta))});
   document.querySelectorAll(".langbtn").forEach(b=>{b.textContent=b.classList.contains("short")?(HE()?"EN":"עב"):t("langBtn");b.setAttribute("aria-label",t("langLabel"));b.lang=HE()?"en":"he"});
@@ -464,7 +484,7 @@ function paintChrome(){
   document.getElementById("projLink").hidden=!PROJECTS.length;
   document.title=HE()?"יפית מור · קרמיקה בציור יד":"Yafit Mor · Hand-painted ceramics";
 }
-function setLang(l){LANG=l;try{localStorage.setItem("ym-lang",l)}catch(e){}paintChrome();route(true)}
+function setLang(l){YMA.ev("lang");LANG=l;try{localStorage.setItem("ym-lang",l)}catch(e){}paintChrome();route(true)}
 document.querySelectorAll(".langbtn").forEach(b=>b.addEventListener("click",()=>setLang(HE()?"en":"he")));
 
 /* ---------- lightbox with magnifier ---------- */
@@ -484,8 +504,14 @@ lb.querySelector(".lbp").addEventListener("click",()=>lbStep(HE()?1:-1));
 lb.querySelector(".lbn").addEventListener("click",()=>lbStep(HE()?-1:1));
 document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")closeLB();if(e.key==="ArrowLeft")lbStep(HE()?1:-1);if(e.key==="ArrowRight")lbStep(HE()?-1:1)});
 /* any [data-zoom] button opens its group of pictures */
+const showPic=(box,i)=>{box.dataset.i=i;box.querySelectorAll(".dots button").forEach(d=>{const on=d.dataset.pic==String(i);d.classList.toggle("on",on);d.setAttribute("aria-pressed",on)})};
+view.addEventListener("click",e=>{const d=e.target.closest(".dots button");if(!d)return;e.preventDefault();e.stopPropagation();showPic(d.closest(".img"),d.dataset.pic)},true);
+let sx=0,sy=0;
+view.addEventListener("touchstart",e=>{const t0=e.touches[0];sx=t0.clientX;sy=t0.clientY},{passive:true});
+view.addEventListener("touchend",e=>{const box=e.target.closest(".piece .img");if(!box||!box.querySelector(".alt"))return;const t1=e.changedTouches[0],dx=t1.clientX-sx,dy=t1.clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){showPic(box,box.dataset.i==="1"?0:1);e.preventDefault()}},{passive:false});
 view.addEventListener("click",e=>{
   const b=e.target.closest("[data-zoom]");if(!b)return;
+  if(b.dataset.zoom2){e.preventDefault();const box=b.closest(".img");openLB([{src:b.dataset.zoom,alt:b.dataset.alt},{src:b.dataset.zoom2,alt:b.dataset.alt}],box&&box.dataset.i==="1"?1:0,b);return}
   e.preventDefault();
   const g=b.dataset.group;
   const all=[...view.querySelectorAll(g?`[data-zoom][data-group="${g}"]`:"[data-zoom]")];
@@ -524,7 +550,7 @@ function about(){
   </section>`:""}
   <div class="sec-h"><h2>${esc(t("collections"))}</h2></div>
   <div class="tiles">${CATEGORIES.map(c=>{const n=avail(c);const f=ITEMS.find(x=>x.cat===c.id&&x.image);const pic=f?`<img src="${esc(thumb(f.image))}" alt="${esc(cn(c))}" loading="lazy">`:svg(c.shape);return `<a class="tile" href="#${c.id}"><div class="img concrete">${pic}</div><b>${esc(cn(c))}</b><span>${n?n+(n===1?t("avail1"):t("availN")):t("soon")}</span></a>`}).join("")}</div>
-  ${PROJECTS.length?`<div class="sec-h"><h2>${esc(t("projects"))}</h2><a class="tl" href="#projects">${esc(HE()?"לכל הפרויקטים ←":"All projects →")}</a></div>${projCards(PROJECTS.slice(0,3))}`:""}`;
+  ${PROJECTS.length?`<div class="sec-h"><h2>${esc(t("projects"))}</h2><a class="tl" href="#projects">${esc(HE()?"לגלריה המלאה ←":"Full gallery →")}</a></div>${projCards(PROJECTS.slice(0,4),"home4")}`:""}`;
 }
 
 const keyOf=it=>String(it.serial||it.image||it.name);
@@ -565,11 +591,14 @@ function category(c){
     const k=esc(keyOf(it)),n=nm(it),d=L(it,"desc");
     const btn=it.sold?`<button class="addbtn" disabled>${t("soldOut")}</button>`:it.reserved?`<button class="addbtn" disabled>${t("reserved")}</button>`:inCart(it)?`<button class="addbtn in" data-k="${k}" aria-pressed="true">${t("inReq")}</button>`:`<button class="addbtn" data-k="${k}" aria-pressed="false">${t("add")}</button>`;
     const vid=safeUrl(it.video)?`<a href="${esc(safeUrl(it.video))}" target="_blank" rel="noopener">${esc(t("making"))}</a>`:"";
-    const pic=it.image?`<img src="${esc(thumb(it.image))}" alt="${esc(n)}" loading="lazy">`:svg(c.shape);
-    const img=safeUrl(it.video)?`<a class="iglink" href="${esc(safeUrl(it.video))}" target="_blank" rel="noopener" aria-label="${esc(t("watch"))}: ${esc(n)}">${pic}<span class="igcue" aria-hidden="true">▶ Instagram</span></a>`:pic;
-    const zoom=it.image?`<button class="zoom" type="button" data-zoom="${esc(src(it.image))}" data-alt="${esc(n)}" aria-label="${esc(t("zoom"))}: ${esc(n)}">${ZOOM_ICON}</button>`:"";
+    const pic=it.image?`<img class="main" src="${esc(thumb(it.image))}" alt="${esc(n)}" loading="lazy">`:svg(c.shape);
+    const img=safeUrl(it.video)?`<a class="iglink" href="${esc(safeUrl(it.video))}" target="_blank" rel="noopener" aria-label="${esc(t("watch"))}: ${esc(n)}">${pic}<span class="igcue" aria-hidden="true">▶<span class="igt"> Instagram</span></span></a>`:pic;
+    /* the second picture is not a link to Instagram */
+    const two=it.image&&it.image2;
+    const alt=two?`<img class="alt" src="${esc(thumb(it.image2))}" alt="${esc(n)} 2" loading="lazy"><span class="dots" role="group" aria-label="${esc(n)}"><button type="button" class="on" data-pic="0" aria-label="${esc(t("pic"))} 1" aria-pressed="true"></button><button type="button" data-pic="1" aria-label="${esc(t("pic"))} 2" aria-pressed="false"></button></span>`:"";
+    const zoom=it.image?`<button class="zoom" type="button" data-zoom="${esc(src(it.image))}"${two?` data-zoom2="${esc(src(it.image2))}"`:""} data-alt="${esc(n)}" aria-label="${esc(t("zoom"))}: ${esc(n)}">${ZOOM_ICON}</button>`:"";
     const flag=it.sold?'<span class="ribbon" aria-hidden="true"><span>SOLD</span></span>':it.reserved?`<span class="flag res">${t("reserved")}</span>`:'';
-    return `<article class="piece${it.sold?" sold":""}"><div class="img concrete">${img}${flag}${zoom}</div>
+    return `<article class="piece${it.sold?" sold":""}" data-s="${esc(it.serial||"")}"><div class="img concrete" data-i="0">${img}${alt}${flag}${zoom}</div>
       <div class="meta"><h3>${esc(n)}${it.sold?`<span class="vh"> · ${t("soldOut")}</span>`:""}</h3><span class="price">${pr?"₪"+esc(it.price):`<span class="tbd">${t("por")}</span>`}</span></div>
       ${it.serial?`<p class="sn">${t("no")}${esc(it.serial)}</p>`:""}${d?`<p class="desc">${esc(d)}</p>`:""}${it.size?`<p class="size">${esc(sizeTxt(it.size))}</p>`:""}<div class="links">${vid}</div>${btn}</article>`}).join("")}</div>
   <p class="note" style="margin-top:36px">${t("waitNote")}</p>`
@@ -633,7 +662,7 @@ function request(){
       const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});
       if(!r.ok)throw r.status;
       try{sessionStorage.setItem("ym-thanks",JSON.stringify({name:String(d.get("name")).split(" ")[0],n:list.length}))}catch(e){}
-      CART=[];saveCart();location.hash="thank-you";
+      CART=[];saveCart();YMA.sent(list.length);location.hash="thank-you";
     }catch(x){btn.disabled=false;btn.textContent=t("send");err.textContent=t("errSend")}
   });
 }
@@ -671,8 +700,8 @@ function contact(){
 /* ---------- projects ---------- */
 const pImgs=p=>(p.images||[]).map(x=>typeof x==="string"?x:x&&x.image).filter(Boolean);
 const pCover=p=>p.cover||pImgs(p)[0]||"";
-function projCards(list){
-  return `<div class="projs">${list.map(p=>{const c=pCover(p);const s=L(p,"summary");return `<a class="proj" href="#project/${esc(p.slug)}"><div class="img concrete">${c?`<img src="${esc(thumb(c))}" alt="${esc(L(p,"title"))}" loading="lazy">`:svg("plate")}</div><b>${esc(L(p,"title"))}</b>${s?`<span>${esc(s)}</span>`:""}</a>`}).join("")}</div>`;
+function projCards(list,cls){
+  return `<div class="projs${cls?" "+cls:""}">${list.map(p=>{const c=pCover(p);const s=L(p,"summary");return `<a class="proj" href="#project/${esc(p.slug)}"><div class="img concrete">${c?`<img src="${esc(thumb(c))}" alt="${esc(L(p,"title"))}" loading="lazy">`:svg("plate")}</div><b>${esc(L(p,"title"))}</b>${s?`<span>${esc(s)}</span>`:""}</a>`}).join("")}</div>`;
 }
 function projects(){
   view.innerHTML=`<a class="back" href="#about">${esc(t("back"))}</a>
@@ -705,6 +734,64 @@ function project(slug){
   }));
 }
 
+
+/* ---------- private visit statistics (no Google, no third parties) ----------
+   One small, anonymous summary per visit is sent to the site itself when the visitor leaves or switches app:
+   which collections and pieces were seen, and which buttons were used. No names, no IP address.
+   Visits by the studio itself (signed in to the admin) and previews are not counted. */
+const YMA=(()=>{
+  let admin=false;try{admin=!!JSON.parse(localStorage.getItem("decap-cms-user")||"{}").token}catch(e){}
+  if(admin){try{document.cookie="ym_admin=1; path=/; max-age=31536000; SameSite=Lax; Secure"}catch(e){}}
+  const off=admin||PREVIEW||navigator.webdriver;
+  let sid="";try{sid=sessionStorage.getItem("ym-sid")||"";if(!sid){sid=Math.random().toString(36).slice(2,12);sessionStorage.setItem("ym-sid",sid)}}catch(e){sid=Math.random().toString(36).slice(2,12)}
+  const t0=Date.now();let pages=0,dirty=false,sentPages=0,sentSecs=0;
+  const S={ev:{},cats:{},seen:{},zoom:{},ig:{},add:{},proj:{}};
+  const bump=(o,k)=>{if(!k)return;o[k]=(o[k]||0)+1;dirty=true};
+  const q=new URLSearchParams(location.search);
+  let ref="";try{ref=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
+  const base={sid,lang:LANG,dev:matchMedia("(max-width:760px)").matches?"m":(matchMedia("(max-width:1100px)").matches?"t":"d"),ref:ref===location.hostname?"":ref,src:q.get("utm_source")||"",camp:q.get("utm_campaign")||"",med:q.get("utm_medium")||""};
+  function flush(){
+    if(off)return;
+    const secs=Math.round((Date.now()-t0)/1000);
+    if(!dirty&&pages===sentPages)return;
+    const body=JSON.stringify({...base,lang:LANG,pages:pages-sentPages,secs:Math.max(0,secs-sentSecs),...S});
+    sentPages=pages;sentSecs=secs;
+    for(const k in S)S[k]={};dirty=false;
+    try{navigator.sendBeacon("/api/e",new Blob([body],{type:"text/plain"}))}catch(e){}
+  }
+  addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
+  addEventListener("pagehide",flush);
+  /* a piece counts as seen when at least half of it is on screen for a second */
+  const timers=new WeakMap();
+  const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{
+    const el=e.target;
+    if(e.isIntersecting){timers.set(el,setTimeout(()=>{bump(S.seen,el.dataset.s);io.unobserve(el)},1000))}
+    else clearTimeout(timers.get(el));
+  }),{threshold:.5}):null;
+  /* buttons and links */
+  document.addEventListener("click",e=>{
+    const a=e.target.closest("a,button");if(!a)return;
+    const piece=a.closest(".piece"),s=piece&&piece.dataset.s;
+    const h=a.getAttribute("href")||"";
+    if(/^https:\/\/wa\.me\//.test(h))bump(S.ev,"wa");
+    else if(/^mailto:/.test(h))bump(S.ev,"mail");
+    else if(a.classList.contains("zoom"))bump(S.zoom,s||"x");
+    else if(a.classList.contains("iglink")||(/instagram\.com/.test(h)&&s))bump(S.ig,s||"x");
+    else if(/instagram\.com/.test(h))bump(S.ev,"igprofile");
+    else if(a.classList.contains("addbtn")&&a.dataset.k&&!a.classList.contains("in"))bump(S.add,s||"x");
+    else if(a.classList.contains("vplay"))bump(S.ev,"video");
+  },true);
+  return{
+    page(id){if(off)return;pages++;dirty=true;
+      if(CATEGORIES.some(c=>c.id===id))bump(S.cats,id);
+      else if(id.startsWith("project/"))bump(S.proj,id.slice(8,48));
+      else bump(S.ev,"p_"+(id||"about").replace(/[^a-z-]/g,"").slice(0,20));
+      if(io)setTimeout(()=>view.querySelectorAll(".piece[data-s]").forEach(el=>io.observe(el)),50)},
+    ev(k){bump(S.ev,k)},
+    sent(n){bump(S.ev,"sent");S.ev.sentpieces=(S.ev.sentpieces||0)+n;flush()}
+  };
+})();
+
 /* ---------- menu + routing ---------- */
 const side=document.getElementById("side"),openM=document.getElementById("openM");
 const setMenu=o=>{side.classList.toggle("open",o);openM.setAttribute("aria-expanded",o)};
@@ -714,13 +801,14 @@ document.getElementById("closeM").addEventListener("click",()=>setMenu(false));
 function route(keepScroll){
   const id=decodeURIComponent(location.hash.slice(1))||"about";
   const c=CATEGORIES.find(x=>x.id===id);
-  const pages={terms,contact,request,"thank-you":thanks,policy,accessibility:access,projects};
+  const pages={terms,contact,request,"thank-you":thanks,policy,accessibility:access,projects,gallery:projects};
   let on="about";
   if(c){category(c);on=id}
   else if(id.startsWith("project/")){project(id.slice(8));on="projects"}
-  else if(pages[id]){pages[id]();on=id}
+  else if(pages[id]){pages[id]();on=id==="gallery"?"projects":id}
   else about();
   for(const a of side.querySelectorAll(".menu a"))a.classList.toggle("on",a.getAttribute("href")==="#"+on);
+  if(keepScroll!==true)YMA.page(id);
   setMenu(false);
   if(keepScroll!==true){scrollTo(0,0);if(location.hash)view.focus({preventScroll:true})}
 }
@@ -805,8 +893,8 @@ boot();
 
 
 /* cookie notice: first visit only. Visits are counted anonymously by the site itself (no third-party analytics or tracking). */
-(function(){const b=document.getElementById("cookieBar");if(!b)return;let seen=false;try{seen=localStorage.getItem("ym-cookies2")==="ok"}catch(e){}
-if(!seen)b.hidden=false;document.getElementById("cookieOk").addEventListener("click",()=>{try{localStorage.setItem("ym-cookies2","ok")}catch(e){}b.hidden=true})})();
+(function(){const b=document.getElementById("cookieBar");if(!b)return;let seen=false;try{seen=localStorage.getItem("ym-cookies3")==="ok"}catch(e){}
+if(!seen)b.hidden=false;document.getElementById("cookieOk").addEventListener("click",()=>{try{localStorage.setItem("ym-cookies3","ok")}catch(e){}b.hidden=true})})();
 </script>
 </body>
 </html>
