@@ -85,6 +85,12 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
+      - name: image2
+        label: "תמונה נוספת"
+        widget: image
+        required: false
+        choose_url: false
+        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -196,6 +202,12 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
+      - name: image2
+        label: "תמונה נוספת"
+        widget: image
+        required: false
+        choose_url: false
+        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -307,6 +319,12 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
+      - name: image2
+        label: "תמונה נוספת"
+        widget: image
+        required: false
+        choose_url: false
+        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -418,6 +436,12 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
+      - name: image2
+        label: "תמונה נוספת"
+        widget: image
+        required: false
+        choose_url: false
+        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -529,6 +553,12 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
+      - name: image2
+        label: "תמונה נוספת"
+        widget: image
+        required: false
+        choose_url: false
+        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -640,6 +670,12 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
+      - name: image2
+        label: "תמונה נוספת"
+        widget: image
+        required: false
+        choose_url: false
+        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -751,6 +787,12 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
+      - name: image2
+        label: "תמונה נוספת"
+        widget: image
+        required: false
+        choose_url: false
+        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -862,6 +904,12 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
+      - name: image2
+        label: "תמונה נוספת"
+        widget: image
+        required: false
+        choose_url: false
+        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -973,6 +1021,12 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
+      - name: image2
+        label: "תמונה נוספת"
+        widget: image
+        required: false
+        choose_url: false
+        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -1078,6 +1132,12 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
+      - name: image2
+        label: "תמונה נוספת"
+        widget: image
+        required: false
+        choose_url: false
+        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -1139,28 +1199,28 @@ collections:
 
 
   - name: projects
-    label: "פרויקטים"
-    description: "עמוד הפרויקטים באתר (בתפריט מתחת ל'אודות'). לכל פרויקט: שם, טקסט, תמונות וקישורים לסרטונים מאינסטגרם או מיוטיוב. העמוד מופיע באתר ברגע שיש פרויקט אחד לפחות שלא מוסתר."
+    label: "גלריה"
+    description: "עמוד הגלריה באתר (בתפריט מתחת ל'אודות'). לכל עבודה בגלריה: שם, תמונה, טקסט, ואם רוצים עוד תמונות וקישורים לסרטונים מאינסטגרם או מיוטיוב. העמוד מופיע באתר ברגע שיש לפחות עבודה אחת שלא מוסתרת."
     editor:
       preview: false
     files:
       - name: projects
-        label: "כל הפרויקטים"
+        label: "כל העבודות בגלריה"
         file: "content/projects.json"
         fields:
           - name: projects
-            label: "פרויקטים"
-            label_singular: "פרויקט"
+            label: "עבודות בגלריה"
+            label_singular: "עבודה"
             widget: list
             required: false
             collapsed: true
             summary: "{{fields.title}}"
             add_to_top: true
             fields:
-              - { name: title, label: "שם הפרויקט (באנגלית)", widget: string }
-              - { name: title_he, label: "שם הפרויקט (בעברית)", widget: string, required: false }
+              - { name: title, label: "שם העבודה (באנגלית)", widget: string }
+              - { name: title_he, label: "שם העבודה (בעברית)", widget: string, required: false }
               - { name: cover, label: "תמונה ראשית", widget: image, required: false, choose_url: false, hint: "אם ריק, תוצג התמונה הראשונה מהגלריה." }
-              - { name: summary, label: "משפט קצר (באנגלית)", widget: string, required: false, hint: "מופיע מתחת לשם בכרטיס הפרויקט." }
+              - { name: summary, label: "משפט קצר (באנגלית)", widget: string, required: false, hint: "מופיע מתחת לשם בגלריה." }
               - { name: summary_he, label: "משפט קצר (בעברית)", widget: string, required: false }
               - { name: text, label: "טקסט (באנגלית)", widget: text, required: false, hint: "שורה ריקה בין פסקאות." }
               - { name: text_he, label: "טקסט (בעברית)", widget: text, required: false }
@@ -1179,7 +1239,7 @@ collections:
                 summary: "{{fields.url}}"
                 field: { name: url, label: "קישור לסרטון", widget: string, hint: "קישור מאינסטגרם (https://www.instagram.com/reel/...) או מיוטיוב (https://youtu.be/...)", pattern: ['^https://(www\.)?(instagram\.com|youtube\.com|youtu\.be|m\.youtube\.com)/.+', "צריך קישור מאינסטגרם או מיוטיוב"] }
               - { name: hidden, label: "להסתיר מהאתר", widget: boolean, default: false, required: false }
-              - { name: order, label: "מיקום קבוע (לא חובה)", widget: number, value_type: int, required: false, hint: "1 = ראשון. ריק = לפי הסדר ברשימה." }
+              - { name: order, label: "מיקום קבוע (לא חובה)", widget: number, value_type: int, required: false, hint: "1 = ראשונה בגלריה. ריק = לפי הסדר ברשימה (העליונה ראשונה)." }
 
   - name: site
     label: "הגדרות האתר"

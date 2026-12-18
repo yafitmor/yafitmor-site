@@ -40,7 +40,19 @@ td.n{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar{height:6px;background:var(--acc2);border-radius:3px;margin-top:3px}
 .tag{font-size:11px;padding:1px 7px;border-radius:10px;background:#f6ecd9;color:var(--warn);margin-right:6px;white-space:nowrap}
 .msg{background:#fff;border:1px solid var(--line);padding:20px;border-radius:8px}
-@media(max-width:760px){.chart em{display:none}.xl span{overflow:visible}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.kpi b{font-size:24px}}
+.pt img{width:38px;height:48px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-left:8px;background:#e9e5de}
+td.c{text-align:center;font-variant-numeric:tabular-nums}
+th.c{text-align:center}
+.gen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
+.gen label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--soft)}
+.gen select,.gen input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.link{display:flex;gap:8px;align-items:center;margin-top:10px}
+.link input{flex:1;font:13px/1.4 ui-monospace,Menlo,monospace;padding:9px 10px;border:1px solid var(--line);border-radius:6px;direction:ltr;background:#fbfaf7}
+.link button{font:inherit;padding:9px 14px;border:0;border-radius:6px;background:var(--ink);color:#fff;cursor:pointer;white-space:nowrap}
+.more{font:inherit;background:none;border:0;color:var(--acc);cursor:pointer;padding:8px 0;text-decoration:underline}
+h3.sec{font-size:18px;margin:26px 0 10px}
+@media(max-width:760px){.gen{grid-template-columns:1fr}td.hide-s,th.hide-s{display:none}
+.chart em{display:none}.xl span{overflow:visible}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.kpi b{font-size:24px}}
 </style>
 </head>
 <body>
@@ -84,7 +96,8 @@ document.querySelectorAll("#ctl button").forEach(b=>b.onclick=()=>setRange(b.dat
 fromI.onchange=toI.onchange=()=>{document.querySelectorAll("#ctl button").forEach(b=>b.classList.remove("on"));load()};
 byS.onchange=()=>draw();
 
-let ROWS=[];
+let ROWS=[],SESS=[],NAMES={},SHOWALL=false;
+const NAMESREADY=fetch("/content/items.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{(j.items||[]).forEach(x=>{if(x.serial)NAMES[x.serial]={n:x.name_he||x.name,i:x.image,c:x.category}})}).catch(()=>{});
 async function load(){
   if(!YM.token()){out.innerHTML=`<div class="msg"><b>צריך להתחבר קודם.</b> נכנסים ל<a href="/admin/">עמוד הניהול</a>, מתחברים, וחוזרים לכאן.</div>`;return}
   if(!fromI.value||!toI.value||fromI.value>toI.value){out.innerHTML=`<div class="msg">בחרי טווח תאריכים תקין.</div>`;return}
@@ -93,7 +106,7 @@ async function load(){
     const r=await fetch(`/api/stats?from=${fromI.value}&to=${toI.value}`,{headers:{Authorization:"token "+YM.token()},cache:"no-store"});
     if(r.status===401){out.innerHTML=`<div class="msg">אין הרשאה. <a href="/admin/">להתחבר מחדש</a> ולחזור לכאן.</div>`;return}
     if(!r.ok)throw r.status;
-    ROWS=(await r.json()).rows||[];
+    const J=await r.json();ROWS=J.rows||[];SESS=J.sess||[];await NAMESREADY;
     draw();
   }catch(e){out.innerHTML=`<div class="msg">לא הצלחתי לטעון את הנתונים. נסי לרענן בעוד רגע.</div>`}
 }
@@ -102,6 +115,85 @@ function count(list,keyFn){const m=new Map();list.forEach(x=>{const k=keyFn(x);m
 function table(rows,total,nameFn,extra){
   if(!rows.length)return `<p class="h">אין נתונים בטווח הזה.</p>`;
   return `<table><tbody>${rows.map(([k,n])=>`<tr><td>${nameFn(k)}${extra?extra(k):""}<div class="bar" style="width:${Math.max(2,n/rows[0][1]*100)}%"></div></td><td class="n">${n} · ${Math.round(n/total*100)}%</td></tr>`).join("")}</tbody></table>`;
+}
+
+const CATHE={"main-plates":"צלחות מנה עיקרית","deep-plates":"צלחות עמוקות","dessert-plates":"צלחות קינוח","3d-plates":"צלחות תלת ממד","oval-plates":"צלחות הגשה אובליות","trays":"מגשים","tabletop-accessories":"אביזרי שולחן","planter-bags":"תיקים מקרמיקה"};
+const DEV={m:"טלפון",t:"טאבלט",d:"מחשב"};
+const fmtSecs=n=>n<60?`${Math.round(n)} שניות`:`${Math.floor(n/60)}:${String(Math.round(n%60)).padStart(2,"0")} דקות`;
+function visits(){ /* the summaries of one visit can arrive in parts: join them */
+  const m=new Map();
+  SESS.forEach(x=>{const k=x.sid||Math.random();const v=m.get(k)||{sid:k,lang:x.lang,dev:x.dev,cc:x.cc,city:x.city,src:x.src,camp:x.camp,ref:x.ref,pages:0,secs:0,ev:{},cats:{},seen:{},zoom:{},ig:{},add:{},proj:{}};
+    v.pages+=x.pages||0;v.secs+=x.secs||0;v.lang=x.lang||v.lang;v.camp=v.camp||x.camp;v.src=v.src||x.src;
+    ["ev","cats","seen","zoom","ig","add","proj"].forEach(f=>Object.entries(x[f]||{}).forEach(([a,b])=>v[f][a]=(v[f][a]||0)+b));
+    m.set(k,v)});
+  return [...m.values()];
+}
+function more(){
+  const V=visits();
+  if(!V.length)return `<div class="card"><h2>פעולות ויצירות</h2><p class="h">עוד אין נתונים בטווח הזה. הם מתחילים להיאסף מהיום שהעדכון עלה, ומופיעים כאן כמה דקות אחרי שהמבקר עוזב את האתר.</p></div>${gen()}`;
+  const sum=f=>{const o={};V.forEach(v=>Object.entries(v[f]).forEach(([k,n])=>{o[k]=o[k]||{n:0,v:0};o[k].n+=n;o[k].v++}));return o};
+  const E=sum("ev"),C=sum("cats"),SEEN=sum("seen"),Z=sum("zoom"),IG=sum("ig"),A=sum("add");
+  const has=(f,k)=>V.filter(v=>k?v[f][k]:Object.keys(v[f]).length).length;
+  const avg=V.reduce((a,v)=>a+v.secs,0)/V.length,pp=V.reduce((a,v)=>a+v.pages,0)/V.length;
+  const adds=has("add"),sent=V.filter(v=>v.ev.sent).length;
+  const pieces=[...new Set([...Object.keys(SEEN),...Object.keys(Z),...Object.keys(IG),...Object.keys(A)])].filter(k=>k!=="x")
+    .map(k=>({k,seen:(SEEN[k]||{}).v||0,zoom:(Z[k]||{}).n||0,ig:(IG[k]||{}).n||0,add:(A[k]||{}).n||0}))
+    .map(p=>({...p,score:p.seen+p.zoom*3+p.ig*3+p.add*8})).sort((a,b)=>b.score-a.score);
+  const shown=SHOWALL?pieces:pieces.slice(0,15);
+  const pic=k=>{const x=NAMES[k];return x&&x.i?`<img src="/images/w600/${esc(String(x.i).split("/").pop())}" alt="" loading="lazy">`:""};
+  const act=[["wa","לחצו על וואטסאפ"],["mail","לחצו על מייל"],["igprofile","עברו לפרופיל באינסטגרם"],["video","הפעילו סרטון פרויקט"],["lang","החליפו שפה"]];
+  const igTot=Object.values(IG).reduce((a,x)=>a+x.n,0),zTot=Object.values(Z).reduce((a,x)=>a+x.n,0),aTot=Object.values(A).reduce((a,x)=>a+x.n,0);
+  const camps=[...new Set(ROWS.map(r=>r[6]).filter(Boolean).concat(V.map(v=>v.camp).filter(Boolean)))];
+  return `
+  <h3 class="sec">איך גולשים באתר</h3>
+  <div class="kpis">
+    <div class="kpi"><b>${fmtSecs(avg)}</b><span>זמן ממוצע בביקור</span></div>
+    <div class="kpi"><b>${pp.toFixed(1)}</b><span>עמודים בממוצע לביקור</span></div>
+    <div class="kpi"><b>${adds}</b><span>ביקורים שבהם הוסיפו יצירה לבקשה</span></div>
+    <div class="kpi"><b>${sent}</b><span>בקשות שנשלחו${E.sentpieces?` (${E.sentpieces.n} יצירות)`:""}</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>קולקציות שנצפו</h2><p class="h">בכמה ביקורים נכנסו לכל קולקציה.</p>${table(Object.entries(C).map(([k,x])=>[k,x.v]).sort((a,b)=>b[1]-a[1]),V.length,k=>esc(CATHE[k]||k))}</div>
+    <div class="card"><h2>פעולות</h2><p class="h">כמה פעמים לחצו, ובכמה ביקורים.</p><table><tbody>
+      ${act.map(([k,l])=>`<tr><td>${l}</td><td class="n">${(E[k]||{}).n||0} פעמים · ${(E[k]||{}).v||0} ביקורים</td></tr>`).join("")}
+      <tr><td>עברו לסרטון ההכנה של יצירה באינסטגרם</td><td class="n">${igTot} פעמים · ${has("ig")} ביקורים</td></tr>
+      <tr><td>הגדילו תמונה בזכוכית המגדלת</td><td class="n">${zTot} פעמים · ${has("zoom")} ביקורים</td></tr>
+      <tr><td>הוסיפו יצירה לבקשה</td><td class="n">${aTot} פעמים · ${has("add")} ביקורים</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="card"><h2>היצירות שמעניינות הכי הרבה</h2><p class="h">"נצפתה" = בכמה ביקורים היצירה הייתה על המסך לפחות שנייה. הדירוג נותן משקל גבוה יותר להגדלה, לסרטון ולהוספה לבקשה.</p>
+    ${pieces.length?`<table><thead><tr><th>יצירה</th><th class="c">נצפתה</th><th class="c">הגדלה</th><th class="c hide-s">סרטון</th><th class="c">לבקשה</th></tr></thead><tbody>
+    ${shown.map(p=>`<tr><td class="pt">${pic(p.k)}${esc((NAMES[p.k]||{}).n||"")} <small style="color:var(--soft)">${esc(p.k)}</small></td><td class="c">${p.seen}</td><td class="c">${p.zoom}</td><td class="c hide-s">${p.ig}</td><td class="c">${p.add}</td></tr>`).join("")}</tbody></table>
+    ${pieces.length>15?`<button class="more" id="showall">${SHOWALL?"להציג פחות":"להציג את כל "+pieces.length+" היצירות"}</button>`:""}`:`<p class="h">עוד אין נתונים.</p>`}
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>מכשיר</h2>${table(Object.entries(V.reduce((o,v)=>(o[v.dev]=(o[v.dev]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]),V.length,k=>esc(DEV[k]||k))}
+      <h2 style="margin-top:18px">שפה</h2>${table(Object.entries(V.reduce((o,v)=>(o[v.lang]=(o[v.lang]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]),V.length,k=>k==="he"?"עברית":"אנגלית")}</div>
+    <div class="card"><h2>עיר</h2><p class="h">לפי המיקום המשוער של חיבור האינטרנט.</p>${table(Object.entries(V.reduce((o,v)=>{const c=v.city||"לא ידוע";o[c]=(o[c]||0)+1;return o},{})).sort((a,b)=>b[1]-a[1]).slice(0,15),V.length,esc)}</div>
+  </div>
+  ${camps.length?`<div class="card"><h2>קמפיינים</h2><p class="h">ביקורים שהגיעו מקישורי קמפיין, ומה עשו בהם.</p><table><thead><tr><th>קמפיין</th><th class="c">כניסות</th><th class="c">הוסיפו לבקשה</th><th class="c">שלחו בקשה</th><th class="c hide-s">וואטסאפ</th></tr></thead><tbody>
+    ${camps.map(c=>{const vs=V.filter(v=>v.camp===c);return `<tr><td>${esc(c)}</td><td class="c">${ROWS.filter(r=>r[6]===c).length}</td><td class="c">${vs.filter(v=>Object.keys(v.add).length).length}</td><td class="c">${vs.filter(v=>v.ev.sent).length}</td><td class="c hide-s">${vs.filter(v=>v.ev.wa).length}</td></tr>`}).join("")}</tbody></table></div>`:""}
+  ${gen()}`;
+}
+/* campaign links: one link per post, story or ad, so each one can be counted */
+const SRCS=[["instagram","אינסטגרם"],["facebook","פייסבוק"],["whatsapp","וואטסאפ"],["tiktok","טיקטוק"],["google","גוגל"],["newsletter","דיוור / מייל"],["print","כרטיס ביקור / QR"],["other","אחר"]];
+const MEDS=[["story","סטורי"],["post","פוסט"],["reel","ריל"],["bio","קישור בביו"],["ad","מודעה ממומנת"],["message","הודעה"]];
+let G={src:"instagram",med:"story",camp:"",to:""};
+function genUrl(){const u=new URL("https://yafitmor.com/");u.searchParams.set("utm_source",G.src);u.searchParams.set("utm_medium",G.med);const c=(G.camp||"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");if(c)u.searchParams.set("utm_campaign",c);return u.toString()+(G.to?"#"+G.to:"")}
+function gen(){return `<div class="card" id="gencard"><h2>יצירת קישור לקמפיין</h2><p class="h">לכל פוסט, סטורי או מודעה יוצרים קישור משלו, ואז רואים כאן בדיוק כמה נכנסו ממנו ומה עשו. את שם הקמפיין כותבים באנגלית, למשל: passover-sale.</p>
+  <div class="gen">
+    <label>איפה הקישור יפורסם<select id="gsrc">${SRCS.map(o=>`<option value="${o[0]}"${G.src===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></label>
+    <label>סוג<select id="gmed">${MEDS.map(o=>`<option value="${o[0]}"${G.med===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></label>
+    <label>לאן הקישור מוביל<select id="gto"><option value="">דף הבית</option>${Object.entries(CATHE).map(([k,l])=>`<option value="${k}"${G.to===k?" selected":""}>${l}</option>`).join("")}</select></label>
+  </div>
+  <div class="gen" style="grid-template-columns:1fr"><label>שם הקמפיין (באנגלית)<input id="gcamp" value="${esc(G.camp)}" placeholder="למשל: new-collection-dec" dir="ltr"></label></div>
+  <div class="link"><input id="glink" readonly value="${esc(genUrl())}"><button id="gcopy">העתקה</button></div></div>`}
+function wireGen(){
+  const up=()=>{document.getElementById("glink").value=genUrl()};
+  [["gsrc","src"],["gmed","med"],["gto","to"]].forEach(([id,k])=>{const e=document.getElementById(id);if(e)e.onchange=()=>{G[k]=e.value;up()}});
+  const c=document.getElementById("gcamp");if(c)c.oninput=()=>{G.camp=c.value;up()};
+  const b=document.getElementById("gcopy");if(b)b.onclick=async()=>{const i=document.getElementById("glink");try{await navigator.clipboard.writeText(i.value)}catch(e){i.select();document.execCommand("copy")}b.textContent="הועתק ✓";setTimeout(()=>b.textContent="העתקה",1500)};
+  const sa=document.getElementById("showall");if(sa)sa.onclick=()=>{SHOWALL=!SHOWALL;draw()};
 }
 function draw(){
   const all=ROWS,il=all.filter(r=>!r[5]),abroad=all.filter(r=>r[5]);
@@ -138,7 +230,9 @@ function draw(){
       <div class="chart" style="height:130px">${hours.map(n=>`<div class="col" title="${n}">${n?`<em>${n}</em>`:""}<i style="height:${n/hmax*100}%"></i></div>`).join("")}</div>
       <div class="xl">${hours.map((_,h)=>`<span>${h%(narrow?6:3)===0?h:""}</span>`).join("")}</div></div>
   </div>
+  ${more()}
   <p class="sub">הספירה התחילה ביום שהעדכון הזה עלה לאתר. כניסות מתוך עמוד הניהול ומתצוגה מקדימה לא נספרות. ${il.length} מהכניסות היו מישראל.</p>`;
+  wireGen();
 }
 YM.mountTopBar({shift:"pad",links:[
   {href:"/admin/",text:"← ניהול היצירות"},

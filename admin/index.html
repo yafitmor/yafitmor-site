@@ -23,22 +23,48 @@
   </style>
   <script>
     /* Pictures from an iPhone often share one name (FullSizeRender.jpeg, image.jpg). Uploading one would replace
-       the picture of another piece that has the same name. So every uploaded file gets its own name first. */
+       the picture of another piece that has the same name. So every uploaded file gets its own name first,
+       and is made lighter so the upload does not fail. */
     window.addEventListener("change", e => {
       const inp = e.target;
       if (!inp || inp.type !== "file" || !inp.files || !inp.files.length) return;
+      if (inp.dataset.ymReady === "1") { inp.dataset.ymReady = ""; return; }   // our own second event: let Decap have it
+      // hold the event, prepare the files, then hand them to Decap
+      e.stopImmediatePropagation(); e.preventDefault();
+      const files = [...inp.files];
       const d = new Date(), p = n => String(n).padStart(2, "0");
       const stamp = `${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
-      const dt = new DataTransfer();
-      [...inp.files].forEach((f, i) => {
-        const m = f.name.match(/^(.*?)(\.[^.]+)?$/);
-        let base = (m[1] || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-        if (/^\d{6}-\d{6}/.test(base.split("-").slice(-2).join("-"))) base = base.replace(/-\d{6}-\d{6}(-\d+)?$/, "");
+      const nameFor = (f, i, ext) => {
+        let base = (f.name.replace(/\.[^.]+$/, "") || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        base = base.replace(/-\d{6}-\d{6}(-\d+)?$/, "");
         if (!base || /^(fullsizerender|image|photo|picture|untitled|\d+)$/.test(base)) base = "photo";
-        let ext = (m[2] || ".jpg").toLowerCase(); if (ext === ".jpeg") ext = ".jpg";
-        dt.items.add(new File([f], `${base}-${stamp}${inp.files.length > 1 ? "-" + (i + 1) : ""}${ext}`, { type: f.type, lastModified: f.lastModified }));
+        return `${base}-${stamp}${files.length > 1 ? "-" + (i + 1) : ""}${ext}`;
+      };
+      /* Photos from a phone are often 3–7 MB, which can make the upload fail on a slow connection.
+         Pictures are made lighter first: turned upright, at most 2000 px, saved as JPEG. */
+      const shrink = async (f, i) => {
+        const keepExt = (f.name.match(/\.[^.]+$/) || [".jpg"])[0].toLowerCase().replace(".jpeg", ".jpg");
+        try {
+          if (!/^image\/(jpeg|png|heic|heif|webp)$/i.test(f.type || "") && !/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name)) throw 0;
+          const bmp = await createImageBitmap(f, { imageOrientation: "from-image" });
+          const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+          if (k === 1 && f.size < 900000 && /jpe?g/i.test(f.type)) { bmp.close && bmp.close(); throw 0; }
+          const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+          const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+          bmp.close && bmp.close();
+          const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.86));
+          if (!blob) throw 0;
+          return new File([blob], nameFor(f, i, ".jpg"), { type: "image/jpeg", lastModified: Date.now() });
+        } catch (_) {
+          return new File([f], nameFor(f, i, keepExt), { type: f.type, lastModified: f.lastModified });
+        }
+      };
+      Promise.all(files.map(shrink)).then(ready => {
+        const dt = new DataTransfer(); ready.forEach(f => dt.items.add(f));
+        inp.files = dt.files;
+        inp.dataset.ymReady = "1";
+        inp.dispatchEvent(new Event("change", { bubbles: true }));
       });
-      inp.files = dt.files;
     }, true);
     /* In the pictures window, deleting a picture can remove it from another piece that uses it. Hide that button:
        to change a picture, just upload or choose another one. */
