@@ -2,6 +2,11 @@
   "projects": [
     {
       "hidden": false,
+      "cover": "images/img-0725-261218-133358.jpg",
+      "title": "Ceramic Bag"
+    },
+    {
+      "hidden": false,
       "cover": "images/img-0677-261218-132418.png",
       "title": "Ceramic Planter Bag"
     },
