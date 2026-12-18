@@ -27,12 +27,14 @@
     {
       "hidden": false,
       "title": "Oval Plate",
-      "cover": "images/img-0676-261218-175645.jpg"
+      "cover": "images/img-0676-261218-175645.jpg",
+      "order": 9
     },
     {
       "hidden": false,
       "cover": "images/img-0667-261218-175404.png",
-      "title": "Artistic Plate Wall"
+      "title": "Artistic Plate Wall",
+      "order": 7
     },
     {
       "hidden": false,
@@ -48,7 +50,8 @@
     {
       "hidden": false,
       "title": "Ceramic Planter Bag",
-      "cover": "images/img-0675-261218-175958.png"
+      "cover": "images/img-0675-261218-175958.png",
+      "order": 8
     },
     {
       "hidden": false,
