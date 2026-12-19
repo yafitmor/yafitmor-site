@@ -22,6 +22,8 @@
     }
   </style>
   <script>
+    /* show the pieces and the gallery as pictures (grid) unless another view was chosen */
+    try { if (!localStorage.getItem("decap-cms.entries.viewStyle")) localStorage.setItem("decap-cms.entries.viewStyle", "VIEW_STYLE_GRID"); } catch (e) {}
     /* Pictures from an iPhone often share one name (FullSizeRender.jpeg, image.jpg). Uploading one would replace
        the picture of another piece that has the same name. So every uploaded file gets its own name first,
        and is made lighter so the upload does not fail. */
@@ -162,11 +164,70 @@
       }
     });
     CMS.registerWidget("serial",SerialControl,({value})=>h("span",null,value?"No. "+value:""));
+    // ---------- more pictures: pick several at once, reorder, remove ----------
+    // The pictures go straight into images/ in ONE save ("[skip netlify]"), and appear on the site at the next publish.
+    async function ymUploadPics(files){
+      const R="/repos/yafitmor/yafitmor-site";
+      const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(f)});
+      const blobs=[];
+      for(const f of files){const b=await YM.gh(R+"/git/blobs",{method:"POST",body:JSON.stringify({content:await b64(f),encoding:"base64"})});blobs.push({path:"images/"+f.name,sha:b.sha})}
+      for(let tries=0;;tries++){
+        const ref=await YM.gh(R+"/git/ref/heads/main");
+        const head=await YM.gh(R+"/git/commits/"+ref.object.sha);
+        const tree=await YM.gh(R+"/git/trees",{method:"POST",body:JSON.stringify({base_tree:head.tree.sha,tree:blobs.map(b=>({path:b.path,mode:"100644",type:"blob",sha:b.sha}))})});
+        const c=await YM.gh(R+"/git/commits",{method:"POST",body:JSON.stringify({message:(blobs.length>1?blobs.length+" תמונות חדשות":"תמונה חדשה: "+blobs[0].path)+" [skip netlify]",tree:tree.sha,parents:[ref.object.sha]})});
+        try{await YM.gh(R+"/git/refs/heads/main",{method:"PATCH",body:JSON.stringify({sha:c.sha})});break}
+        catch(e){if(tries>=2)throw e;await new Promise(r=>setTimeout(r,1200))}
+      }
+      return blobs.map(b=>b.path);
+    }
+    const PicsControl=createClass({
+      getInitialState(){return{busy:"",err:"",local:{}}},
+      list(){const v=this.props.value;const a=v&&v.toJS?v.toJS():Array.isArray(v)?v:(v?[v]:[]);return a.map(x=>typeof x==="string"?x:x&&x.image).filter(Boolean)},
+      url(p){if(this.state.local[p])return this.state.local[p];try{const a=this.props.getAsset&&this.props.getAsset(p);if(a){const u=a.toString();if(u)return u}}catch(_){}return "/"+p},
+      put(a){this.props.onChange(a)},
+      async onFiles(e){
+        const inp=e.target,files=[...(inp.files||[])].filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|heic|heif|webp)$/i.test(f.name));inp.value="";
+        if(!files.length)return;
+        this.setState({busy:`מעלה ${files.length} ${files.length>1?"תמונות":"תמונה"}…`,err:""});
+        try{
+          const paths=await ymUploadPics(files);
+          const local={...this.state.local};paths.forEach((p,i)=>{local[p]=URL.createObjectURL(files[i])});
+          this.setState({local,busy:""});
+          this.put(this.list().concat(paths.filter(p=>!this.list().includes(p))));
+          setTimeout(()=>{try{ymRefresh()}catch(_){}},1500);
+        }catch(x){this.setState({busy:"",err:String(x&&x.message||x)==="NO_LOGIN"?"צריך להתחבר מחדש לניהול ואז לנסות שוב.":"ההעלאה לא הצליחה. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב."})}
+      },
+      move(i,d){const a=this.list();const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];this.put(a)},
+      remove(i){const a=this.list();a.splice(i,1);this.put(a)},
+      render(){
+        const{forID,classNameWrapper}=this.props;const a=this.list();
+        const btn={border:"1px solid #dcd7cf",background:"#fff",borderRadius:"14px",width:"28px",height:"28px",cursor:"pointer",fontSize:"14px",lineHeight:"26px",padding:0};
+        return h("div",{id:forID,className:classNameWrapper,style:{padding:"12px"}},
+          a.length?h("div",{style:{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(120px,1fr))",gap:"12px",marginBottom:"12px"}},
+            a.map((p,i)=>h("div",{key:p+i,style:{background:"#f7f5f1",border:"1px solid #e6e1d9"}},
+              h("img",{src:this.url(p),alt:"",style:{width:"100%",aspectRatio:"4/5",objectFit:"cover",display:"block",background:"#c9c6c0"}}),
+              h("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"6px",gap:"4px",direction:"rtl"}},
+                h("span",{style:{fontSize:"12px",color:"#77746e"}},String(i+2)),
+                h("span",{style:{display:"flex",gap:"4px"}},
+                  h("button",{type:"button",title:"להזיז קדימה",style:btn,disabled:i===0,onClick:()=>this.move(i,-1)},"→"),
+                  h("button",{type:"button",title:"להזיז אחורה",style:btn,disabled:i===a.length-1,onClick:()=>this.move(i,1)},"←"),
+                  h("button",{type:"button",title:"להסיר",style:{...btn,color:"#b3261e"},onClick:()=>this.remove(i)},"✕")))))):
+            h("div",{style:{fontSize:"13px",color:"#77746e",marginBottom:"10px"}},"אין עדיין תמונות נוספות."),
+          h("label",{style:{display:"inline-block",padding:"9px 16px",border:"1px solid #1e1f20",borderRadius:"20px",cursor:this.state.busy?"wait":"pointer",fontSize:"14px",background:"#fff",opacity:this.state.busy?.6:1}},
+            this.state.busy||"+ הוספת תמונות (אפשר כמה בבת אחת)",
+            h("input",{type:"file",accept:"image/*",multiple:true,disabled:!!this.state.busy,onChange:e=>this.onFiles(e),style:{display:"none"}})),
+          this.state.err?h("div",{style:{color:"#b3261e",fontSize:"13px",marginTop:"8px"}},this.state.err):null,
+          a.length?h("div",{style:{fontSize:"12px",color:"#77746e",marginTop:"8px"}},"המספר הוא המקום של התמונה באתר (1 = התמונה הראשית). התמונות עולות מיד, וזה נשמר ביצירה כשלוחצים שמירה."):null);
+      }
+    });
+    CMS.registerWidget("ympics",PicsControl,({value,getAsset})=>{const a=value&&value.toJS?value.toJS():value||[];return h("div",{style:{display:"flex",gap:"6px",flexWrap:"wrap"}},a.map((p,i)=>h("img",{key:i,src:getAsset(p).toString(),style:{width:"60px",aspectRatio:"4/5",objectFit:"cover"}})))});
     const piecePreview=({entry,getAsset})=>{
       const d=k=>entry.getIn(["data",k]);
       const img=d("image");
       return h("div",{className:"g"},h("div",{className:"p"+(d("sold")?" sold":"")+(d("hidden")?" hid":"")},
         img?h("img",{src:getAsset(img).toString()}):h("div",{style:{aspectRatio:"4/5",background:"#c9c6c0"}}),
+        (()=>{const m=d("images");const n=(m&&m.size)||(Array.isArray(m)?m.length:0);return n?h("div",{className:"m",style:{marginTop:"6px"}},`+ ${n} תמונות נוספות`):null})(),
         h("h3",null,d("name")||"(ללא שם)"),
         d("name_he")?h("div",{style:{fontSize:"15px",direction:"rtl"}},d("name_he")):null,
         d("serial")?h("div",{className:"m",style:{letterSpacing:".08em"}},"No. "+d("serial")):null,

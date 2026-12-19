@@ -6,233 +6,411 @@
 <meta name="robots" content="noindex, nofollow">
 <title>YAFIT MOR · סטטיסטיקה</title>
 <style>
-:root{--ink:#1e1f20;--soft:#77746e;--line:#dcd7cf;--bg:#f7f5f1;--acc:#34495a;--acc2:#b9c6d1;--warn:#9a6a1f}
+:root{--ink:#1e1f20;--soft:#77746e;--line:#dcd7cf;--bg:#f7f5f1;--acc:#34495a;--acc2:#b9c6d1;--good:#2f6b3f;--bad:#9b2c2c;--warn:#9a6a1f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:18px 20px 60px}
-h1{font-size:22px;margin:4px 0 4px}
-.sub{color:var(--soft);margin:0 0 16px}
-.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
-.ctl button,.ctl select,.ctl input{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
-.ctl button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.ctl label{display:flex;gap:6px;align-items:center;color:var(--soft)}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px}
-.kpi b{display:block;font-size:30px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
-.kpi span{color:var(--soft);font-size:13px}
-.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
-.card h2{font-size:16px;margin:0 0 4px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 20px 70px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--soft);margin:0 0 14px;font-size:14px}
+.bar{position:sticky;top:var(--ymTop,0);z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row+.row{margin-top:8px}
+.bar button,.bar select,.bar input{font:inherit;font-size:14px;padding:7px 11px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+.bar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bar label{display:flex;gap:6px;align-items:center;color:var(--soft);font-size:13px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;cursor:pointer;color:var(--soft);white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--ink);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--soft);font-size:12.5px;display:block}
+.kpi i{font-style:normal;font-size:12px;font-weight:600}
+.up{color:var(--good)}.down{color:var(--bad)}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:14px;overflow:hidden}
+.card h2{font-size:16px;margin:0 0 2px}
 .card p.h{color:var(--soft);font-size:13px;margin:0 0 12px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.chart{display:flex;align-items:flex-end;gap:3px;height:190px;border-bottom:1px solid var(--line);padding-top:18px;direction:ltr}
-.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative;min-width:0}
-.col i{display:block;background:var(--acc);border-radius:3px 3px 0 0}
-.col i.r{background:var(--acc2);border-radius:0}
-.col em{position:absolute;top:-18px;left:0;right:0;text-align:center;font-style:normal;font-size:11px;color:var(--soft)}
-.xl{display:flex;gap:3px;direction:ltr;font-size:11px;color:var(--soft);margin-top:4px}
-.xl span{flex:1;text-align:center;overflow:hidden;white-space:nowrap;min-width:0}
-.legend{display:flex;gap:16px;font-size:13px;color:var(--soft);margin-top:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:200px;border-bottom:1px solid var(--line);padding-top:18px;direction:ltr}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative;min-width:0}
+.col i{display:block;background:var(--acc);border-radius:2px 2px 0 0}
+.col i.b{background:var(--acc2);border-radius:0}
+.col em{position:absolute;top:-17px;left:-4px;right:-4px;text-align:center;font-style:normal;font-size:10.5px;color:var(--soft)}
+.xl{display:flex;gap:2px;direction:ltr;font-size:10.5px;color:var(--soft);margin-top:4px}
+.xl span{flex:1;text-align:center;white-space:nowrap;overflow:visible;min-width:0}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--soft);margin-top:10px;flex-wrap:wrap}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-left:6px;vertical-align:middle}
 table{width:100%;border-collapse:collapse}
-td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;font-size:14px}
-th{color:var(--soft);font-weight:500;font-size:12px}
-td.n{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bar{height:6px;background:var(--acc2);border-radius:3px;margin-top:3px}
+td,th{padding:7px 5px;border-bottom:1px solid var(--line);text-align:right;font-size:13.5px;vertical-align:middle}
+th{color:var(--soft);font-weight:500;font-size:12px;white-space:nowrap}
+th.s{cursor:pointer}th.s:hover{color:var(--ink)}
+td.n,th.n{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.barw{height:5px;background:var(--acc2);border-radius:3px;margin-top:3px}
 .tag{font-size:11px;padding:1px 7px;border-radius:10px;background:#f6ecd9;color:var(--warn);margin-right:6px;white-space:nowrap}
+.pt img{width:36px;height:45px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-left:8px;background:#e9e5de}
 .msg{background:#fff;border:1px solid var(--line);padding:20px;border-radius:8px}
-.pt img{width:38px;height:48px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-left:8px;background:#e9e5de}
-td.c{text-align:center;font-variant-numeric:tabular-nums}
-th.c{text-align:center}
+.heat{display:grid;grid-template-columns:44px repeat(24,minmax(0,1fr));gap:2px;direction:ltr;font-size:10px;color:var(--soft)}
+.heat div{height:20px;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.heat .lab{justify-content:flex-end;padding-right:4px;direction:rtl}
+.funnel div{display:flex;align-items:center;gap:10px;margin:6px 0}
+.funnel span{width:170px;font-size:13px;flex-shrink:0}
+.funnel b{height:26px;background:var(--acc);border-radius:3px;color:#fff;font-size:12px;display:flex;align-items:center;padding:0 8px;min-width:38px;font-weight:500}
+.visit{cursor:pointer}.visit:hover td{background:#faf8f4}
+.detail td{background:#faf8f4;font-size:13px}
+.path{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.path span{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1px 8px;font-size:12px}
+.icons{white-space:nowrap;font-size:13px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools select,.tools input,.tools button{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.tools button{cursor:pointer}
 .gen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
 .gen label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--soft)}
 .gen select,.gen input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
 .link{display:flex;gap:8px;align-items:center;margin-top:10px}
 .link input{flex:1;font:13px/1.4 ui-monospace,Menlo,monospace;padding:9px 10px;border:1px solid var(--line);border-radius:6px;direction:ltr;background:#fbfaf7}
 .link button{font:inherit;padding:9px 14px;border:0;border-radius:6px;background:var(--ink);color:#fff;cursor:pointer;white-space:nowrap}
-.more{font:inherit;background:none;border:0;color:var(--acc);cursor:pointer;padding:8px 0;text-decoration:underline}
-h3.sec{font-size:18px;margin:26px 0 10px}
-@media(max-width:760px){.gen{grid-template-columns:1fr}td.hide-s,th.hide-s{display:none}
-.chart em{display:none}.xl span{overflow:visible}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.kpi b{font-size:24px}}
+.scroll{overflow-x:auto}
+.ftoggle{display:none}
+.note{font-size:12.5px;color:var(--soft)}
+@media(max-width:900px){.ftoggle{display:inline-block;margin-top:8px}.frow{display:none!important}.bar.fopen .frow{display:flex!important}.bar{position:static}.bar .row{gap:6px}.bar select,.bar input,.bar button{padding:6px 8px}.detail td{white-space:normal;word-break:break-word}.detail td>div{max-width:calc(100vw - 84px)}.vt td,.vt th{padding:7px 3px;font-size:12.5px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g3{grid-template-columns:1fr}.kpi b{font-size:22px}.gen{grid-template-columns:1fr}.hide-s{display:none}.funnel span{width:120px}.heat{grid-template-columns:34px repeat(24,minmax(0,1fr))}.heat div{height:14px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>סטטיסטיקת כניסות</h1>
-  <p class="sub">נספר באתר עצמו, בלי גוגל ובלי גורמים חיצוניים. כל כניסה נספרת פעם אחת (גם אם עוברים בין כמה עמודים). כניסות של רובוטים לא נספרות.</p>
-  <div class="ctl" id="ctl">
-    <button data-r="today">היום</button>
-    <button data-r="7">7 ימים</button>
-    <button data-r="30" class="on">30 ימים</button>
-    <button data-r="month">החודש</button>
-    <button data-r="90">3 חודשים</button>
-    <button data-r="365">שנה</button>
-    <label>מ־<input type="date" id="from"></label>
-    <label>עד <input type="date" id="to"></label>
-    <label>הצגה לפי <select id="by"><option value="d">יום</option><option value="w">שבוע</option><option value="m">חודש</option></select></label>
+  <h1>סטטיסטיקה</h1>
+  <p class="sub">נאסף באתר עצמו, בלי גוגל ובלי גורם חיצוני. רובוטים, הגלישה של הסטודיו עצמו ותצוגה מקדימה לא נספרים.</p>
+  <div class="bar" id="bar">
+    <div class="row" id="presets">
+      <button data-r="today">היום</button><button data-r="yesterday">אתמול</button><button data-r="7" class="on">7 ימים</button><button data-r="30">30 ימים</button>
+      <button data-r="month">החודש</button><button data-r="lastmonth">החודש שעבר</button><button data-r="90">3 חודשים</button><button data-r="365">שנה</button>
+    </div>
+    <div class="row">
+      <label>מ־<input type="date" id="from"></label><label>עד <input type="date" id="to"></label>
+      <label>לפי <select id="by"><option value="h">שעה</option><option value="d">יום</option><option value="w">שבוע</option><option value="m">חודש</option></select></label>
+      <label><input type="checkbox" id="cmp" checked> השוואה לתקופה הקודמת</label>
+    </div>
+    <button type="button" id="ftoggle" class="ftoggle">סינון ▾</button>
+    <div class="row frow">
+      <label>מקור <select id="fsrc"><option value="">הכול</option></select></label>
+      <label>מכשיר <select id="fdev"><option value="">הכול</option><option value="m">טלפון</option><option value="t">טאבלט</option><option value="d">מחשב</option></select></label>
+      <label>מקום <select id="fplace"><option value="">הכול</option><option value="il">ישראל</option><option value="abroad">חו״ל</option></select></label>
+      <label>מבקרים <select id="fret"><option value="">הכול</option><option value="0">חדשים</option><option value="1">חוזרים</option></select></label>
+    </div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button data-t="over" class="on">סקירה</button><button data-t="src">מקורות</button><button data-t="aud">קהל ומיקום</button>
+    <button data-t="pieces">יצירות</button><button data-t="beh">התנהגות</button><button data-t="visits">ביקורים</button><button data-t="camp">קמפיינים</button>
   </div>
   <div id="out"><div class="msg">טוענת…</div></div>
 </div>
 <script src="/admin/publish.js"></script>
 <script>
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const out=document.getElementById("out"),fromI=document.getElementById("from"),toI=document.getElementById("to"),byS=document.getElementById("by");
+const $=id=>document.getElementById(id);
+const out=$("out");
 const ilDay=d=>d.toLocaleDateString("en-CA",{timeZone:"Asia/Jerusalem"});
+const ilHour=ms=>+new Date(ms).toLocaleString("en-GB",{timeZone:"Asia/Jerusalem",hour:"2-digit",hour12:false}).slice(0,2)%24;
 const addDays=(s,n)=>{const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
-let regionName=c=>c;try{const dn=new Intl.DisplayNames(["he"],{type:"region"});regionName=c=>c==="XX"?"לא ידוע":(dn.of(c)||c)}catch(e){}
-const SRC={direct:"ישיר (הקלדה, קישור ששותף, וואטסאפ)",instagram:"אינסטגרם",facebook:"פייסבוק",tiktok:"טיקטוק",linkedin:"לינקדאין","google.com":"גוגל","google.co.il":"גוגל","bing.com":"בינג","duckduckgo.com":"DuckDuckGo","yafitmor.netlify.app":"ישיר",other:"אחר"};
-const srcName=s=>SRC[s]||(/google\./.test(s)?"גוגל":s);
+const daysBetween=(a,b)=>Math.round((new Date(b+"T12:00:00Z")-new Date(a+"T12:00:00Z"))/86400000)+1;
+const wday=s=>new Date(s+"T12:00:00Z").getUTCDay();
+const WD=["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"];
 const fmtD=s=>{const[y,m,d]=s.split("-");return `${+d}.${+m}`};
-const weekStart=s=>{const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()-d.getUTCDay());return d.toISOString().slice(0,10)};
+const weekStart=s=>addDays(s,-wday(s));
+const fmtSecs=n=>!isFinite(n)?"—":n<60?`${Math.round(n)} שנ׳`:n<3600?`${Math.floor(n/60)}:${String(Math.round(n%60)).padStart(2,"0")} דק׳`:`${(n/3600).toFixed(1)} שע׳`;
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+let regionName=c=>c;try{const dn=new Intl.DisplayNames(["he"],{type:"region"});regionName=c=>c==="XX"?"לא ידוע":(dn.of(c)||c)}catch(e){}
+const flag=c=>c&&c.length===2&&c!=="XX"?String.fromCodePoint(...[...c.toUpperCase()].map(x=>127397+x.charCodeAt(0))):"";
+let langName=c=>c;try{const ln=new Intl.DisplayNames(["he"],{type:"language"});langName=c=>c?(ln.of(c)||c):"לא ידוע"}catch(e){}
+const CATHE={"main-plates":"צלחות מנה עיקרית","deep-plates":"צלחות עמוקות","dessert-plates":"צלחות קינוח","3d-plates":"צלחות תלת ממד","oval-plates":"צלחות הגשה אובליות","trays":"מגשים","tabletop-accessories":"אביזרי שולחן","planter-bags":"תיקים מקרמיקה"};
+const PAGEHE={about:"דף הבית / אודות",terms:"רכישה ואיסוף",contact:"יצירת קשר",request:"הסל",["thank-you"]:"תודה (אחרי שליחה)",policy:"תקנון",accessibility:"נגישות",projects:"גלריה",gallery:"גלריה"};
+const pageName=p=>CATHE[p]||PAGEHE[p]||(p.startsWith("project/")?"גלריה: "+p.slice(8):p);
+const DEV={m:"טלפון",t:"טאבלט",d:"מחשב"};
+const OS={ios:"iPhone / iPad",android:"אנדרואיד",windows:"Windows",mac:"Mac",linux:"Linux",other:"אחר"};
+const BR={"instagram-app":"בתוך אינסטגרם","facebook-app":"בתוך פייסבוק","tiktok-app":"בתוך טיקטוק","whatsapp-app":"בתוך וואטסאפ",edge:"Edge",samsung:"Samsung",opera:"Opera",firefox:"Firefox",chrome:"Chrome",safari:"Safari",other:"אחר"};
+const SRCN={direct:"ישיר",instagram:"אינסטגרם",facebook:"פייסבוק",tiktok:"טיקטוק",linkedin:"לינקדאין",google:"גוגל",bing:"בינג",whatsapp:"וואטסאפ",newsletter:"דיוור / מייל",print:"כרטיס ביקור / QR",other:"אחר"};
+const normSrc=s=>{s=String(s||"").toLowerCase();if(!s||s==="direct"||/yafitmor/.test(s))return "direct";if(/google\./.test(s)||s==="google")return "google";if(/bing\./.test(s))return "bing";if(/instagram/.test(s))return "instagram";if(/facebook|fb\.|^m\.facebook/.test(s))return "facebook";if(/tiktok/.test(s))return "tiktok";if(/whatsapp|wa\.me/.test(s))return "whatsapp";if(/linkedin|lnkd/.test(s))return "linkedin";return s};
+const srcName=s=>SRCN[s]||s;
+const visitSrc=v=>normSrc(v.src||v.ref||(v.br==="instagram-app"?"instagram":v.br==="facebook-app"?"facebook":v.br==="tiktok-app"?"tiktok":"direct"));
 
+let RAW={rows:[],sess:[]},NAMES={},TAB="over",PSORT="score",PCAT="",PQ="",OPEN=null,VLIMIT=100;
+const NAMESREADY=fetch("/content/items.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{(j.items||[]).forEach(x=>{if(x.serial)NAMES[x.serial]={n:x.name_he||x.name,i:x.image,c:x.category}})}).catch(()=>{});
+
+/* ---------- range ---------- */
 function setRange(r){
-  const today=ilDay(new Date());let f=today;
-  if(r==="today")f=today;else if(r==="month")f=today.slice(0,8)+"01";else f=addDays(today,-(+r-1));
-  fromI.value=f;toI.value=today;
-  byS.value=(+r>=180)?"m":(+r>=60?"w":"d");
-  document.querySelectorAll("#ctl button").forEach(b=>b.classList.toggle("on",b.dataset.r===r));
+  const today=ilDay(new Date());let f=today,t=today;
+  if(r==="yesterday"){f=t=addDays(today,-1)}
+  else if(r==="month"){f=today.slice(0,8)+"01"}
+  else if(r==="lastmonth"){const d=new Date(today.slice(0,8)+"01T12:00:00Z");d.setUTCDate(0);t=d.toISOString().slice(0,10);f=t.slice(0,8)+"01"}
+  else if(r!=="today"){f=addDays(today,-(+r-1))}
+  $("from").value=f;$("to").value=t;
+  const n=daysBetween(f,t);$("by").value=n<=2?"h":n<=45?"d":n<=180?"w":"m";
+  document.querySelectorAll("#presets button").forEach(b=>b.classList.toggle("on",b.dataset.r===r));
   load();
 }
-document.querySelectorAll("#ctl button").forEach(b=>b.onclick=()=>setRange(b.dataset.r));
-fromI.onchange=toI.onchange=()=>{document.querySelectorAll("#ctl button").forEach(b=>b.classList.remove("on"));load()};
-byS.onchange=()=>draw();
+document.querySelectorAll("#presets button").forEach(b=>b.onclick=()=>setRange(b.dataset.r));
+$("from").onchange=$("to").onchange=()=>{document.querySelectorAll("#presets button").forEach(b=>b.classList.remove("on"));load()};
+$("ftoggle").onclick=()=>$("bar").classList.toggle("fopen");
+["by","cmp","fsrc","fdev","fplace","fret"].forEach(id=>$(id).onchange=()=>draw());
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{TAB=b.dataset.t;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));draw()});
 
-let ROWS=[],SESS=[],NAMES={},SHOWALL=false;
-const NAMESREADY=fetch("/content/items.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{(j.items||[]).forEach(x=>{if(x.serial)NAMES[x.serial]={n:x.name_he||x.name,i:x.image,c:x.category}})}).catch(()=>{});
 async function load(){
   if(!YM.token()){out.innerHTML=`<div class="msg"><b>צריך להתחבר קודם.</b> נכנסים ל<a href="/admin/">עמוד הניהול</a>, מתחברים, וחוזרים לכאן.</div>`;return}
-  if(!fromI.value||!toI.value||fromI.value>toI.value){out.innerHTML=`<div class="msg">בחרי טווח תאריכים תקין.</div>`;return}
+  const f=$("from").value,t=$("to").value;
+  if(!f||!t||f>t){out.innerHTML=`<div class="msg">בחרי טווח תאריכים תקין.</div>`;return}
+  const n=daysBetween(f,t),pf=addDays(f,-n);
   out.innerHTML=`<div class="msg">טוענת…</div>`;
   try{
-    const r=await fetch(`/api/stats?from=${fromI.value}&to=${toI.value}`,{headers:{Authorization:"token "+YM.token()},cache:"no-store"});
+    const r=await fetch(`/api/stats?from=${pf}&to=${t}`,{headers:{Authorization:"token "+YM.token()},cache:"no-store"});
     if(r.status===401){out.innerHTML=`<div class="msg">אין הרשאה. <a href="/admin/">להתחבר מחדש</a> ולחזור לכאן.</div>`;return}
     if(!r.ok)throw r.status;
-    const J=await r.json();ROWS=J.rows||[];SESS=J.sess||[];await NAMESREADY;
+    RAW=await r.json();await NAMESREADY;
+    const srcs=[...new Set(RAW.rows.map(r=>normSrc(r[3])).concat(RAW.sess.map(visitSrc)))].sort();
+    const cur=$("fsrc").value;$("fsrc").innerHTML=`<option value="">הכול</option>`+srcs.map(s=>`<option value="${esc(s)}"${s===cur?" selected":""}>${esc(srcName(s))}</option>`).join("");
     draw();
   }catch(e){out.innerHTML=`<div class="msg">לא הצלחתי לטעון את הנתונים. נסי לרענן בעוד רגע.</div>`}
 }
 
-function count(list,keyFn){const m=new Map();list.forEach(x=>{const k=keyFn(x);m.set(k,(m.get(k)||0)+1)});return [...m].sort((a,b)=>b[1]-a[1])}
-function table(rows,total,nameFn,extra){
+/* ---------- data ---------- */
+function visitsOf(sess){ /* one record per visit (older records came in parts: join them) */
+  const m=new Map();
+  sess.forEach(x=>{const k=x.sid||Math.random();const prev=m.get(k);
+    if(!prev){m.set(k,{...x,ev:{...x.ev},cats:{...x.cats},seen:{...x.seen},dwell:{...(x.dwell||{})},zoom:{...x.zoom},pic2:{...(x.pic2||{})},ig:{...x.ig},add:{...x.add},proj:{...(x.proj||{})},sentp:[...(x.sentp||[])],path:[...(x.path||[])]});return}
+    if(x.start){if((x.secs||0)>=(prev.secs||0))m.set(k,{...prev,...x});return}
+    prev.pages+=x.pages||0;prev.secs+=x.secs||0;["ev","cats","seen","zoom","ig","add","proj"].forEach(f=>Object.entries(x[f]||{}).forEach(([a,b])=>prev[f][a]=(prev[f][a]||0)+b));
+  });
+  return [...m.values()].map(v=>({...v,start:v.start||new Date(v.day+"T"+String(v.h||"12").padStart(2,"0")+":00:00+02:00").getTime(),s:visitSrc(v)}));
+}
+function filtered(){
+  const f=$("from").value,t=$("to").value,n=daysBetween(f,t),pf=addDays(f,-n),pt=addDays(f,-1);
+  const fs=$("fsrc").value,fd=$("fdev").value,fp=$("fplace").value,fr=$("fret").value;
+  const okRow=r=>(!fs||normSrc(r[3])===fs)&&(!fp||(fp==="il"?!r[5]:r[5]))&&(fr===""||String(r[4])===fr);
+  const okV=v=>(!fs||v.s===fs)&&(!fd||v.dev===fd)&&(!fp||(fp==="il"?v.cc==="IL":v.cc!=="IL"))&&(fr===""||v.ret==null||String(v.ret)===fr);
+  const V=visitsOf(RAW.sess);
+  return{
+    rows:RAW.rows.filter(r=>r[0]>=f&&r[0]<=t&&okRow(r)),prows:RAW.rows.filter(r=>r[0]>=pf&&r[0]<=pt&&okRow(r)),
+    V:V.filter(v=>v.day>=f&&v.day<=t&&okV(v)),PV:V.filter(v=>v.day>=pf&&v.day<=pt&&okV(v)),f,t,n,devNote:!!fd
+  };
+}
+const count=(list,key,w)=>{const m=new Map();list.forEach(x=>{const k=key(x);if(k==null)return;m.set(k,(m.get(k)||0)+(w?w(x):1))});return [...m].sort((a,b)=>b[1]-a[1])};
+function table(rows,total,name,extra,max){
   if(!rows.length)return `<p class="h">אין נתונים בטווח הזה.</p>`;
-  return `<table><tbody>${rows.map(([k,n])=>`<tr><td>${nameFn(k)}${extra?extra(k):""}<div class="bar" style="width:${Math.max(2,n/rows[0][1]*100)}%"></div></td><td class="n">${n} · ${Math.round(n/total*100)}%</td></tr>`).join("")}</tbody></table>`;
+  const top=rows[0][1]||1;
+  return `<table><tbody>${rows.slice(0,max||rows.length).map(([k,n])=>`<tr><td>${name(k)}${extra?extra(k):""}<div class="barw" style="width:${Math.max(2,n/top*100)}%"></div></td><td class="n">${n.toLocaleString()} · ${pct(n,total)}%</td></tr>`).join("")}</tbody></table>`;
+}
+function stats(rows,V){
+  const il=rows.filter(r=>!r[5]),ab=rows.filter(r=>r[5]);
+  const uniq=new Set(il.map(r=>r[7]||Math.random())).size;
+  const ret=il.filter(r=>r[4]).length;
+  const tv=V.filter(v=>v.secs>0);
+  return{visits:il.length,abroad:ab.length,uniq,neu:il.length-ret,ret,
+    avg:tv.length?tv.reduce((a,v)=>a+v.secs,0)/tv.length:NaN,
+    pp:V.length?V.reduce((a,v)=>a+(v.pages||0),0)/V.length:NaN,
+    bounce:V.length?pct(V.filter(v=>(v.pages||0)<=1&&(v.secs||0)<15).length,V.length):NaN,
+    adds:V.filter(v=>Object.keys(v.add||{}).length).length,sent:V.filter(v=>(v.ev||{}).sent).length,
+    wa:V.filter(v=>(v.ev||{}).wa).length,n:V.length};
+}
+const delta=(a,b,inv)=>{if(!$("cmp").checked||!isFinite(a)||!isFinite(b)||!b)return "";const d=Math.round((a-b)/b*100);if(!d)return `<i>ללא שינוי</i>`;const good=inv?d<0:d>0;return `<i class="${good?"up":"down"}">${d>0?"▲":"▼"} ${Math.abs(d)}%</i>`};
+function kpi(v,label,d){return `<div class="kpi"><b>${v}</b><span>${label}</span>${d||""}</div>`}
+
+/* ---------- charts ---------- */
+function buckets(f,t,by){
+  const b=[];
+  if(by==="h"){for(let d=f;d<=t;d=addDays(d,1))for(let h=0;h<24;h++)b.push([d+"|"+h,h%6===0?`${h}:00${d!==f?" "+fmtD(d):""}`:""])}
+  else if(by==="d"){for(let d=f;d<=t&&b.length<400;d=addDays(d,1))b.push([d,fmtD(d)])}
+  else if(by==="w"){for(let d=weekStart(f);d<=t;d=addDays(d,7))b.push([d,fmtD(d)])}
+  else{let d=f.slice(0,7);while(d<=t.slice(0,7)){b.push([d,d.slice(5)+"/"+d.slice(2,4)]);const[y,m]=d.split("-").map(Number);d=m===12?`${y+1}-01`:`${y}-${String(m+1).padStart(2,"0")}`}}
+  return b;
+}
+const bkey=(day,hour,by)=>by==="h"?day+"|"+(+hour):by==="d"?day:by==="w"?weekStart(day):day.slice(0,7);
+function barChart(B,series,labels,height){
+  const max=Math.max(1,...B.map(([k])=>series.reduce((a,s)=>a+(s.m.get(k)||0),0)));
+  const narrow=innerWidth<760,step=Math.max(1,Math.ceil(B.length/(narrow?6:16)));
+  return `<div class="chart"${height?` style="height:${height}px"`:""}>${B.map(([k],i)=>{const tot=series.reduce((a,s)=>a+(s.m.get(k)||0),0);return `<div class="col" title="${esc(k.replace("|"," "))}: ${tot}">${tot&&B.length<=31?`<em>${tot}</em>`:""}${series.slice().reverse().map(s=>`<i class="${s.cls||""}" style="height:${(s.m.get(k)||0)/max*100}%"></i>`).join("")}</div>`}).join("")}</div>
+  <div class="xl">${B.map(([k,l],i)=>`<span>${B.length>40?(i%step===0?l.split(" ")[0]:""):(i%step===0?l:"")}</span>`).join("")}</div>
+  ${labels?`<div class="legend">${labels}</div>`:""}`;
+}
+function heat(rows){
+  const m={};let max=1;rows.forEach(r=>{const k=wday(r[0])+"|"+(+r[1]);m[k]=(m[k]||0)+1;max=Math.max(max,m[k])});
+  let h=`<div class="heat"><div></div>${Array.from({length:24},(_,i)=>`<div>${i%3===0?i:""}</div>`).join("")}`;
+  for(let d=0;d<7;d++){h+=`<div class="lab">${WD[d]}</div>`;for(let i=0;i<24;i++){const n=m[d+"|"+i]||0;h+=`<div title="${WD[d]} ${i}:00 · ${n}" style="background:${n?`rgba(52,73,90,${.12+.88*n/max})`:"#f1eee8"};color:${n/max>.5?"#fff":"var(--soft)"}">${n&&innerWidth>900?n:""}</div>`}}
+  return h+`</div>`;
 }
 
-const CATHE={"main-plates":"צלחות מנה עיקרית","deep-plates":"צלחות עמוקות","dessert-plates":"צלחות קינוח","3d-plates":"צלחות תלת ממד","oval-plates":"צלחות הגשה אובליות","trays":"מגשים","tabletop-accessories":"אביזרי שולחן","planter-bags":"תיקים מקרמיקה"};
-const DEV={m:"טלפון",t:"טאבלט",d:"מחשב"};
-const fmtSecs=n=>n<60?`${Math.round(n)} שניות`:`${Math.floor(n/60)}:${String(Math.round(n%60)).padStart(2,"0")} דקות`;
-function visits(){ /* the summaries of one visit can arrive in parts: join them */
-  const m=new Map();
-  SESS.forEach(x=>{const k=x.sid||Math.random();const v=m.get(k)||{sid:k,lang:x.lang,dev:x.dev,cc:x.cc,city:x.city,src:x.src,camp:x.camp,ref:x.ref,pages:0,secs:0,ev:{},cats:{},seen:{},zoom:{},ig:{},add:{},proj:{}};
-    v.pages+=x.pages||0;v.secs+=x.secs||0;v.lang=x.lang||v.lang;v.camp=v.camp||x.camp;v.src=v.src||x.src;
-    ["ev","cats","seen","zoom","ig","add","proj"].forEach(f=>Object.entries(x[f]||{}).forEach(([a,b])=>v[f][a]=(v[f][a]||0)+b));
-    m.set(k,v)});
-  return [...m.values()];
+/* ---------- tabs ---------- */
+function draw(){
+  if(!RAW)return;
+  const D=filtered(),S=stats(D.rows,D.V),P=stats(D.prows,D.PV),by=$("by").value;
+  const B=buckets(D.f,D.t,by);
+  const view={over,src,aud,pieces,beh,visits,camp}[TAB];
+  out.innerHTML=view(D,S,P,B,by)+(D.devNote&&["over","src","aud","camp"].includes(TAB)?`<p class="note">סינון לפי מכשיר חל רק על נתוני הגלישה (זמן, עמודים, יצירות ופעולות), לא על ספירת הכניסות.</p>`:"");
+  wire();
 }
-function more(){
-  const V=visits();
-  if(!V.length)return `<div class="card"><h2>פעולות ויצירות</h2><p class="h">עוד אין נתונים בטווח הזה. הם מתחילים להיאסף מהיום שהעדכון עלה, ומופיעים כאן כמה דקות אחרי שהמבקר עוזב את האתר.</p></div>${gen()}`;
-  const sum=f=>{const o={};V.forEach(v=>Object.entries(v[f]).forEach(([k,n])=>{o[k]=o[k]||{n:0,v:0};o[k].n+=n;o[k].v++}));return o};
-  const E=sum("ev"),C=sum("cats"),SEEN=sum("seen"),Z=sum("zoom"),IG=sum("ig"),A=sum("add");
-  const has=(f,k)=>V.filter(v=>k?v[f][k]:Object.keys(v[f]).length).length;
-  const avg=V.reduce((a,v)=>a+v.secs,0)/V.length,pp=V.reduce((a,v)=>a+v.pages,0)/V.length;
-  const adds=has("add"),sent=V.filter(v=>v.ev.sent).length;
-  const pieces=[...new Set([...Object.keys(SEEN),...Object.keys(Z),...Object.keys(IG),...Object.keys(A)])].filter(k=>k!=="x")
-    .map(k=>({k,seen:(SEEN[k]||{}).v||0,zoom:(Z[k]||{}).n||0,ig:(IG[k]||{}).n||0,add:(A[k]||{}).n||0}))
-    .map(p=>({...p,score:p.seen+p.zoom*3+p.ig*3+p.add*8})).sort((a,b)=>b.score-a.score);
-  const shown=SHOWALL?pieces:pieces.slice(0,15);
-  const pic=k=>{const x=NAMES[k];return x&&x.i?`<img src="/images/w600/${esc(String(x.i).split("/").pop())}" alt="" loading="lazy">`:""};
-  const act=[["wa","לחצו על וואטסאפ"],["mail","לחצו על מייל"],["igprofile","עברו לפרופיל באינסטגרם"],["video","הפעילו סרטון פרויקט"],["lang","החליפו שפה"]];
-  const igTot=Object.values(IG).reduce((a,x)=>a+x.n,0),zTot=Object.values(Z).reduce((a,x)=>a+x.n,0),aTot=Object.values(A).reduce((a,x)=>a+x.n,0);
-  const camps=[...new Set(ROWS.map(r=>r[6]).filter(Boolean).concat(V.map(v=>v.camp).filter(Boolean)))];
-  return `
-  <h3 class="sec">איך גולשים באתר</h3>
-  <div class="kpis">
-    <div class="kpi"><b>${fmtSecs(avg)}</b><span>זמן ממוצע בביקור</span></div>
-    <div class="kpi"><b>${pp.toFixed(1)}</b><span>עמודים בממוצע לביקור</span></div>
-    <div class="kpi"><b>${adds}</b><span>ביקורים שבהם הוסיפו יצירה לבקשה</span></div>
-    <div class="kpi"><b>${sent}</b><span>בקשות שנשלחו${E.sentpieces?` (${E.sentpieces.n} יצירות)`:""}</span></div>
+function over(D,S,P,B,by){
+  const mV=new Map(),mA=new Map(),mAb=new Map();
+  D.rows.forEach(r=>{const k=bkey(r[0],r[1],by);(r[5]?mAb:mV).set(k,((r[5]?mAb:mV).get(k)||0)+1)});
+  D.V.forEach(v=>{if(Object.keys(v.add||{}).length){const k=bkey(v.day,ilHour(v.start),by);mA.set(k,(mA.get(k)||0)+1)}});
+  return `<div class="kpis">
+    ${kpi(S.visits.toLocaleString(),"כניסות לאתר (ישראל)",delta(S.visits,P.visits))}
+    ${kpi(S.uniq.toLocaleString(),"מבקרים שונים",delta(S.uniq,P.uniq))}
+    ${kpi(`${S.neu} / ${S.ret}`,"חדשים / חוזרים",delta(S.ret,P.ret))}
+    ${kpi(fmtSecs(S.avg),"זמן ממוצע בביקור",delta(S.avg,P.avg))}
+    ${kpi(isFinite(S.pp)?S.pp.toFixed(1):"—","עמודים בממוצע לביקור",delta(S.pp,P.pp))}
+    ${kpi(isFinite(S.bounce)?S.bounce+"%":"—","יצאו מיד (עמוד אחד, פחות מ־15 שנ׳)",delta(S.bounce,P.bounce,true))}
+    ${kpi(S.adds,"ביקורים עם הוספה לסל",delta(S.adds,P.adds))}
+    ${kpi(S.sent,"בקשות שנשלחו",delta(S.sent,P.sent))}
+    ${kpi(S.wa,"ביקורים עם לחיצה על וואטסאפ",delta(S.wa,P.wa))}
+    ${kpi(S.abroad,"ניסו להיכנס מחו״ל (ראו ״בקרוב״)",delta(S.abroad,P.abroad))}
   </div>
-  <div class="grid2">
-    <div class="card"><h2>קולקציות שנצפו</h2><p class="h">בכמה ביקורים נכנסו לכל קולקציה.</p>${table(Object.entries(C).map(([k,x])=>[k,x.v]).sort((a,b)=>b[1]-a[1]),V.length,k=>esc(CATHE[k]||k))}</div>
-    <div class="card"><h2>פעולות</h2><p class="h">כמה פעמים לחצו, ובכמה ביקורים.</p><table><tbody>
-      ${act.map(([k,l])=>`<tr><td>${l}</td><td class="n">${(E[k]||{}).n||0} פעמים · ${(E[k]||{}).v||0} ביקורים</td></tr>`).join("")}
-      <tr><td>עברו לסרטון ההכנה של יצירה באינסטגרם</td><td class="n">${igTot} פעמים · ${has("ig")} ביקורים</td></tr>
-      <tr><td>הגדילו תמונה בזכוכית המגדלת</td><td class="n">${zTot} פעמים · ${has("zoom")} ביקורים</td></tr>
-      <tr><td>הוסיפו יצירה לבקשה</td><td class="n">${aTot} פעמים · ${has("add")} ביקורים</td></tr>
-    </tbody></table></div>
+  ${$("cmp").checked?`<p class="note" style="margin:-6px 0 12px">החצים משווים ל־${D.n} הימים שלפני כן.</p>`:""}
+  <div class="card"><h2>כניסות ${by==="h"?"לפי שעה":by==="d"?"לפי יום":by==="w"?"לפי שבוע":"לפי חודש"}</h2>
+    ${barChart(B,[{m:mV},{m:mAb,cls:"b"}],`<span><i style="background:var(--acc)"></i>ישראל</span><span><i style="background:var(--acc2)"></i>חו״ל (ראו ״בקרוב״)</span>`)}</div>
+  <div class="g2">
+    <div class="card"><h2>מתי נכנסים: יום ושעה</h2><p class="h">כל משבצת היא שעה ביום בשבוע (שעון ישראל). כהה יותר = יותר כניסות.</p>${heat(D.rows.filter(r=>!r[5]))}</div>
+    <div class="card"><h2>ימים בשבוע</h2>${table(count(D.rows.filter(r=>!r[5]),r=>wday(r[0])).sort((a,b)=>a[0]-b[0]),S.visits,k=>"יום "+WD[k])}</div>
   </div>
-  <div class="card"><h2>היצירות שמעניינות הכי הרבה</h2><p class="h">"נצפתה" = בכמה ביקורים היצירה הייתה על המסך לפחות שנייה. הדירוג נותן משקל גבוה יותר להגדלה, לסרטון ולהוספה לבקשה.</p>
-    ${pieces.length?`<table><thead><tr><th>יצירה</th><th class="c">נצפתה</th><th class="c">הגדלה</th><th class="c hide-s">סרטון</th><th class="c">לבקשה</th></tr></thead><tbody>
-    ${shown.map(p=>`<tr><td class="pt">${pic(p.k)}${esc((NAMES[p.k]||{}).n||"")} <small style="color:var(--soft)">${esc(p.k)}</small></td><td class="c">${p.seen}</td><td class="c">${p.zoom}</td><td class="c hide-s">${p.ig}</td><td class="c">${p.add}</td></tr>`).join("")}</tbody></table>
-    ${pieces.length>15?`<button class="more" id="showall">${SHOWALL?"להציג פחות":"להציג את כל "+pieces.length+" היצירות"}</button>`:""}`:`<p class="h">עוד אין נתונים.</p>`}
+  <div class="g2">
+    <div class="card"><h2>מקורות מובילים</h2>${table(count(D.rows.filter(r=>!r[5]),r=>normSrc(r[3])),S.visits,k=>esc(srcName(k)),null,6)}</div>
+    <div class="card"><h2>יצירות מובילות</h2>${topPieces(D.V,6)}</div>
+  </div>`;
+}
+function src(D,S){
+  const by=count(D.rows.filter(r=>!r[5]),r=>normSrc(r[3]));
+  const vs=s=>D.V.filter(v=>v.s===s);
+  return `<div class="card"><h2>מאיפה מגיעים</h2><p class="h">המקור לפי הקישור שעליו לחצו. "ישיר" = הקלידו את הכתובת, או לחצו על קישור ששותף בהודעה בלי מקור ידוע.</p><div class="scroll"><table><thead><tr><th>מקור</th><th class="n">כניסות</th><th class="n">מבקרים שונים</th><th class="n hide-s">זמן ממוצע</th><th class="n hide-s">עמודים</th><th class="n">הוסיפו לסל</th><th class="n">שלחו בקשה</th><th class="n hide-s">וואטסאפ</th></tr></thead><tbody>
+    ${by.map(([s,n])=>{const v=vs(s),st=stats(D.rows.filter(r=>!r[5]&&normSrc(r[3])===s),v);return `<tr><td>${esc(srcName(s))}</td><td class="n">${n}</td><td class="n">${st.uniq}</td><td class="n hide-s">${fmtSecs(st.avg)}</td><td class="n hide-s">${isFinite(st.pp)?st.pp.toFixed(1):"—"}</td><td class="n">${st.adds}</td><td class="n">${st.sent}</td><td class="n hide-s">${st.wa}</td></tr>`}).join("")||`<tr><td colspan="8" class="note">אין נתונים.</td></tr>`}</tbody></table></div></div>
+  <div class="g2">
+    <div class="card"><h2>אתרים שהפנו</h2><p class="h">הכתובת המדויקת של האתר או האפליקציה שממנה הגיעו.</p>${table(count(D.V.filter(v=>v.ref),v=>v.ref),D.V.length,esc,null,20)}</div>
+    <div class="card"><h2>באיזה דפדפן פתחו</h2><p class="h">הרבה נכנסים מתוך הדפדפן של אינסטגרם או פייסבוק עצמם.</p>${table(count(D.V,v=>v.br||"other"),D.V.length,k=>esc(BR[k]||k))}</div>
   </div>
-  <div class="grid2">
-    <div class="card"><h2>מכשיר</h2>${table(Object.entries(V.reduce((o,v)=>(o[v.dev]=(o[v.dev]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]),V.length,k=>esc(DEV[k]||k))}
-      <h2 style="margin-top:18px">שפה</h2>${table(Object.entries(V.reduce((o,v)=>(o[v.lang]=(o[v.lang]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]),V.length,k=>k==="he"?"עברית":"אנגלית")}</div>
-    <div class="card"><h2>עיר</h2><p class="h">לפי המיקום המשוער של חיבור האינטרנט.</p>${table(Object.entries(V.reduce((o,v)=>{const c=v.city||"לא ידוע";o[c]=(o[c]||0)+1;return o},{})).sort((a,b)=>b[1]-a[1]).slice(0,15),V.length,esc)}</div>
+  <div class="card"><h2>עמוד הכניסה</h2><p class="h">העמוד הראשון שראו בביקור.</p>${table(count(D.V.filter(v=>v.land),v=>v.land),D.V.length,k=>esc(pageName(k)),null,15)}</div>`;
+}
+function aud(D,S){
+  const swB=w=>!w?"לא ידוע":w<400?"טלפון קטן (עד 400)":w<768?"טלפון גדול (400–767)":w<1024?"טאבלט (768–1023)":w<1440?"מחשב נייד (1024–1439)":"מסך גדול (1440+)";
+  const cities=count(D.V,v=>v.city?(v.city+(v.cc&&v.cc!=="IL"?", "+regionName(v.cc):"")):"לא ידוע");
+  return `<div class="g2">
+    <div class="card"><h2>מדינות</h2><p class="h">מחוץ לישראל רואים את עמוד "בקרוב", אבל הכניסה נספרת.</p>${table(count(D.rows,r=>r[2]),D.rows.length,c=>`${flag(c)} ${esc(regionName(c))}`,c=>c!=="IL"?`<span class="tag">ראו ״בקרוב״</span>`:"",25)}</div>
+    <div class="card"><h2>ערים</h2><p class="h">לפי המיקום המשוער של חיבור האינטרנט (לפעמים מראה את העיר של ספק האינטרנט).</p>${table(cities,D.V.length,esc,null,25)}</div>
   </div>
-  ${camps.length?`<div class="card"><h2>קמפיינים</h2><p class="h">ביקורים שהגיעו מקישורי קמפיין, ומה עשו בהם.</p><table><thead><tr><th>קמפיין</th><th class="c">כניסות</th><th class="c">הוסיפו לבקשה</th><th class="c">שלחו בקשה</th><th class="c hide-s">וואטסאפ</th></tr></thead><tbody>
-    ${camps.map(c=>{const vs=V.filter(v=>v.camp===c);return `<tr><td>${esc(c)}</td><td class="c">${ROWS.filter(r=>r[6]===c).length}</td><td class="c">${vs.filter(v=>Object.keys(v.add).length).length}</td><td class="c">${vs.filter(v=>v.ev.sent).length}</td><td class="c hide-s">${vs.filter(v=>v.ev.wa).length}</td></tr>`}).join("")}</tbody></table></div>`:""}
+  <div class="g3">
+    <div class="card"><h2>אזור</h2>${table(count(D.V,v=>v.region||"לא ידוע"),D.V.length,esc,null,12)}</div>
+    <div class="card"><h2>מכשיר</h2>${table(count(D.V,v=>v.dev),D.V.length,k=>esc(DEV[k]||k))}<h2 style="margin-top:16px">גודל מסך</h2>${table(count(D.V,v=>swB(v.sw)),D.V.length,esc)}</div>
+    <div class="card"><h2>מערכת הפעלה</h2>${table(count(D.V,v=>v.os||"other"),D.V.length,k=>esc(OS[k]||k))}<h2 style="margin-top:16px">דפדפן</h2>${table(count(D.V,v=>v.br||"other"),D.V.length,k=>esc(BR[k]||k))}</div>
+  </div>
+  <div class="g3">
+    <div class="card"><h2>שפת האתר</h2><p class="h">באיזו שפה ראו את האתר.</p>${table(count(D.V,v=>v.lang),D.V.length,k=>k==="he"?"עברית":"אנגלית")}</div>
+    <div class="card"><h2>שפת הטלפון / המחשב</h2>${table(count(D.V,v=>(v.bl||"").slice(0,2)||null),D.V.length,k=>esc(langName(k)),null,10)}</div>
+    <div class="card"><h2>חדשים וחוזרים</h2>${table(count(D.rows.filter(r=>!r[5]),r=>r[4]),S.visits,k=>k?"חוזרים (כבר היו באתר)":"חדשים (פעם ראשונה)")}</div>
+  </div>
+  <div class="card"><h2>שעות ביום</h2><p class="h">שעון ישראל.</p>${barChart(Array.from({length:24},(_,h)=>[String(h),String(h)]),[{m:new Map(count(D.rows.filter(r=>!r[5]),r=>String(+r[1])))}],"",140)}</div>`;
+}
+function pieceRows(V){
+  const P={};const g=k=>P[k]||(P[k]={k,seen:0,dwell:0,zoom:0,pic2:0,ig:0,add:0,sent:0});
+  V.forEach(v=>{Object.keys(v.seen||{}).forEach(k=>g(k).seen++);Object.entries(v.dwell||{}).forEach(([k,n])=>g(k).dwell+=n);
+    ["zoom","pic2","ig","add"].forEach(f=>Object.entries(v[f]||{}).forEach(([k,n])=>{if(k!=="x")g(k)[f]+=n}));
+    (v.sentp||[]).forEach(k=>g(k).sent++)});
+  return Object.values(P).filter(p=>p.k!=="x").map(p=>({...p,avg:p.seen?p.dwell/p.seen:0,score:p.seen+p.zoom*3+p.pic2*2+p.ig*3+p.add*8+p.sent*15}));
+}
+const pic=k=>{const x=NAMES[k];return x&&x.i?`<img src="/images/w600/${esc(String(x.i).split("/").pop())}" alt="" loading="lazy">`:""};
+function topPieces(V,n){const r=pieceRows(V).sort((a,b)=>b.score-a.score).slice(0,n);return r.length?`<table><tbody>${r.map(p=>`<tr><td class="pt">${pic(p.k)}${esc((NAMES[p.k]||{}).n||p.k)}</td><td class="n">${p.seen} צפיות · ${p.add} לסל</td></tr>`).join("")}</tbody></table>`:`<p class="h">עוד אין נתונים.</p>`}
+function pieces(D){
+  let r=pieceRows(D.V);
+  if(PCAT)r=r.filter(p=>(NAMES[p.k]||{}).c===PCAT);
+  if(PQ)r=r.filter(p=>p.k.includes(PQ)||String((NAMES[p.k]||{}).n||"").toLowerCase().includes(PQ.toLowerCase()));
+  r.sort((a,b)=>(b[PSORT]||0)-(a[PSORT]||0));
+  const cats=count(D.V.flatMap(v=>Object.keys(v.cats||{})),k=>k);
+  const th=(k,l,c)=>`<th class="s n ${c||""}" data-sort="${k}">${l}${PSORT===k?" ▼":""}</th>`;
+  return `<div class="card"><h2>כל היצירות</h2><p class="h">"צפיות" = בכמה ביקורים היצירה הייתה על המסך לפחות שנייה. "זמן" = כמה זמן בממוצע הסתכלו עליה. לחיצה על כותרת עמודה ממיינת לפיה.</p>
+    <div class="tools"><select id="pcat"><option value="">כל הקולקציות</option>${Object.entries(CATHE).map(([k,l])=>`<option value="${k}"${PCAT===k?" selected":""}>${l}</option>`).join("")}</select>
+    <input id="pq" placeholder="חיפוש שם או מספר" value="${esc(PQ)}"><button id="pcsv">הורדה לאקסל (CSV)</button></div>
+    <div class="scroll"><table><thead><tr><th>יצירה</th>${th("seen","צפיות")}${th("avg","זמן","hide-s")}${th("zoom","הגדלה")}${th("pic2","תמונה 2","hide-s")}${th("ig","סרטון","hide-s")}${th("add","לסל")}${th("sent","בבקשה")}${th("score","ציון עניין","hide-s")}</tr></thead><tbody>
+    ${r.map(p=>`<tr><td class="pt">${pic(p.k)}${esc((NAMES[p.k]||{}).n||"")} <small class="note">${esc(p.k)}</small></td><td class="n">${p.seen}</td><td class="n hide-s">${fmtSecs(p.avg)}</td><td class="n">${p.zoom}</td><td class="n hide-s">${p.pic2}</td><td class="n hide-s">${p.ig}</td><td class="n">${p.add}</td><td class="n">${p.sent}</td><td class="n hide-s">${p.score}</td></tr>`).join("")||`<tr><td colspan="9" class="note">עוד אין נתונים.</td></tr>`}</tbody></table></div></div>
+  <div class="card"><h2>קולקציות</h2><p class="h">בכמה ביקורים נכנסו לכל קולקציה.</p>${table(cats,D.V.length,k=>esc(CATHE[k]||k))}</div>`;
+}
+function beh(D){
+  const V=D.V,n=V.length;
+  const pv=count(V.flatMap(v=>(v.path||[]).map(p=>p[0])),k=>k);
+  const exitP=count(V.filter(v=>(v.path||[]).length),v=>v.path[v.path.length-1][0]);
+  const durB=s=>s<10?"פחות מ־10 שניות":s<30?"10–30 שניות":s<60?"30–60 שניות":s<180?"1–3 דקות":s<600?"3–10 דקות":"יותר מ־10 דקות";
+  const order=["פחות מ־10 שניות","10–30 שניות","30–60 שניות","1–3 דקות","3–10 דקות","יותר מ־10 דקות"];
+  const ppB=p=>p<=1?"עמוד אחד":p<=3?"2–3 עמודים":p<=6?"4–6 עמודים":"7 ומעלה";
+  const steps=[["כל הביקורים",n],["נכנסו לקולקציה",V.filter(v=>Object.keys(v.cats||{}).length).length],["ראו לפחות יצירה אחת",V.filter(v=>Object.keys(v.seen||{}).length).length],["הגדילו תמונה או פתחו סרטון",V.filter(v=>Object.keys(v.zoom||{}).length||Object.keys(v.ig||{}).length).length],["הוסיפו לסל",V.filter(v=>Object.keys(v.add||{}).length).length],["פתחו את הסל",V.filter(v=>(v.path||[]).some(p=>p[0]==="request")).length],["שלחו בקשה",V.filter(v=>(v.ev||{}).sent).length]];
+  const E={};V.forEach(v=>Object.entries(v.ev||{}).forEach(([k,c])=>{E[k]=E[k]||{n:0,v:0};E[k].n+=c;E[k].v++}));
+  const sumF=f=>V.reduce((a,v)=>a+Object.values(v[f]||{}).reduce((x,y)=>x+y,0),0),hasF=f=>V.filter(v=>Object.keys(v[f]||{}).length).length;
+  const acts=[["לחצו על וואטסאפ",(E.wa||{}).n||0,(E.wa||{}).v||0],["לחצו על מייל",(E.mail||{}).n||0,(E.mail||{}).v||0],["עברו לפרופיל באינסטגרם",(E.igprofile||{}).n||0,(E.igprofile||{}).v||0],["פתחו סרטון של יצירה",sumF("ig"),hasF("ig")],["הגדילו תמונה",sumF("zoom"),hasF("zoom")],["עברו לתמונה הנוספת",sumF("pic2"),hasF("pic2")],["הוסיפו לסל",sumF("add"),hasF("add")],["הסירו מהסל",(E.remove||{}).n||0,(E.remove||{}).v||0],["פתחו עבודה בגלריה",(E.galleryclick||{}).n||0,(E.galleryclick||{}).v||0],["הפעילו סרטון בגלריה",(E.video||{}).n||0,(E.video||{}).v||0],["החליפו שפה",(E.lang||{}).n||0,(E.lang||{}).v||0],["שלחו בקשה",(E.sent||{}).n||0,(E.sent||{}).v||0]];
+  return `<div class="card"><h2>הדרך לבקשה</h2><p class="h">מכל הביקורים: כמה הגיעו לכל שלב.</p><div class="funnel">${steps.map(([l,c])=>`<div><span>${l}</span><b style="width:${Math.max(4,pct(c,n||1))}%">${c} · ${pct(c,n)}%</b></div>`).join("")}</div></div>
+  <div class="card"><h2>פעולות</h2><table><thead><tr><th>פעולה</th><th class="n">פעמים</th><th class="n">ביקורים</th></tr></thead><tbody>${acts.map(([l,a,b])=>`<tr><td>${l}</td><td class="n">${a}</td><td class="n">${b}</td></tr>`).join("")}</tbody></table></div>
+  <div class="g2">
+    <div class="card"><h2>עמודים שנצפו</h2><p class="h">כמה פעמים נפתח כל עמוד.</p>${table(pv,pv.reduce((a,x)=>a+x[1],0),k=>esc(pageName(k)),null,20)}</div>
+    <div class="card"><h2>עמוד יציאה</h2><p class="h">העמוד האחרון בביקור.</p>${table(exitP,n,k=>esc(pageName(k)),null,15)}</div>
+  </div>
+  <div class="g2">
+    <div class="card"><h2>כמה זמן נשארו</h2>${table(count(V,v=>durB(v.secs||0)).sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0])),n,esc)}</div>
+    <div class="card"><h2>כמה עמודים ראו</h2>${table(count(V,v=>ppB(v.pages||0)),n,esc)}</div>
+  </div>
+  ${Object.keys(V.reduce((o,v)=>Object.assign(o,v.proj||{}),{})).length?`<div class="card"><h2>עבודות בגלריה שנפתחו</h2>${table(count(V.flatMap(v=>Object.keys(v.proj||{})),k=>k),n,esc)}</div>`:""}`;
+}
+function visits(D){
+  const V=D.V.slice().sort((a,b)=>b.start-a.start);
+  const t=ms=>new Date(ms).toLocaleString("he-IL",{timeZone:"Asia/Jerusalem",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
+  const icons=v=>[(Object.keys(v.add||{}).length?"🛍":""),((v.ev||{}).sent?"✉️":""),((v.ev||{}).wa?"💬":""),(Object.keys(v.zoom||{}).length?"🔍":""),(Object.keys(v.ig||{}).length?"▶":"")].join(" ");
+  return `<div class="card"><h2>כל הביקורים</h2><p class="h">כל שורה היא ביקור אחד, מהחדש לישן. לחיצה על שורה מראה את כל הפרטים: הדרך באתר, היצירות שראו וכמה זמן.<br>🛍 הוסיפו לסל · ✉️ שלחו בקשה · 💬 וואטסאפ · 🔍 הגדילו · ▶ סרטון</p>
+  <div class="tools"><button id="vcsv">הורדה לאקסל (CSV)</button><span class="note">${V.length} ביקורים</span></div>
+  <div class="scroll"><table class="vt"><thead><tr><th>מתי</th><th>מאיפה</th><th class="hide-s">מכשיר</th><th>מקור</th><th class="n hide-s">עמודים</th><th class="n">זמן</th><th class="n hide-s">יצירות</th><th>פעולות</th></tr></thead><tbody>
+  ${V.slice(0,VLIMIT).map(v=>`<tr class="visit" data-sid="${esc(v.sid)}"><td>${t(v.start)}</td><td>${flag(v.cc)} ${esc(v.city||regionName(v.cc))}</td><td class="hide-s">${esc(DEV[v.dev]||"")} · ${esc(OS[v.os]||"")}</td><td>${esc(srcName(v.s))}${v.camp?` <span class="tag">${esc(v.camp)}</span>`:""}</td><td class="n hide-s">${v.pages||0}</td><td class="n">${fmtSecs(v.secs||0)}</td><td class="n hide-s">${Object.keys(v.seen||{}).length}</td><td class="icons">${icons(v)}</td></tr>
+  ${OPEN===v.sid?detail(v):""}`).join("")||`<tr><td colspan="8" class="note">אין ביקורים בטווח הזה.</td></tr>`}</tbody></table></div>
+  ${V.length>VLIMIT?`<button class="tools" id="vmore" style="margin-top:10px;font:inherit;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer">להציג עוד</button>`:""}</div>`;
+}
+function detail(v){
+  const seen=Object.keys(v.seen||{}).map(k=>({k,d:(v.dwell||{})[k]||0})).sort((a,b)=>b.d-a.d);
+  const acts=[];["zoom","pic2","ig","add"].forEach(f=>Object.keys(v[f]||{}).forEach(k=>acts.push(`${{zoom:"הגדילו",pic2:"תמונה נוספת",ig:"סרטון",add:"לסל"}[f]}: ${esc((NAMES[k]||{}).n||k)}`)));
+  Object.entries(v.ev||{}).forEach(([k,n])=>acts.push(`${{wa:"וואטסאפ",mail:"מייל",igprofile:"פרופיל אינסטגרם",video:"סרטון בגלריה",lang:"החלפת שפה",sent:"שלחו בקשה",remove:"הסרה מהסל",galleryclick:"עבודה בגלריה"}[k]||k}${n>1?" ×"+n:""}`));
+  return `<tr class="detail"><td colspan="8">
+    <div><b>הדרך באתר:</b><div class="path">${(v.path||[]).map(p=>`<span>${esc(pageName(p[0]))} <small class="note">${fmtSecs(p[1])}</small></span>`).join(" ← ")||"—"}</div></div>
+    <div><b>פרטים:</b> ${esc(DEV[v.dev]||"")} · ${esc(OS[v.os]||"")} · ${esc(BR[v.br]||"")} · מסך ${v.sw||"?"} · האתר ב${v.lang==="he"?"עברית":"אנגלית"} · שפת המכשיר ${esc(langName((v.bl||"").slice(0,2)))} · ${v.ret===1?"מבקר חוזר":v.ret===0?"מבקר חדש":""} · ${esc([v.city,v.region,regionName(v.cc)].filter(Boolean).join(", "))}${v.ref?` · הגיע מ־${esc(v.ref)}`:""}${v.med?` · ${esc(v.med)}`:""}</div>
+    ${seen.length?`<div style="margin-top:6px"><b>יצירות שראו:</b> ${seen.map(s=>`${esc((NAMES[s.k]||{}).n||s.k)} <small class="note">(${fmtSecs(s.d)})</small>`).join(" · ")}</div>`:""}
+    ${acts.length?`<div style="margin-top:6px"><b>פעולות:</b> ${acts.join(" · ")}</div>`:""}
+    ${(v.sentp||[]).length?`<div style="margin-top:6px"><b>בבקשה שנשלחה:</b> ${v.sentp.map(k=>esc((NAMES[k]||{}).n||k)).join(" · ")}</div>`:""}
+  </td></tr>`;
+}
+function camp(D){
+  const camps=[...new Set(D.rows.map(r=>r[6]).filter(Boolean).concat(D.V.map(v=>v.camp).filter(Boolean)))];
+  return `${camps.length?`<div class="card"><h2>קמפיינים</h2><p class="h">ביקורים שהגיעו מקישורי קמפיין, ומה עשו בהם.</p><div class="scroll"><table><thead><tr><th>קמפיין</th><th class="n">כניסות</th><th class="n">מבקרים שונים</th><th class="n hide-s">זמן ממוצע</th><th class="n">לסל</th><th class="n">בקשות</th><th class="n hide-s">וואטסאפ</th></tr></thead><tbody>
+    ${camps.map(c=>{const st=stats(D.rows.filter(r=>r[6]===c),D.V.filter(v=>v.camp===c));return `<tr><td>${esc(c)}</td><td class="n">${st.visits}</td><td class="n">${st.uniq}</td><td class="n hide-s">${fmtSecs(st.avg)}</td><td class="n">${st.adds}</td><td class="n">${st.sent}</td><td class="n hide-s">${st.wa}</td></tr>`}).join("")}</tbody></table></div></div>
+    <div class="card"><h2>לפי סוג פרסום</h2>${table(count(D.V.filter(v=>v.med),v=>v.med),D.V.filter(v=>v.med).length,k=>esc(MEDN[k]||k))}</div>`:`<div class="card"><h2>קמפיינים</h2><p class="h">עוד אין כניסות מקישורי קמפיין בטווח הזה. יוצרים קישור למטה ומשתמשים בו בפוסט, בסטורי או במודעה.</p></div>`}
   ${gen()}`;
 }
-/* campaign links: one link per post, story or ad, so each one can be counted */
+/* ---------- campaign links ---------- */
 const SRCS=[["instagram","אינסטגרם"],["facebook","פייסבוק"],["whatsapp","וואטסאפ"],["tiktok","טיקטוק"],["google","גוגל"],["newsletter","דיוור / מייל"],["print","כרטיס ביקור / QR"],["other","אחר"]];
 const MEDS=[["story","סטורי"],["post","פוסט"],["reel","ריל"],["bio","קישור בביו"],["ad","מודעה ממומנת"],["message","הודעה"]];
+const MEDN=Object.fromEntries(MEDS);
 let G={src:"instagram",med:"story",camp:"",to:""};
 function genUrl(){const u=new URL("https://yafitmor.com/");u.searchParams.set("utm_source",G.src);u.searchParams.set("utm_medium",G.med);const c=(G.camp||"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");if(c)u.searchParams.set("utm_campaign",c);return u.toString()+(G.to?"#"+G.to:"")}
-function gen(){return `<div class="card" id="gencard"><h2>יצירת קישור לקמפיין</h2><p class="h">לכל פוסט, סטורי או מודעה יוצרים קישור משלו, ואז רואים כאן בדיוק כמה נכנסו ממנו ומה עשו. את שם הקמפיין כותבים באנגלית, למשל: passover-sale.</p>
-  <div class="gen">
-    <label>איפה הקישור יפורסם<select id="gsrc">${SRCS.map(o=>`<option value="${o[0]}"${G.src===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></label>
-    <label>סוג<select id="gmed">${MEDS.map(o=>`<option value="${o[0]}"${G.med===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></label>
-    <label>לאן הקישור מוביל<select id="gto"><option value="">דף הבית</option>${Object.entries(CATHE).map(([k,l])=>`<option value="${k}"${G.to===k?" selected":""}>${l}</option>`).join("")}</select></label>
-  </div>
+function gen(){return `<div class="card"><h2>יצירת קישור לקמפיין</h2><p class="h">לכל פוסט, סטורי או מודעה יוצרים קישור משלו, ואז רואים כאן בדיוק כמה נכנסו ממנו ומה עשו. את שם הקמפיין כותבים באנגלית, למשל: passover-sale.</p>
+  <div class="gen"><label>איפה הקישור יפורסם<select id="gsrc">${SRCS.map(o=>`<option value="${o[0]}"${G.src===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></label>
+  <label>סוג<select id="gmed">${MEDS.map(o=>`<option value="${o[0]}"${G.med===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></label>
+  <label>לאן הקישור מוביל<select id="gto"><option value="">דף הבית</option>${Object.entries(CATHE).map(([k,l])=>`<option value="${k}"${G.to===k?" selected":""}>${l}</option>`).join("")}<option value="gallery"${G.to==="gallery"?" selected":""}>גלריה</option></select></label></div>
   <div class="gen" style="grid-template-columns:1fr"><label>שם הקמפיין (באנגלית)<input id="gcamp" value="${esc(G.camp)}" placeholder="למשל: new-collection-dec" dir="ltr"></label></div>
   <div class="link"><input id="glink" readonly value="${esc(genUrl())}"><button id="gcopy">העתקה</button></div></div>`}
-function wireGen(){
-  const up=()=>{document.getElementById("glink").value=genUrl()};
-  [["gsrc","src"],["gmed","med"],["gto","to"]].forEach(([id,k])=>{const e=document.getElementById(id);if(e)e.onchange=()=>{G[k]=e.value;up()}});
-  const c=document.getElementById("gcamp");if(c)c.oninput=()=>{G.camp=c.value;up()};
-  const b=document.getElementById("gcopy");if(b)b.onclick=async()=>{const i=document.getElementById("glink");try{await navigator.clipboard.writeText(i.value)}catch(e){i.select();document.execCommand("copy")}b.textContent="הועתק ✓";setTimeout(()=>b.textContent="העתקה",1500)};
-  const sa=document.getElementById("showall");if(sa)sa.onclick=()=>{SHOWALL=!SHOWALL;draw()};
+
+/* ---------- CSV ---------- */
+function csv(name,head,rows){
+  const q=v=>{const s=String(v??"");return /[",\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
+  const text="\ufeff"+[head,...rows].map(r=>r.map(q).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
-function draw(){
-  const all=ROWS,il=all.filter(r=>!r[5]),abroad=all.filter(r=>r[5]);
-  const ret=all.filter(r=>r[4]).length,neu=all.length-ret;
-  // buckets
-  const by=byS.value,buckets=[];
-  if(by==="d"){for(let d=fromI.value;d<=toI.value&&buckets.length<400;d=addDays(d,1))buckets.push([d,fmtD(d)])}
-  else if(by==="w"){for(let d=weekStart(fromI.value);d<=toI.value;d=addDays(d,7))buckets.push([d,fmtD(d)])}
-  else{let d=fromI.value.slice(0,7);while(d<=toI.value.slice(0,7)){buckets.push([d,d.slice(5)+"/"+d.slice(2,4)]);const[y,m]=d.split("-").map(Number);d=m===12?`${y+1}-01`:`${y}-${String(m+1).padStart(2,"0")}`}}
-  const bkey=r=>by==="d"?r[0]:by==="w"?weekStart(r[0]):r[0].slice(0,7);
-  const per=new Map(buckets.map(b=>[b[0],[0,0]]));all.forEach(r=>{const v=per.get(bkey(r));if(v)v[r[4]?1:0]++});
-  const max=Math.max(1,...[...per.values()].map(v=>v[0]+v[1]));
-  const narrow=matchMedia("(max-width:760px)").matches;const step=Math.ceil(buckets.length/(narrow?5:16));
-  const hours=Array.from({length:24},(_,h)=>all.filter(r=>+r[1]===h).length),hmax=Math.max(1,...hours);
-  out.innerHTML=`
-  <div class="kpis">
-    <div class="kpi"><b>${all.length}</b><span>כניסות לאתר</span></div>
-    <div class="kpi"><b>${neu}</b><span>מבקרים חדשים</span></div>
-    <div class="kpi"><b>${ret}</b><span>מבקרים חוזרים${all.length?` (${Math.round(ret/all.length*100)}%)`:""}</span></div>
-    <div class="kpi"><b>${abroad.length}</b><span>ניסו להיכנס מחו״ל (ראו "בקרוב")</span></div>
-  </div>
-  <div class="card"><h2>כניסות ${by==="d"?"לפי יום":by==="w"?"לפי שבוע":"לפי חודש"}</h2>
-    <div class="chart">${buckets.map(([k])=>{const[n,r]=per.get(k);return `<div class="col" title="${k}: ${n+r} כניסות (${r} חוזרים)">${n+r&&buckets.length<=31?`<em>${n+r}</em>`:""}<i class="r" style="height:${r/max*100}%"></i><i style="height:${n/max*100}%"></i></div>`}).join("")}</div>
-    <div class="xl">${buckets.map(([k,l],i)=>`<span>${i%step===0?l:""}</span>`).join("")}</div>
-    <div class="legend"><span><i style="background:var(--acc)"></i>חדשים</span><span><i style="background:var(--acc2)"></i>חוזרים</span></div>
-  </div>
-  <div class="grid2">
-    <div class="card"><h2>מאיפה הגיעו</h2><p class="h">האתר או האפליקציה שממנה לחצו על הקישור.</p>${table(count(all,r=>srcName(r[3])),all.length,esc)}</div>
-    <div class="card"><h2>מאיזו מדינה</h2><p class="h">מחוץ לישראל רואים את עמוד "בקרוב", אבל הכניסה נספרת כאן.</p>${table(count(all,r=>r[2]),all.length,c=>esc(regionName(c)),c=>c!=="IL"?`<span class="tag">ראו "בקרוב"</span>`:"")}</div>
-  </div>
-  <div class="grid2">
-    <div class="card"><h2>כניסות מחו״ל: מאיפה הגיעו</h2><p class="h">אנשים שלחצו על הקישור מחוץ לישראל.</p>${table(count(abroad,r=>regionName(r[2])+" · "+srcName(r[3])),Math.max(1,abroad.length),esc)}</div>
-    <div class="card"><h2>שעות ביום</h2><p class="h">באיזו שעה (שעון ישראל) נכנסים הכי הרבה.</p>
-      <div class="chart" style="height:130px">${hours.map(n=>`<div class="col" title="${n}">${n?`<em>${n}</em>`:""}<i style="height:${n/hmax*100}%"></i></div>`).join("")}</div>
-      <div class="xl">${hours.map((_,h)=>`<span>${h%(narrow?6:3)===0?h:""}</span>`).join("")}</div></div>
-  </div>
-  ${more()}
-  <p class="sub">הספירה התחילה ביום שהעדכון הזה עלה לאתר. כניסות מתוך עמוד הניהול ומתצוגה מקדימה לא נספרות. ${il.length} מהכניסות היו מישראל.</p>`;
-  wireGen();
+function wire(){
+  document.querySelectorAll("th[data-sort]").forEach(th=>th.onclick=()=>{PSORT=th.dataset.sort;draw()});
+  const pc=$("pcat");if(pc)pc.onchange=()=>{PCAT=pc.value;draw()};
+  const pq=$("pq");if(pq){pq.oninput=()=>{PQ=pq.value;clearTimeout(pq._t);pq._t=setTimeout(()=>{draw();const n=$("pq");n.focus();n.setSelectionRange(n.value.length,n.value.length)},350)}}
+  const pcsv=$("pcsv");if(pcsv)pcsv.onclick=()=>{const D=filtered();csv(`yafitmor-pieces-${D.f}-${D.t}.csv`,["מספר","שם","קולקציה","צפיות","זמן ממוצע (שניות)","הגדלות","תמונה נוספת","סרטון","הוספות לסל","בבקשות שנשלחו"],pieceRows(D.V).sort((a,b)=>b.score-a.score).map(p=>[p.k,(NAMES[p.k]||{}).n||"",CATHE[(NAMES[p.k]||{}).c]||"",p.seen,Math.round(p.avg),p.zoom,p.pic2,p.ig,p.add,p.sent]))};
+  const vcsv=$("vcsv");if(vcsv)vcsv.onclick=()=>{const D=filtered();csv(`yafitmor-visits-${D.f}-${D.t}.csv`,["תאריך ושעה","מדינה","עיר","אזור","מכשיר","מערכת","דפדפן","שפת האתר","מקור","קמפיין","סוג","עמוד כניסה","עמודים","שניות","יצירות שנצפו","הוסיפו לסל","שלחו בקשה","וואטסאפ","דרך באתר"],D.V.sort((a,b)=>b.start-a.start).map(v=>[new Date(v.start).toLocaleString("he-IL",{timeZone:"Asia/Jerusalem"}),regionName(v.cc),v.city||"",v.region||"",DEV[v.dev]||"",OS[v.os]||"",BR[v.br]||"",v.lang,srcName(v.s),v.camp||"",v.med||"",pageName(v.land||""),v.pages||0,v.secs||0,Object.keys(v.seen||{}).length,Object.keys(v.add||{}).join(" "),(v.sentp||[]).join(" "),(v.ev||{}).wa||0,(v.path||[]).map(p=>pageName(p[0])).join(" > ")]))};
+  document.querySelectorAll("tr.visit").forEach(tr=>tr.onclick=()=>{OPEN=OPEN===tr.dataset.sid?null:tr.dataset.sid;draw()});
+  const vm=$("vmore");if(vm)vm.onclick=()=>{VLIMIT+=200;draw()};
+  const up=()=>{const l=$("glink");if(l)l.value=genUrl()};
+  [["gsrc","src"],["gmed","med"],["gto","to"]].forEach(([id,k])=>{const e=$(id);if(e)e.onchange=()=>{G[k]=e.value;up()}});
+  const c=$("gcamp");if(c)c.oninput=()=>{G.camp=c.value;up()};
+  const b=$("gcopy");if(b)b.onclick=async()=>{const i=$("glink");try{await navigator.clipboard.writeText(i.value)}catch(e){i.select();document.execCommand("copy")}b.textContent="הועתק ✓";setTimeout(()=>b.textContent="העתקה",1500)};
 }
 YM.mountTopBar({shift:"pad",links:[
   {href:"/admin/",text:"← ניהול היצירות"},
@@ -240,7 +418,7 @@ YM.mountTopBar({shift:"pad",links:[
   {href:"/admin/bulk.html",text:"פעולות ומחיקה"},
   {href:"/admin/stats.html",text:"סטטיסטיקה",on:true},
   {href:"/admin/crm/",text:"לקוחות ↗",blank:true}]});
-setRange("30");
+setRange("7");
 </script>
 </body>
 </html>

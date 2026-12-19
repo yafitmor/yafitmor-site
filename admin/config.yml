@@ -85,12 +85,11 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
-      - name: image2
-        label: "תמונה נוספת"
-        widget: image
+      - name: images
+        label: "תמונות נוספות"
+        widget: ympics
         required: false
-        choose_url: false
-        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
+        hint: "לא חובה. אפשר לבחור כמה תמונות בבת אחת (מזוויות שונות, תלויה על הקיר וכו׳). באתר יופיע אייקון תמונות משמאל לתמונה הראשית. רק התמונה הראשית מובילה לאינסטגרם."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -202,12 +201,11 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
-      - name: image2
-        label: "תמונה נוספת"
-        widget: image
+      - name: images
+        label: "תמונות נוספות"
+        widget: ympics
         required: false
-        choose_url: false
-        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
+        hint: "לא חובה. אפשר לבחור כמה תמונות בבת אחת (מזוויות שונות, תלויה על הקיר וכו׳). באתר יופיע אייקון תמונות משמאל לתמונה הראשית. רק התמונה הראשית מובילה לאינסטגרם."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -319,12 +317,11 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
-      - name: image2
-        label: "תמונה נוספת"
-        widget: image
+      - name: images
+        label: "תמונות נוספות"
+        widget: ympics
         required: false
-        choose_url: false
-        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
+        hint: "לא חובה. אפשר לבחור כמה תמונות בבת אחת (מזוויות שונות, תלויה על הקיר וכו׳). באתר יופיע אייקון תמונות משמאל לתמונה הראשית. רק התמונה הראשית מובילה לאינסטגרם."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -436,12 +433,11 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
-      - name: image2
-        label: "תמונה נוספת"
-        widget: image
+      - name: images
+        label: "תמונות נוספות"
+        widget: ympics
         required: false
-        choose_url: false
-        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
+        hint: "לא חובה. אפשר לבחור כמה תמונות בבת אחת (מזוויות שונות, תלויה על הקיר וכו׳). באתר יופיע אייקון תמונות משמאל לתמונה הראשית. רק התמונה הראשית מובילה לאינסטגרם."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -553,12 +549,11 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
-      - name: image2
-        label: "תמונה נוספת"
-        widget: image
+      - name: images
+        label: "תמונות נוספות"
+        widget: ympics
         required: false
-        choose_url: false
-        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
+        hint: "לא חובה. אפשר לבחור כמה תמונות בבת אחת (מזוויות שונות, תלויה על הקיר וכו׳). באתר יופיע אייקון תמונות משמאל לתמונה הראשית. רק התמונה הראשית מובילה לאינסטגרם."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -670,12 +665,11 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
-      - name: image2
-        label: "תמונה נוספת"
-        widget: image
+      - name: images
+        label: "תמונות נוספות"
+        widget: ympics
         required: false
-        choose_url: false
-        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
+        hint: "לא חובה. אפשר לבחור כמה תמונות בבת אחת (מזוויות שונות, תלויה על הקיר וכו׳). באתר יופיע אייקון תמונות משמאל לתמונה הראשית. רק התמונה הראשית מובילה לאינסטגרם."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -787,12 +781,11 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
-      - name: image2
-        label: "תמונה נוספת"
-        widget: image
+      - name: images
+        label: "תמונות נוספות"
+        widget: ympics
         required: false
-        choose_url: false
-        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
+        hint: "לא חובה. אפשר לבחור כמה תמונות בבת אחת (מזוויות שונות, תלויה על הקיר וכו׳). באתר יופיע אייקון תמונות משמאל לתמונה הראשית. רק התמונה הראשית מובילה לאינסטגרם."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -904,12 +897,11 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
-      - name: image2
-        label: "תמונה נוספת"
-        widget: image
+      - name: images
+        label: "תמונות נוספות"
+        widget: ympics
         required: false
-        choose_url: false
-        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
+        hint: "לא חובה. אפשר לבחור כמה תמונות בבת אחת (מזוויות שונות, תלויה על הקיר וכו׳). באתר יופיע אייקון תמונות משמאל לתמונה הראשית. רק התמונה הראשית מובילה לאינסטגרם."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -1021,12 +1013,11 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
-      - name: image2
-        label: "תמונה נוספת"
-        widget: image
+      - name: images
+        label: "תמונות נוספות"
+        widget: ympics
         required: false
-        choose_url: false
-        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
+        hint: "לא חובה. אפשר לבחור כמה תמונות בבת אחת (מזוויות שונות, תלויה על הקיר וכו׳). באתר יופיע אייקון תמונות משמאל לתמונה הראשית. רק התמונה הראשית מובילה לאינסטגרם."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -1132,12 +1123,11 @@ collections:
         widget: image
         hint: "תמונה לאורך עובדת הכי טוב (יחס 4:5), ברוחב 1200 פיקסלים ומעלה. אפשר להעלות ישר מהטלפון."
         choose_url: false
-      - name: image2
-        label: "תמונה נוספת"
-        widget: image
+      - name: images
+        label: "תמונות נוספות"
+        widget: ympics
         required: false
-        choose_url: false
-        hint: "לא חובה. תמונה שנייה של היצירה, למשל מזווית אחרת או תלויה על הקיר. באתר עוברים אליה בנקודות שמתחת לתמונה או בהחלקה."
+        hint: "לא חובה. אפשר לבחור כמה תמונות בבת אחת (מזוויות שונות, תלויה על הקיר וכו׳). באתר יופיע אייקון תמונות משמאל לתמונה הראשית. רק התמונה הראשית מובילה לאינסטגרם."
       - name: price
         label: "מחיר בש״ח"
         widget: number
@@ -1198,48 +1188,41 @@ collections:
         hint: "המקום של היצירה בקולקציה: 1 = ראשונה, 2 = שנייה, 5 = במקום החמישי. ריק = לפי המחיר, מהזול ליקר."
 
 
-  - name: projects
+  - name: gallery
     label: "גלריה"
-    description: "עמוד הגלריה באתר (בתפריט מתחת ל'אודות'). לכל עבודה בגלריה: שם, תמונה, טקסט, ואם רוצים עוד תמונות וקישורים לסרטונים מאינסטגרם או מיוטיוב. העמוד מופיע באתר ברגע שיש לפחות עבודה אחת שלא מוסתרת."
+    label_singular: "עבודה"
+    description: "עמוד הגלריה באתר. כל עבודה: תמונה ראשית, ואם רוצים עוד תמונות של אותה עבודה (כמה זוויות), טקסט וסרטונים. 4 העבודות הראשונות מופיעות גם בדף הבית."
+    folder: "content/gallery"
+    create: true
+    delete: true
+    extension: json
+    format: json
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    identifier_field: title
+    summary: "{{title}}"
+    sortable_fields: ["title", "order"]
+    view_filters:
+      - { label: "מוסתרות", field: hidden, pattern: true }
     editor:
       preview: false
-    files:
-      - name: projects
-        label: "כל העבודות בגלריה"
-        file: "content/projects.json"
-        fields:
-          - name: projects
-            label: "עבודות בגלריה"
-            label_singular: "עבודה"
-            widget: list
-            required: false
-            collapsed: true
-            summary: "{{fields.title}}"
-            add_to_top: true
-            fields:
-              - { name: title, label: "שם העבודה (באנגלית)", widget: string }
-              - { name: title_he, label: "שם העבודה (בעברית)", widget: string, required: false }
-              - { name: cover, label: "תמונה ראשית", widget: image, required: false, choose_url: false, hint: "אם ריק, תוצג התמונה הראשונה מהגלריה." }
-              - { name: summary, label: "משפט קצר (באנגלית)", widget: string, required: false, hint: "מופיע מתחת לשם בגלריה." }
-              - { name: summary_he, label: "משפט קצר (בעברית)", widget: string, required: false }
-              - { name: text, label: "טקסט (באנגלית)", widget: text, required: false, hint: "שורה ריקה בין פסקאות." }
-              - { name: text_he, label: "טקסט (בעברית)", widget: text, required: false }
-              - name: images
-                label: "תמונות"
-                label_singular: "תמונה"
-                widget: list
-                required: false
-                summary: "{{fields.image}}"
-                field: { name: image, label: "תמונה", widget: image, choose_url: false }
-              - name: videos
-                label: "סרטונים"
-                label_singular: "סרטון"
-                widget: list
-                required: false
-                summary: "{{fields.url}}"
-                field: { name: url, label: "קישור לסרטון", widget: string, hint: "קישור מאינסטגרם (https://www.instagram.com/reel/...) או מיוטיוב (https://youtu.be/...)", pattern: ['^https://(www\.)?(instagram\.com|youtube\.com|youtu\.be|m\.youtube\.com)/.+', "צריך קישור מאינסטגרם או מיוטיוב"] }
-              - { name: hidden, label: "להסתיר מהאתר", widget: boolean, default: false, required: false }
-              - { name: order, label: "מיקום קבוע (לא חובה)", widget: number, value_type: int, required: false, hint: "1 = ראשונה בגלריה. ריק = לפי הסדר ברשימה (העליונה ראשונה)." }
+    fields:
+      - { name: title, label: "שם העבודה (באנגלית)", widget: string }
+      - { name: title_he, label: "שם העבודה (בעברית)", widget: string, required: false }
+      - { name: image, label: "תמונה ראשית", widget: image, choose_url: false, hint: "התמונה שמופיעה בגלריה ובדף הבית." }
+      - { name: images, label: "תמונות נוספות של אותה עבודה", widget: ympics, required: false, hint: "לא חובה. אפשר לבחור כמה תמונות בבת אחת, למשל צילומים מכמה זוויות. אפשר לשנות סדר ולהסיר." }
+      - { name: summary, label: "משפט קצר (באנגלית)", widget: string, required: false, hint: "מופיע מתחת לשם בגלריה." }
+      - { name: summary_he, label: "משפט קצר (בעברית)", widget: string, required: false }
+      - { name: text, label: "טקסט (באנגלית)", widget: text, required: false, hint: "שורה ריקה בין פסקאות." }
+      - { name: text_he, label: "טקסט (בעברית)", widget: text, required: false }
+      - name: videos
+        label: "סרטונים"
+        label_singular: "סרטון"
+        widget: list
+        required: false
+        summary: "{{fields.url}}"
+        field: { name: url, label: "קישור לסרטון", widget: string, hint: "קישור מאינסטגרם (https://www.instagram.com/reel/...) או מיוטיוב (https://youtu.be/...)", pattern: ['^https://(www\.)?(instagram\.com|youtube\.com|youtu\.be|m\.youtube\.com)/.+', "צריך קישור מאינסטגרם או מיוטיוב"] }
+      - { name: hidden, label: "להסתיר מהאתר", widget: boolean, default: false, required: false }
+      - { name: order, label: "מיקום קבוע (לא חובה)", widget: number, value_type: int, required: false, hint: "1 = ראשונה בגלריה. ריק = לפי תאריך, החדשה ראשונה." }
 
   - name: site
     label: "הגדרות האתר"

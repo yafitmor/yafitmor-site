@@ -158,5 +158,5 @@
     return refresh;
   }
 
-  window.YM = { token, pending, publishNow, commitFiles, loadPieces, mountTopBar, renameSaveButtons };
+  window.YM = { token, gh, pending, publishNow, commitFiles, loadPieces, mountTopBar, renameSaveButtons };
 })();
