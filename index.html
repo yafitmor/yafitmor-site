@@ -82,6 +82,7 @@ html.a-readable[lang=he] body *{font-family:Arial,Helvetica,sans-serif!important
 .lbx{top:max(16px,env(safe-area-inset-top));right:16px}
 .lbp{left:14px;top:50%;margin-top:-24px}.lbn{right:14px;top:50%;margin-top:-24px}
 .lb button[hidden]{display:none}
+.lbc{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;letter-spacing:.08em;opacity:.8;direction:ltr;font-variant-numeric:tabular-nums}
 /* preview banner */
 .prevbar{position:sticky;top:0;z-index:30;background:#b8860b;color:#fff;padding:10px 18px;font-size:14px;display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
 .prevbar[hidden]{display:none}
@@ -92,15 +93,11 @@ html.a-readable[lang=he] body *{font-family:Arial,Helvetica,sans-serif!important
 .mbar .cartbtn{position:relative;padding:0 8px}
 .mbar .cartbtn .cc{position:absolute;top:5px;inset-inline-end:0;min-width:17px;height:17px;font-size:10px;padding:0 4px;border-radius:9px}
 .mbar .cartbtn .cc[data-n="0"]{display:none}
-/* second picture of a piece */
-.piece .img .alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;pointer-events:none}
-.piece .img[data-i="1"] .alt{opacity:1;pointer-events:auto}
-.piece .img[data-i="1"] .iglink,.piece .img[data-i="1"] > img.main{visibility:hidden}
-.dots{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;display:flex;gap:2px}
-.dots button{width:30px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
-.dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(247,245,241,.65);box-shadow:0 0 0 1px rgba(0,0,0,.18);transition:background .2s,transform .2s}
-.dots button.on::before{background:#fff;transform:scale(1.25)}
-.piece .img[data-i="1"] .igcue{display:none}
+/* more pictures of a piece: button on the left, magnifier on the right */
+.more{position:absolute;bottom:10px;left:10px;z-index:3;width:42px;height:42px;padding:0;border-radius:50%;border:0;background:rgba(247,245,241,.92);color:#1e1f20;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:transform .2s}
+.more:hover{transform:scale(1.06)}
+.img.multi .igcue{left:50%;transform:translateX(-50%)}
+.pmulti{position:absolute;bottom:10px;left:10px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(247,245,241,.92);color:#1e1f20;display:grid;place-items:center;pointer-events:none}
 @media(max-width:600px){.igt{display:none}.igcue{padding:3px 8px}}
 .projs.home4{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}
 @media(max-width:900px){.projs.home4{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.projs.home4 .proj b{font-size:16px}.projs.home4 .proj span{display:none}}
@@ -126,7 +123,7 @@ html.a-readable[lang=he] body *{font-family:Arial,Helvetica,sans-serif!important
 .vplay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
 .vplay span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(247,245,241,.92);color:#1e1f20;display:grid;place-items:center;font-size:24px;padding-left:4px}
 .vplay em{position:absolute;bottom:14px;left:0;right:0;font-style:normal;font-size:14px;letter-spacing:.04em}
-@media(max-width:600px){.projs{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr;gap:10px}.zoom{width:36px;height:36px;bottom:8px;right:8px}.igcue{bottom:8px;left:8px;font-size:10px}}
+@media(max-width:600px){.projs{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr;gap:10px}.zoom{width:36px;height:36px;bottom:8px;right:8px}.more{width:36px;height:36px;bottom:8px;left:8px}.igcue{bottom:8px;left:8px;font-size:10px}.img.multi .igcue{left:50%}}
 @media(max-width:760px){.foot{padding-bottom:96px}}
 </style>
 </head>
@@ -353,7 +350,7 @@ html.a-still *,html.a-still *::before,html.a-still *::after{animation:none!impor
   <div class="a11y-foot"><button id="aReset">Reset · איפוס</button><a href="#accessibility" lang="he">הצהרת נגישות</a></div>
 </div>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image" hidden><img alt=""><button class="lbx" type="button" data-ta="lbClose" aria-label="Close">✕</button><button class="lbnav lbp" type="button" aria-label="Previous">‹</button><button class="lbnav lbn" type="button" aria-label="Next">›</button></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image" hidden><img alt=""><button class="lbx" type="button" data-ta="lbClose" aria-label="Close">✕</button><button class="lbnav lbp" type="button" aria-label="Previous">‹</button><button class="lbnav lbn" type="button" aria-label="Next">›</button><span class="lbc" aria-live="polite"></span></div>
 
 <!-- Netlify reads this hidden form at publish time, so request submissions are collected and emailed -->
 <form name="piece-request" netlify netlify-honeypot="bot-field" hidden>
@@ -425,7 +422,7 @@ const UI={
   cookie:['This site uses essential cookies and anonymous, first-party usage statistics, such as pages and pieces viewed (no third parties). By continuing to browse you agree to this, as set out in the <a href="#policy">site terms</a> (Hebrew).','האתר עושה שימוש בעוגיות (Cookies) הכרחיות לתפעולו התקין, ובסטטיסטיקת שימוש אנונימית של האתר עצמו, כגון עמודים ויצירות שנצפו (ללא גורמי צד שלישי). המשך הגלישה באתר מהווה הסכמה לכך, כמפורט ב<a href="#policy">תקנון האתר</a>.'],
   ok:["Got it","הבנתי"], prevBar:["Preview: this is how the site will look after you publish. Visitors still see the published version.","תצוגה מקדימה: כך האתר ייראה אחרי הפרסום. המבקרים עדיין רואים את הגרסה המפורסמת."],
   prevBack:["Back to the admin","חזרה לניהול"], prevLogin:["To see a preview, first sign in to the admin on this device.","כדי לראות תצוגה מקדימה צריך להיכנס קודם לתוכנת הניהול במכשיר הזה."],
-  pic:["Picture","תמונה"], lbClose:["Close","סגירה"], prev:["Previous","הקודמת"], next:["Next","הבאה"]
+  pic:["Picture","תמונה"], morePics:["More pictures","תמונות נוספות"], lbClose:["Close","סגירה"], prev:["Previous","הקודמת"], next:["Next","הבאה"]
 };
 const t=k=>(UI[k]||[k,k])[HE()?1:0];
 
@@ -467,6 +464,10 @@ const nm=it=>L(it,"name");
 const sizeTxt=z=>HE()?String(z).replace(/\bapprox\.?\s*/i,"כ־").replace(/\bdiameter\b/i,"קוטר").replace(/\bcm\b/gi,"ס״מ").replace(/\bheight\b/i,"גובה").replace(/\bwidth\b/i,"רוחב").replace(/\bW\s/,"רוחב ").replace(/\bD\s/,"עומק ").replace(/\bH\s/,"גובה "):z;
 const slugify=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[^\w֐-׿]+/g,"-").replace(/^-+|-+$/g,"")||"project";
 const BAG_ICON=`<svg class="bag" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8.2h13.6l-1.05 12.1a1 1 0 0 1-1 .9H7.25a1 1 0 0 1-1-.9z"/><path d="M8.8 10.6V7a3.2 3.2 0 0 1 6.4 0v3.6"/></svg>`;
+const MORE_ICON=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.6" cy="7.6" r="1.5" fill="currentColor"/><path d="M4 15.5l4.2-4.4 3 3 2-2 3.8 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M20.5 7v13.5H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+/* every picture of a piece / gallery work: main picture first, then the extra ones (old "image2" too) */
+const listOf=v=>(v&&v.toJS?v.toJS():Array.isArray(v)?v:v?[v]:[]).map(x=>typeof x==="string"?x:x&&(x.image||x.src)).filter(Boolean);
+const allPics=(main,...more)=>{const out=[];[main,...more.flatMap(listOf)].forEach(x=>{if(x&&!out.includes(x))out.push(x)});return out};
 const ZOOM_ICON=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 
 /* ---------- interface frame (menu, footer) in the chosen language ---------- */
@@ -490,7 +491,7 @@ document.querySelectorAll(".langbtn").forEach(b=>b.addEventListener("click",()=>
 /* ---------- lightbox with magnifier ---------- */
 const lb=document.getElementById("lb"),lbImg=lb.querySelector("img");
 let LB={list:[],i:0,ret:null};
-function lbShow(){const it=LB.list[LB.i];lb.classList.remove("z");lbImg.src=it.src;lbImg.alt=it.alt||"";lb.querySelectorAll(".lbnav").forEach(b=>b.hidden=LB.list.length<2)}
+function lbShow(){const it=LB.list[LB.i];lb.classList.remove("z");lbImg.src=it.src;lbImg.alt=it.alt||"";lb.querySelectorAll(".lbnav").forEach(b=>b.hidden=LB.list.length<2);lb.querySelector(".lbc").textContent=LB.list.length>1?`${LB.i+1} / ${LB.list.length}`:""}
 function openLB(list,i,ret){LB={list,i:i||0,ret};lbShow();lb.hidden=false;document.body.style.overflow="hidden";lb.querySelector(".lbx").focus()}
 function closeLB(){lb.hidden=true;lbImg.removeAttribute("src");document.body.style.overflow="";LB.ret&&LB.ret.focus()}
 const lbStep=d=>{LB.i=(LB.i+d+LB.list.length)%LB.list.length;lbShow()};
@@ -499,19 +500,18 @@ lbImg.addEventListener("click",e=>{if(!lb.classList.contains("z"))origin(e.clien
 lbImg.addEventListener("mousemove",e=>{if(lb.classList.contains("z"))origin(e.clientX,e.clientY)});
 lbImg.addEventListener("touchmove",e=>{if(lb.classList.contains("z")&&e.touches.length===1){e.preventDefault();origin(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
 lb.addEventListener("click",e=>{if(e.target===lb)closeLB()});
+/* swipe between the pictures (when not magnified) */
+let lx=0,ly=0;
+lb.addEventListener("touchstart",e=>{if(e.touches.length===1){lx=e.touches[0].clientX;ly=e.touches[0].clientY}},{passive:true});
+lb.addEventListener("touchend",e=>{if(lb.classList.contains("z")||LB.list.length<2||e.changedTouches.length!==1)return;const dx=e.changedTouches[0].clientX-lx,dy=e.changedTouches[0].clientY-ly;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){lbStep(dx<0?1:-1);e.preventDefault()}},{passive:false});
 lb.querySelector(".lbx").addEventListener("click",closeLB);
 lb.querySelector(".lbp").addEventListener("click",()=>lbStep(HE()?1:-1));
 lb.querySelector(".lbn").addEventListener("click",()=>lbStep(HE()?-1:1));
 document.addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")closeLB();if(e.key==="ArrowLeft")lbStep(HE()?1:-1);if(e.key==="ArrowRight")lbStep(HE()?-1:1)});
 /* any [data-zoom] button opens its group of pictures */
-const showPic=(box,i)=>{box.dataset.i=i;box.querySelectorAll(".dots button").forEach(d=>{const on=d.dataset.pic==String(i);d.classList.toggle("on",on);d.setAttribute("aria-pressed",on)})};
-view.addEventListener("click",e=>{const d=e.target.closest(".dots button");if(!d)return;e.preventDefault();e.stopPropagation();showPic(d.closest(".img"),d.dataset.pic)},true);
-let sx=0,sy=0;
-view.addEventListener("touchstart",e=>{const t0=e.touches[0];sx=t0.clientX;sy=t0.clientY},{passive:true});
-view.addEventListener("touchend",e=>{const box=e.target.closest(".piece .img");if(!box||!box.querySelector(".alt"))return;const t1=e.changedTouches[0],dx=t1.clientX-sx,dy=t1.clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){showPic(box,box.dataset.i==="1"?0:1);e.preventDefault()}},{passive:false});
 view.addEventListener("click",e=>{
   const b=e.target.closest("[data-zoom]");if(!b)return;
-  if(b.dataset.zoom2){e.preventDefault();const box=b.closest(".img");openLB([{src:b.dataset.zoom,alt:b.dataset.alt},{src:b.dataset.zoom2,alt:b.dataset.alt}],box&&box.dataset.i==="1"?1:0,b);return}
+  if(b.dataset.set){e.preventDefault();let set=[];try{set=JSON.parse(b.dataset.set)}catch(x){}if(set.length){openLB(set.map((x,i)=>({src:x,alt:`${b.dataset.alt||""} ${i+1}`})),+b.dataset.start||0,b);return}}
   e.preventDefault();
   const g=b.dataset.group;
   const all=[...view.querySelectorAll(g?`[data-zoom][data-group="${g}"]`:"[data-zoom]")];
@@ -593,12 +593,13 @@ function category(c){
     const vid=safeUrl(it.video)?`<a href="${esc(safeUrl(it.video))}" target="_blank" rel="noopener">${esc(t("making"))}</a>`:"";
     const pic=it.image?`<img class="main" src="${esc(thumb(it.image))}" alt="${esc(n)}" loading="lazy">`:svg(c.shape);
     const img=safeUrl(it.video)?`<a class="iglink" href="${esc(safeUrl(it.video))}" target="_blank" rel="noopener" aria-label="${esc(t("watch"))}: ${esc(n)}">${pic}<span class="igcue" aria-hidden="true">▶<span class="igt"> Instagram</span></span></a>`:pic;
-    /* the second picture is not a link to Instagram */
-    const two=it.image&&it.image2;
-    const alt=two?`<img class="alt" src="${esc(thumb(it.image2))}" alt="${esc(n)} 2" loading="lazy"><span class="dots" role="group" aria-label="${esc(n)}"><button type="button" class="on" data-pic="0" aria-label="${esc(t("pic"))} 1" aria-pressed="true"></button><button type="button" data-pic="1" aria-label="${esc(t("pic"))} 2" aria-pressed="false"></button></span>`:"";
-    const zoom=it.image?`<button class="zoom" type="button" data-zoom="${esc(src(it.image))}"${two?` data-zoom2="${esc(src(it.image2))}"`:""} data-alt="${esc(n)}" aria-label="${esc(t("zoom"))}: ${esc(n)}">${ZOOM_ICON}</button>`:"";
+    /* only the main picture links to Instagram; the other pictures open in the viewer */
+    const pics=it.image?allPics(it.image,it.image2,it.images):[];
+    const set=pics.length>1?` data-set="${esc(JSON.stringify(pics.map(src)))}"`:"";
+    const alt=pics.length>1?`<button class="more" type="button" data-zoom="${esc(src(pics[1]))}"${set} data-start="1" data-alt="${esc(n)}" aria-label="${esc(t("morePics"))}: ${esc(n)} (${pics.length})">${MORE_ICON}</button>`:"";
+    const zoom=it.image?`<button class="zoom" type="button" data-zoom="${esc(src(it.image))}"${set} data-start="0" data-alt="${esc(n)}" aria-label="${esc(t("zoom"))}: ${esc(n)}">${ZOOM_ICON}</button>`:"";
     const flag=it.sold?'<span class="ribbon" aria-hidden="true"><span>SOLD</span></span>':it.reserved?`<span class="flag res">${t("reserved")}</span>`:'';
-    return `<article class="piece${it.sold?" sold":""}" data-s="${esc(it.serial||"")}"><div class="img concrete" data-i="0">${img}${alt}${flag}${zoom}</div>
+    return `<article class="piece${it.sold?" sold":""}" data-s="${esc(it.serial||"")}"><div class="img concrete${pics.length>1?" multi":""}">${img}${alt}${flag}${zoom}</div>
       <div class="meta"><h3>${esc(n)}${it.sold?`<span class="vh"> · ${t("soldOut")}</span>`:""}</h3><span class="price">${pr?"₪"+esc(it.price):`<span class="tbd">${t("por")}</span>`}</span></div>
       ${it.serial?`<p class="sn">${t("no")}${esc(it.serial)}</p>`:""}${d?`<p class="desc">${esc(d)}</p>`:""}${it.size?`<p class="size">${esc(sizeTxt(it.size))}</p>`:""}<div class="links">${vid}</div>${btn}</article>`}).join("")}</div>
   <p class="note" style="margin-top:36px">${t("waitNote")}</p>`
@@ -662,7 +663,7 @@ function request(){
       const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});
       if(!r.ok)throw r.status;
       try{sessionStorage.setItem("ym-thanks",JSON.stringify({name:String(d.get("name")).split(" ")[0],n:list.length}))}catch(e){}
-      CART=[];saveCart();YMA.sent(list.length);location.hash="thank-you";
+      CART=[];saveCart();YMA.sent(list.map(x=>x.serial));location.hash="thank-you";
     }catch(x){btn.disabled=false;btn.textContent=t("send");err.textContent=t("errSend")}
   });
 }
@@ -698,10 +699,10 @@ function contact(){
 }
 
 /* ---------- projects ---------- */
-const pImgs=p=>(p.images||[]).map(x=>typeof x==="string"?x:x&&x.image).filter(Boolean);
-const pCover=p=>p.cover||pImgs(p)[0]||"";
+const pImgs=p=>allPics(p.image||p.cover,p.images);
+const pCover=p=>pImgs(p)[0]||"";
 function projCards(list,cls){
-  return `<div class="projs${cls?" "+cls:""}">${list.map(p=>{const c=pCover(p);const s=L(p,"summary");return `<a class="proj" href="#project/${esc(p.slug)}"><div class="img concrete">${c?`<img src="${esc(thumb(c))}" alt="${esc(L(p,"title"))}" loading="lazy">`:svg("plate")}</div><b>${esc(L(p,"title"))}</b>${s?`<span>${esc(s)}</span>`:""}</a>`}).join("")}</div>`;
+  return `<div class="projs${cls?" "+cls:""}">${list.map(p=>{const c=pCover(p);const s=L(p,"summary");return `<a class="proj" href="#project/${esc(p.slug)}"><div class="img concrete">${c?`<img src="${esc(thumb(c))}" alt="${esc(L(p,"title"))}" loading="lazy">`:svg("plate")}${pImgs(p).length>1?`<span class="pmulti" aria-hidden="true">${MORE_ICON}</span>`:""}</div><b>${esc(L(p,"title"))}</b>${s?`<span>${esc(s)}</span>`:""}</a>`}).join("")}</div>`;
 }
 function projects(){
   view.innerHTML=`<a class="back" href="#about">${esc(t("back"))}</a>
@@ -725,7 +726,7 @@ function project(slug){
     <div class="sec-h" style="margin-top:8px"><h1>${esc(title)}</h1></div>
     ${L(p,"summary")?`<p class="lead" style="margin-top:20px">${esc(L(p,"summary"))}</p>`:""}
     <div class="ptext">${paras(L(p,"text"))}</div>
-    ${imgs.length||c?`<div class="gal">${(imgs.length?imgs:[c]).map((x,i)=>`<figure class="gimg concrete"><img src="${esc(src(x))}" alt="${esc(title)} ${i+1}" loading="lazy"><button class="zoom" type="button" data-zoom="${esc(src(x))}" data-alt="${esc(title)} ${i+1}" data-group="p" aria-label="${esc(t("zoom"))}">${ZOOM_ICON}</button></figure>`).join("")}</div>`:""}
+    ${imgs.length?`<div class="gal">${imgs.map((x,i)=>`<figure class="gimg concrete"><img src="${esc(src(x))}" alt="${esc(title)} ${i+1}" loading="lazy"><button class="zoom" type="button" data-zoom="${esc(src(x))}" data-alt="${esc(title)} ${i+1}" data-group="p" aria-label="${esc(t("zoom"))}">${ZOOM_ICON}</button></figure>`).join("")}</div>`:""}
     ${vids.length?`<h2 class="sub">${esc(t("videos"))}</h2><div class="vids">${vids.map(v=>`<div class="vid ${v.kind}"><button class="vplay" type="button" data-embed="${esc(v.embed)}" aria-label="${esc(t("play"))}">${v.thumb?`<img src="${esc(v.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span>▶</span><em>${esc(t("play"))}</em></button><a class="tl" href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">${esc(t(v.kind==="yt"?"openYt":"openIg"))}</a></div>`).join("")}</div>`:""}
   </article>`;
   view.querySelectorAll(".vplay").forEach(b=>b.addEventListener("click",()=>{
@@ -743,52 +744,71 @@ const YMA=(()=>{
   let admin=false;try{admin=!!JSON.parse(localStorage.getItem("decap-cms-user")||"{}").token}catch(e){}
   if(admin){try{document.cookie="ym_admin=1; path=/; max-age=31536000; SameSite=Lax; Secure"}catch(e){}}
   const off=admin||PREVIEW||navigator.webdriver;
-  let sid="";try{sid=sessionStorage.getItem("ym-sid")||"";if(!sid){sid=Math.random().toString(36).slice(2,12);sessionStorage.setItem("ym-sid",sid)}}catch(e){sid=Math.random().toString(36).slice(2,12)}
-  const t0=Date.now();let pages=0,dirty=false,sentPages=0,sentSecs=0;
-  const S={ev:{},cats:{},seen:{},zoom:{},ig:{},add:{},proj:{}};
-  const bump=(o,k)=>{if(!k)return;o[k]=(o[k]||0)+1;dirty=true};
+  const rnd=()=>Math.random().toString(36).slice(2,12);
+  let sid="",start=Date.now();
+  try{sid=sessionStorage.getItem("ym-sid")||"";start=+sessionStorage.getItem("ym-start")||start;if(!sid){sid=rnd();sessionStorage.setItem("ym-sid",sid);sessionStorage.setItem("ym-start",String(start))}}catch(e){sid=rnd()}
+  const ua=navigator.userAgent||"";
+  const os=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":/Windows/.test(ua)?"windows":/Mac OS X/.test(ua)?"mac":/Linux/.test(ua)?"linux":"other";
+  const br=/Instagram/.test(ua)?"instagram-app":/FBAN|FBAV|FB_IAB/.test(ua)?"facebook-app":/TikTok|musical_ly/.test(ua)?"tiktok-app":/WhatsApp/.test(ua)?"whatsapp-app":/Edg\//.test(ua)?"edge":/SamsungBrowser/.test(ua)?"samsung":/OPR\//.test(ua)?"opera":/Firefox|FxiOS/.test(ua)?"firefox":/CriOS|Chrome/.test(ua)?"chrome":/Safari/.test(ua)?"safari":"other";
   const q=new URLSearchParams(location.search);
   let ref="";try{ref=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
-  const base={sid,lang:LANG,dev:matchMedia("(max-width:760px)").matches?"m":(matchMedia("(max-width:1100px)").matches?"t":"d"),ref:ref===location.hostname?"":ref,src:q.get("utm_source")||"",camp:q.get("utm_campaign")||"",med:q.get("utm_medium")||""};
-  function flush(){
+  /* one record per visit; every send carries the whole visit so far (the newest one replaces the older) */
+  const R={sid,start,lang:LANG,dev:matchMedia("(max-width:760px)").matches?"m":(matchMedia("(max-width:1100px)").matches?"t":"d"),os,br,
+    sw:Math.round(screen.width||0),bl:(navigator.language||"").slice(0,5).toLowerCase(),
+    ref:ref===location.hostname?"":ref,src:q.get("utm_source")||"",camp:q.get("utm_campaign")||"",med:q.get("utm_medium")||"",
+    land:"",path:[],pages:0,secs:0,ev:{},cats:{},seen:{},dwell:{},zoom:{},pic2:{},ig:{},add:{},sentp:[],proj:{}};
+  try{const old=JSON.parse(sessionStorage.getItem("ym-rec")||"null");if(old&&old.sid===sid)Object.assign(R,old,{lang:LANG})}catch(e){}
+  let dirty=false,lastSent=0;
+  const bump=(o,k,n)=>{if(!k)return;o[k]=(o[k]||0)+(n||1);dirty=true};
+  const save=()=>{try{sessionStorage.setItem("ym-rec",JSON.stringify(R))}catch(e){}};
+  function flush(force){
     if(off)return;
-    const secs=Math.round((Date.now()-t0)/1000);
-    if(!dirty&&pages===sentPages)return;
-    const body=JSON.stringify({...base,lang:LANG,pages:pages-sentPages,secs:Math.max(0,secs-sentSecs),...S});
-    sentPages=pages;sentSecs=secs;
-    for(const k in S)S[k]={};dirty=false;
-    try{navigator.sendBeacon("/api/e",new Blob([body],{type:"text/plain"}))}catch(e){}
+    R.secs=Math.round((Date.now()-start)/1000);R.lang=LANG;
+    if(!dirty&&!force)return;
+    save();dirty=false;lastSent=Date.now();
+    const body=JSON.stringify(R);
+    try{if(!navigator.sendBeacon("/api/e",new Blob([body],{type:"text/plain"})))throw 0}catch(e){try{fetch("/api/e",{method:"POST",body,keepalive:true})}catch(_){}}
   }
-  addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
-  addEventListener("pagehide",flush);
-  /* a piece counts as seen when at least half of it is on screen for a second */
-  const timers=new WeakMap();
+  addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush(true)});
+  addEventListener("pagehide",()=>flush(true));
+  /* in-app browsers (Instagram, Facebook) often close without notice: send every 20 seconds while something changed */
+  setInterval(()=>{if(dirty&&Date.now()-lastSent>15000)flush()},20000);
+  /* a piece counts as seen when at least half of it is on screen for a second; time on screen is added up */
+  const vis=new Map();
   const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{
-    const el=e.target;
-    if(e.isIntersecting){timers.set(el,setTimeout(()=>{bump(S.seen,el.dataset.s);io.unobserve(el)},1000))}
-    else clearTimeout(timers.get(el));
+    const el=e.target,s=el.dataset.s;if(!s)return;
+    if(e.isIntersecting){vis.set(el,Date.now())}
+    else if(vis.has(el)){const ms=Date.now()-vis.get(el);vis.delete(el);if(ms>=1000){bump(R.seen,s);bump(R.dwell,s,Math.min(600,Math.round(ms/1000)))}}
   }),{threshold:.5}):null;
+  const closeVisible=()=>{vis.forEach((t,el)=>{const ms=Date.now()-t;if(ms>=1000){bump(R.seen,el.dataset.s);bump(R.dwell,el.dataset.s,Math.min(600,Math.round(ms/1000)))}});vis.clear()};
+  addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")closeVisible()},true);
   /* buttons and links */
   document.addEventListener("click",e=>{
     const a=e.target.closest("a,button");if(!a)return;
     const piece=a.closest(".piece"),s=piece&&piece.dataset.s;
     const h=a.getAttribute("href")||"";
-    if(/^https:\/\/wa\.me\//.test(h))bump(S.ev,"wa");
-    else if(/^mailto:/.test(h))bump(S.ev,"mail");
-    else if(a.classList.contains("zoom"))bump(S.zoom,s||"x");
-    else if(a.classList.contains("iglink")||(/instagram\.com/.test(h)&&s))bump(S.ig,s||"x");
-    else if(/instagram\.com/.test(h))bump(S.ev,"igprofile");
-    else if(a.classList.contains("addbtn")&&a.dataset.k&&!a.classList.contains("in"))bump(S.add,s||"x");
-    else if(a.classList.contains("vplay"))bump(S.ev,"video");
+    if(/^https:\/\/wa\.me\//.test(h))bump(R.ev,"wa");
+    else if(/^mailto:/.test(h))bump(R.ev,"mail");
+    else if(a.classList.contains("zoom"))bump(R.zoom,s||"x");
+    else if(a.classList.contains("more")||a.dataset.pic==="1")bump(R.pic2,s||"x");
+    else if(a.classList.contains("iglink")||(/instagram\.com/.test(h)&&s))bump(R.ig,s||"x");
+    else if(/instagram\.com/.test(h))bump(R.ev,"igprofile");
+    else if(a.classList.contains("addbtn")&&a.dataset.k&&!a.classList.contains("in"))bump(R.add,s||"x");
+    else if(a.classList.contains("addbtn")&&a.classList.contains("in"))bump(R.ev,"remove");
+    else if(a.classList.contains("vplay"))bump(R.ev,"video");
+    else if(a.classList.contains("proj"))bump(R.ev,"galleryclick");
   },true);
   return{
-    page(id){if(off)return;pages++;dirty=true;
-      if(CATEGORIES.some(c=>c.id===id))bump(S.cats,id);
-      else if(id.startsWith("project/"))bump(S.proj,id.slice(8,48));
-      else bump(S.ev,"p_"+(id||"about").replace(/[^a-z-]/g,"").slice(0,20));
-      if(io)setTimeout(()=>view.querySelectorAll(".piece[data-s]").forEach(el=>io.observe(el)),50)},
-    ev(k){bump(S.ev,k)},
-    sent(n){bump(S.ev,"sent");S.ev.sentpieces=(S.ev.sentpieces||0)+n;flush()}
+    page(id){if(off)return;id=id||"about";
+      closeVisible();R.pages++;dirty=true;
+      if(!R.land)R.land=id.slice(0,40);
+      if(R.path.length<60)R.path.push([id.slice(0,40),Math.round((Date.now()-start)/1000)]);
+      if(CATEGORIES.some(c=>c.id===id))bump(R.cats,id);
+      else if(id.startsWith("project/"))bump(R.proj,id.slice(8,48));
+      if(io)setTimeout(()=>view.querySelectorAll(".piece[data-s]").forEach(el=>io.observe(el)),50);
+      if(R.pages===1)setTimeout(()=>flush(true),3000)},
+    ev(k){bump(R.ev,k)},
+    sent(list){bump(R.ev,"sent");(list||[]).forEach(s=>{if(s&&R.sentp.length<60)R.sentp.push(String(s))});flush(true)}
   };
 })();
 
@@ -824,7 +844,7 @@ const ghToken=()=>{try{return JSON.parse(localStorage.getItem("decap-cms-user")|
 async function loadLatest(){
   const tk=ghToken();if(!tk)throw "NO_LOGIN";
   const f=e=>`object(expression:"main:${e}"){... on Blob{text}}`;
-  const q=`{repository(owner:"yafitmor",name:"yafitmor-site"){s:${f("content/settings.json")} l:${f("content/legal.json")} p:${f("content/projects.json")} pc:object(expression:"main:content/pieces"){... on Tree{entries{name object{... on Blob{text}}}}}}}`;
+  const q=`{repository(owner:"yafitmor",name:"yafitmor-site"){s:${f("content/settings.json")} l:${f("content/legal.json")} p:${f("content/projects.json")} pc:object(expression:"main:content/pieces"){... on Tree{entries{name object{... on Blob{text}}}}} gl:object(expression:"main:content/gallery"){... on Tree{entries{name object{... on Blob{text}}}}}}}`;
   const r=await fetch("https://api.github.com/graphql",{method:"POST",headers:{Authorization:"bearer "+tk,"Content-Type":"application/json"},body:JSON.stringify({query:q})});
   const j=(await r.json()).data.repository;
   const P=x=>{try{return JSON.parse(x&&x.text||"{}")}catch(e){return {}}};
@@ -832,7 +852,9 @@ async function loadLatest(){
   /* a picture saved in the admin but not yet published: load it from the repository */
   document.addEventListener("error",e=>{const im=e.target;if(!im||im.tagName!=="IMG"||im.dataset.gh)return;let p;try{p=new URL(im.src).pathname.replace(/^\//,"")}catch(x){return}if(!/^images\//.test(p)||/^images\/w600\//.test(p))return;im.dataset.gh=1;const orig=im.getAttribute("src");
     fetch(`https://api.github.com/repos/yafitmor/yafitmor-site/contents/${p}?ref=main`,{headers:{Authorization:"token "+tk,Accept:"application/vnd.github.raw"},cache:"no-store"}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{const u=URL.createObjectURL(b);im.src=u;document.querySelectorAll(`[data-zoom="${CSS.escape(orig)}"]`).forEach(z=>z.dataset.zoom=u)}).catch(()=>{})},true);
-  return [P(j.s),{items},P(j.l),P(j.p)];
+  /* gallery works: one file each in content/gallery (newest first), plus any left in the old projects.json */
+  const gal=(j.gl&&j.gl.entries||[]).filter(e=>e.name.endsWith(".json")).sort((a,b)=>b.name.localeCompare(a.name)).map(e=>P(e.object));
+  return [P(j.s),{items},P(j.l),{projects:gal.concat(P(j.p).projects||[])}];
 }
 async function loadPublished(){
   const g=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.json()});

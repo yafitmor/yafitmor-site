@@ -51,6 +51,18 @@ const archived = fs.existsSync("content/archive") ? fs.readdirSync("content/arch
 fs.writeFileSync("content/serials.json", JSON.stringify({ serials: [...new Set(all.map(x => x.serial).concat(archived).filter(Boolean).map(String))].sort() }));
 console.log(`content/items.json: ${items.length} pieces on the site, ${all.length - items.length} hidden`);
 
+// gallery: every work is its own file in content/gallery (made in the admin, newest first by file name),
+// plus any still left in the old list in content/projects.json. The site reads content/projects.json.
+{
+  const gdir = "content/gallery";
+  const files = fs.existsSync(gdir) ? fs.readdirSync(gdir).filter(f => f.endsWith(".json")).sort().reverse() : [];
+  const gal = files.map(f => { try { return JSON.parse(fs.readFileSync(`${gdir}/${f}`, "utf8")); } catch (e) { console.warn(`WARNING: ${gdir}/${f} is not valid`); return null; } }).filter(Boolean);
+  let old = [];
+  try { const j = JSON.parse(fs.readFileSync("content/projects.json", "utf8")); if (!j.built) old = j.projects || []; } catch (e) {}
+  fs.writeFileSync("content/projects.json", JSON.stringify({ built: true, projects: gal.concat(old) }, null, 2));
+  console.log(`content/projects.json: ${gal.length} works from content/gallery, ${old.length} from the old list`);
+}
+
 // leftover copies from an early upload sit in the main folder; keep them off the website
 for (const f of ["README.md", "config.yml", "config (2).yml", "index (1).html", "index (2).html", "index (3).html", "settings.json", "legal.json", "items.json"]
   .concat(fs.readdirSync(".").filter(f => f.endsWith(".json") && !/^package(-lock)?\.json$/.test(f)))) {
