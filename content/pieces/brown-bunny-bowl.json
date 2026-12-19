@@ -1,0 +1,15 @@
+{
+  "serial": "80008",
+  "name": "Brown Bunny Bowl",
+  "name_he": "צלחת עמוקה ארנב חום",
+  "category": "deep-plates",
+  "image": "images/img-9259-261219-125838.jpg",
+  "price": 600,
+  "description": "Delicate light brown bunny on a bowl",
+  "description_he": "צלחת עמוקה ארנבון חום בהיר",
+  "sold": true,
+  "reserved": false,
+  "hidden": false,
+  "date": "2026-12-19",
+  "order": 3
+}
