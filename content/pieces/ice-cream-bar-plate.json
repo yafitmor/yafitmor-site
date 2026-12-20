@@ -4,6 +4,9 @@
   "name_he": "צלחת ארטיק שוקולד",
   "category": "dessert-plates",
   "image": "images/ice-cream-bar-plate.jpg",
+  "images": [
+    "images/efb8b3f2-c8a2-4609-99d3-c36c61c312ae-261220-101819.jpg"
+  ],
   "price": 280,
   "size": "approx. Ø18 cm",
   "description": "From the Dessert collection: a chocolate-coated ice cream bar.",
