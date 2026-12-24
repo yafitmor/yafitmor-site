@@ -72,8 +72,10 @@ html.a-readable[lang=he] body *{font-family:Arial,Helvetica,sans-serif!important
 .iglink{position:absolute;inset:0;display:block;cursor:pointer}
 .igcue{position:absolute;bottom:12px;left:12px;z-index:2;background:rgba(20,20,19,.62);color:#fff;font-size:11px;letter-spacing:.06em;padding:3px 9px;border-radius:999px;opacity:.9;transition:opacity .2s;direction:ltr}
 .iglink:hover .igcue{opacity:1}
-.zoom{position:absolute;bottom:10px;right:10px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(247,245,241,.92);color:#1e1f20;display:grid;place-items:center;cursor:zoom-in;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:transform .2s}
-.zoom:hover{transform:scale(1.08)}
+.zoom{position:absolute;bottom:10px;right:10px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:transparent;color:#1e1f20;display:grid;place-items:center;cursor:zoom-in;transition:transform .2s,background .2s}
+/* quiet icons: no white circle, only the drawing, with a soft light halo so it still shows on dark photos */
+.zoom svg,.more svg,.pmulti svg{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 3px rgba(255,255,255,.6))}
+.zoom:hover,.more:hover,.zoom:focus-visible,.more:focus-visible{background:rgba(247,245,241,.7);transform:scale(1.06)}
 .lb{position:fixed;inset:0;z-index:70;background:rgba(14,14,13,.95);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pinch-zoom}
 .lb[hidden]{display:none}
 .lb img{max-width:94vw;max-height:90vh;object-fit:contain;cursor:zoom-in;transition:transform .3s;user-select:none;-webkit-user-select:none}
@@ -94,10 +96,9 @@ html.a-readable[lang=he] body *{font-family:Arial,Helvetica,sans-serif!important
 .mbar .cartbtn .cc{position:absolute;top:5px;inset-inline-end:0;min-width:17px;height:17px;font-size:10px;padding:0 4px;border-radius:9px}
 .mbar .cartbtn .cc[data-n="0"]{display:none}
 /* more pictures of a piece: button on the left, magnifier on the right */
-.more{position:absolute;bottom:10px;left:10px;z-index:3;width:42px;height:42px;padding:0;border-radius:50%;border:0;background:rgba(247,245,241,.92);color:#1e1f20;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:transform .2s}
-.more:hover{transform:scale(1.06)}
+.more{position:absolute;bottom:10px;left:10px;z-index:3;width:42px;height:42px;padding:0;border-radius:50%;border:0;background:transparent;color:#1e1f20;display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s}
 .img.multi .igcue{left:50%;transform:translateX(-50%)}
-.pmulti{position:absolute;bottom:10px;left:10px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(247,245,241,.92);color:#1e1f20;display:grid;place-items:center;pointer-events:none}
+.pmulti{position:absolute;bottom:10px;left:10px;z-index:2;width:34px;height:34px;border-radius:50%;background:transparent;color:#1e1f20;display:grid;place-items:center;pointer-events:none}
 @media(max-width:600px){.igt{display:none}.igcue{padding:3px 8px}}
 .projs.home4{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}
 @media(max-width:900px){.projs.home4{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.projs.home4 .proj b{font-size:16px}.projs.home4 .proj span{display:none}}
