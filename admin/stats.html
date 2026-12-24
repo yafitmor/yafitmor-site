@@ -146,13 +146,15 @@ function setRange(r){
   $("from").value=f;$("to").value=t;
   const n=daysBetween(f,t);$("by").value=n<=2?"h":n<=45?"d":n<=180?"w":"m";
   document.querySelectorAll("#presets button").forEach(b=>b.classList.toggle("on",b.dataset.r===r));
-  load();
+  remember({r});load();
 }
+/* remember the last choice on this device, so the page opens the same way next time */
+function remember(x){try{const o=JSON.parse(localStorage.getItem("ym-stats-view")||"{}");Object.assign(o,x);if(!x.r&&(x.from||x.to))o.r="";localStorage.setItem("ym-stats-view",JSON.stringify(o))}catch(e){}}
 document.querySelectorAll("#presets button").forEach(b=>b.onclick=()=>setRange(b.dataset.r));
-$("from").onchange=$("to").onchange=()=>{document.querySelectorAll("#presets button").forEach(b=>b.classList.remove("on"));load()};
+$("from").onchange=$("to").onchange=()=>{document.querySelectorAll("#presets button").forEach(b=>b.classList.remove("on"));remember({r:"",from:$("from").value,to:$("to").value,by:$("by").value});load()};
 $("ftoggle").onclick=()=>$("bar").classList.toggle("fopen");
-["by","cmp","fsrc","fdev","fplace","fret"].forEach(id=>$(id).onchange=()=>draw());
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{TAB=b.dataset.t;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));draw()});
+["by","cmp","fsrc","fdev","fplace","fret"].forEach(id=>$(id).onchange=()=>{if(id==="by")remember({by:$("by").value});if(id==="cmp")remember({cmp:$("cmp").checked?1:0});draw()});
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{TAB=b.dataset.t;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));remember({tab:TAB});draw()});
 
 async function load(){
   if(!YM.token()){out.innerHTML=`<div class="msg"><b>צריך להתחבר קודם.</b> נכנסים ל<a href="/admin/">עמוד הניהול</a>, מתחברים, וחוזרים לכאן.</div>`;return}
@@ -418,7 +420,12 @@ YM.mountTopBar({shift:"pad",links:[
   {href:"/admin/bulk.html",text:"פעולות ומחיקה"},
   {href:"/admin/stats.html",text:"סטטיסטיקה",on:true},
   {href:"/admin/crm/",text:"לקוחות ↗",blank:true}]});
-setRange("7");
+(()=>{let o={};try{o=JSON.parse(localStorage.getItem("ym-stats-view")||"{}")}catch(e){}
+  if(o.tab&&document.querySelector(`#tabs button[data-t="${o.tab}"]`)){TAB=o.tab;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t===TAB))}
+  if(o.cmp!=null)$("cmp").checked=!!o.cmp;
+  if(o.r===""&&o.from&&o.to){document.querySelectorAll("#presets button").forEach(b=>b.classList.remove("on"));$("from").value=o.from;$("to").value=o.to;if(o.by)$("by").value=o.by;load()}
+  else{setRange(o.r&&document.querySelector(`#presets button[data-r="${o.r}"]`)?o.r:"7");if(o.by&&o.r)$("by").value=o.by;}
+})();
 </script>
 </body>
 </html>

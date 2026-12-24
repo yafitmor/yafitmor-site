@@ -214,10 +214,10 @@ collections:
         required: false
         hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
       - name: size
-        label: "מידה"
-        widget: string
+        label: "מידה (ס״מ)"
+        widget: ymsize
         required: false
-        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+        hint: "רק מספר. באתר יופיע אוטומטית: approx. 18 cm (ובעברית: כ־18 ס״מ)."
       - name: description
         label: "תיאור קצר (באנגלית)"
         widget: text
@@ -330,10 +330,10 @@ collections:
         required: false
         hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
       - name: size
-        label: "מידה"
-        widget: string
+        label: "מידה (ס״מ)"
+        widget: ymsize
         required: false
-        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+        hint: "רק מספר. באתר יופיע אוטומטית: approx. 18 cm (ובעברית: כ־18 ס״מ)."
       - name: description
         label: "תיאור קצר (באנגלית)"
         widget: text
@@ -446,10 +446,10 @@ collections:
         required: false
         hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
       - name: size
-        label: "מידה"
-        widget: string
+        label: "מידה (ס״מ)"
+        widget: ymsize
         required: false
-        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+        hint: "רק מספר. באתר יופיע אוטומטית: approx. 18 cm (ובעברית: כ־18 ס״מ)."
       - name: description
         label: "תיאור קצר (באנגלית)"
         widget: text
@@ -562,10 +562,10 @@ collections:
         required: false
         hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
       - name: size
-        label: "מידה"
-        widget: string
+        label: "מידה (ס״מ)"
+        widget: ymsize
         required: false
-        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+        hint: "רק מספר. באתר יופיע אוטומטית: approx. 18 cm (ובעברית: כ־18 ס״מ)."
       - name: description
         label: "תיאור קצר (באנגלית)"
         widget: text
@@ -794,10 +794,10 @@ collections:
         required: false
         hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
       - name: size
-        label: "מידה"
-        widget: string
+        label: "מידה (ס״מ)"
+        widget: ymsize
         required: false
-        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+        hint: "רק מספר. באתר יופיע אוטומטית: approx. 18 cm (ובעברית: כ־18 ס״מ)."
       - name: description
         label: "תיאור קצר (באנגלית)"
         widget: text
@@ -910,10 +910,10 @@ collections:
         required: false
         hint: "רק מספר, בלי ₪. אם משאירים ריק, באתר יופיע Price on request."
       - name: size
-        label: "מידה"
-        widget: string
+        label: "מידה (ס״מ)"
+        widget: ymsize
         required: false
-        hint: "למשל: 27 cm diameter או 35 × 22 cm"
+        hint: "רק מספר. באתר יופיע אוטומטית: approx. 18 cm (ובעברית: כ־18 ס״מ)."
       - name: description
         label: "תיאור קצר (באנגלית)"
         widget: text

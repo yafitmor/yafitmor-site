@@ -221,6 +221,23 @@
           a.length?h("div",{style:{fontSize:"12px",color:"#77746e",marginTop:"8px"}},"המספר הוא המקום של התמונה באתר (1 = התמונה הראשית). התמונות עולות מיד, וזה נשמר ביצירה כשלוחצים שמירה."):null);
       }
     });
+    // ---------- size of a round piece: type only the number, saved as "approx. 18 cm" ----------
+    const sizeNum=v=>{const m=String(v||"").match(/\d+(?:[.,]\d+)?/);return m?m[0].replace(",","."):""};
+    const SizeControl=createClass({
+      getInitialState(){return{t:sizeNum(this.props.value)}},
+      componentDidUpdate(prev){if(prev.value!==this.props.value&&sizeNum(this.props.value)!==this.state.t.replace(/\.$/,""))this.setState({t:sizeNum(this.props.value)})},
+      change(e){const t=e.target.value.replace(/,/g,".").replace(/[^\d.]/g,"").replace(/^(\d*\.\d*).*$/,"$1").slice(0,6);this.setState({t});const n=t.replace(/\.$/,"");this.props.onChange(n?`approx. ${n} cm`:"")},
+      render(){
+        const{forID,classNameWrapper,setActiveStyle,setInactiveStyle}=this.props;const n=this.state.t.replace(/\.$/,"");
+        const lab={fontSize:"15px",color:"#55524d"};
+        return h("div",{className:classNameWrapper,style:{display:"flex",alignItems:"center",gap:"10px",flexWrap:"wrap",direction:"ltr"}},
+          h("span",{style:lab},"approx."),
+          h("input",{id:forID,type:"text",inputMode:"decimal",value:this.state.t,placeholder:"18",onChange:e=>this.change(e),onFocus:setActiveStyle,onBlur:setInactiveStyle,style:{width:"90px",fontSize:"18px",padding:"8px 10px",border:"1px solid #dcd7cf",borderRadius:"6px",textAlign:"center",background:"#fff"}}),
+          h("span",{style:lab},"cm"),
+          h("span",{style:{fontSize:"13px",color:"#8a867f",marginInlineStart:"auto",direction:"rtl"}},n?`באתר: approx. ${n} cm · כ־${n} ס״מ`:"ריק: לא תוצג מידה"));
+      }
+    });
+    CMS.registerWidget("ymsize",SizeControl,({value})=>h("span",null,value||""));
     CMS.registerWidget("ympics",PicsControl,({value,getAsset})=>{const a=value&&value.toJS?value.toJS():value||[];return h("div",{style:{display:"flex",gap:"6px",flexWrap:"wrap"}},a.map((p,i)=>h("img",{key:i,src:getAsset(p).toString(),style:{width:"60px",aspectRatio:"4/5",objectFit:"cover"}})))});
     const piecePreview=({entry,getAsset})=>{
       const d=k=>entry.getIn(["data",k]);
